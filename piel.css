@@ -523,3 +523,5 @@
 .pl-o:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pl-n{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);max-width:none}
 @media print{.pl-w{display:none!important}}
+
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}.math{scrollbar-width:none}.math::-webkit-scrollbar{display:none}
