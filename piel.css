@@ -524,4 +524,6 @@
 .pl-n{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);max-width:none}
 @media print{.pl-w{display:none!important}}
 
-mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}.math{scrollbar-width:none}.math::-webkit-scrollbar{display:none}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}.math{scrollbar-width:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}.math::-webkit-scrollbar{display:none}
+mjx-container[display="true"] svg{max-width:100%;height:auto}
