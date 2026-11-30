@@ -44,7 +44,7 @@ mjx-container{font-size:1.05em}
 /* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
    proporcional a su altura y sin cortes al partir de linea */
 mjx-container:not([display="true"]){
- display:inline-block;padding:.22em .4em;margin:0 .1em;border-radius:7px;
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
  box-decoration-break:clone;-webkit-box-decoration-break:clone;
  background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
 mjx-container:not([display="true"]) svg{overflow:visible}
@@ -397,7 +397,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
   <h3>Pruébalo tú</h3>
   <p>Aquí \(\omega_n=1/\tau\) en la forma de la tabla. Con \(\xi\) bajo la respuesta oscila y se pasa del valor final; con \(\xi\ge1\) deja de oscilar y se vuelve más lenta. Fíjate en que cambiar \(K\) solo escala la curva: no cambia su forma ni su rapidez.</p>
   <div class="sim" data-sim="orden"></div>
-  <p>Los casos hidráulico (\(S\dot h=F_i-Ka\sqrt h\)) y térmico (\(\rho c_pV\dot T_0=\rho c_pF(T_i-T_0)\)) parecen de primer orden pero el primero no es lineal: hay que linealizarlo antes de hablar de \(\tau\).</p>
+  <p>Los casos hidráulico \(\bigl(S\dot h=F_i-Ka\sqrt h\bigr)\) y térmico \(\bigl(\rho c_pV\dot T_0=\rho c_pF(T_i-T_0)\bigr)\) parecen de primer orden pero el primero no es lineal: hay que linealizarlo antes de hablar de \(\tau\).</p>
   <div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
     <div class="yt" data-id="YhJF1v5cEfw" data-title="Sistemas de segundo orden: explicación completa"><a href="https://www.youtube.com/watch?v=YhJF1v5cEfw" target="_blank" rel="noopener">Sistemas de segundo orden: explicación completa (YouTube)</a></div>
   </div></div>
