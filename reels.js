@@ -189,12 +189,69 @@ var S = {
     var top = 260, bot = Y1 - 40, mid = (top + bot) / 2, amp = (bot - top) / 2 * .8, x0 = 34, x1 = W - 30, ym = sc.ymax || 1.2;
     D.line(x0, mid, x1, mid, 'mut', 1.5);
     (sc.fns || []).forEach(function (f, k) {
-      var pts = [], N = 300, upto = f.delay ? seg(u, f.delay, 1) : u; if (upto <= 0) return;
-      for (var i = 0; i <= N * upto; i++) { var t = i / N; pts.push([x0 + t * (x1 - x0), mid - clamp(f.fn(t), -ym * 1.1, ym * 1.1) / ym * amp]); }
+      var pts = [], N = 300, upto = sc.full ? 1 : (f.delay ? seg(u, f.delay, 1) : u); if (upto <= 0) return;
+      for (var i = 0; i <= N * upto; i++) { var t = i / N; pts.push([x0 + t * (x1 - x0), mid - clamp(f.fn(t, u), -ym * 1.1, ym * 1.1) / ym * amp]); }
       D.path(pts, f.c || 'acc', f.w || 3, f.dash);
       if (f.label && upto > .95) D.text(f.label, x1, top + 28 * k - 6, { s: 22, a: 'right', c: f.c || 'acc', bold: true });
-      if (f.samples) { for (var s = 0; s <= f.samples; s++) { var tt = s / f.samples; if (tt > upto) break; var yy = mid - f.fn(tt) / ym * amp, xx = x0 + tt * (x1 - x0); D.line(xx, mid, xx, yy, f.sc || 'c5', 2); D.dot(xx, yy, 6, f.sc || 'c5'); } }
+      if (f.samples) { for (var s = 0; s <= f.samples; s++) { var tt = s / f.samples; if (tt > upto) break; var yy = mid - f.fn(tt, u) / ym * amp, xx = x0 + tt * (x1 - x0); D.line(xx, mid, xx, yy, f.sc || 'c5', 2); D.dot(xx, yy, 6, f.sc || 'c5'); } }
     });
+    if (sc.readout) D.text(sc.readout(u), W / 2, top - 8, { s: 24, a: 'center', bold: true, c: 'fg' });
+  },
+  /* Bode: sc.L(w, u) → [re, im]; módulo en dB arriba y fase abajo, con ωc y MF si sc.margins */
+  bode: function (D, sc, u) {
+    if (sc.head) D.text(sc.head, W / 2, 205, { s: 26, a: 'center', bold: true, c: 'acc' });
+    var wr = sc.wr || [0.01, 100], x0 = 70, x1 = W - 24, lw0 = Math.log10(wr[0]), lw1 = Math.log10(wr[1]);
+    var db = sc.db || [-60, 40], ph = sc.ph || [-270, 0], m0 = 240, m1 = 470, p0 = 505, p1 = 740, up = sc.full ? 1 : ease(seg(u, 0, .7));
+    function X(w) { return x0 + (Math.log10(w) - lw0) / (lw1 - lw0) * (x1 - x0); }
+    function YM(v) { return m1 - (clamp(v, db[0], db[1]) - db[0]) / (db[1] - db[0]) * (m1 - m0); }
+    function YP(v) { return p1 - (clamp(v, ph[0], ph[1]) - ph[0]) / (ph[1] - ph[0]) * (p1 - p0); }
+    D.rrect(x0, m0, x1 - x0, m1 - m0, 8, 'line', null, 1); D.rrect(x0, p0, x1 - x0, p1 - p0, 8, 'line', null, 1);
+    for (var e = Math.ceil(lw0); e <= lw1; e++) { var xx = X(Math.pow(10, e)); D.line(xx, m0, xx, m1, 'line', 1, [3, 4]); D.line(xx, p0, xx, p1, 'line', 1, [3, 4]); D.text(e === 0 ? '1' : e === 1 ? '10' : e === -1 ? '0,1' : '10^{' + e + '}', xx, p1 + 22, { s: 16, a: 'center', c: 'mut' }); }
+    if (0 >= db[0] && 0 <= db[1]) { D.line(x0, YM(0), x1, YM(0), 'mut', 1.5); D.text('0 dB', x0 - 6, YM(0) + 6, { s: 15, a: 'right', c: 'mut' }); }
+    if (-180 >= ph[0] && -180 <= ph[1]) { D.line(x0, YP(-180), x1, YP(-180), 'mut', 1.5); D.text('−180°', x0 - 6, YP(-180) + 6, { s: 15, a: 'right', c: 'mut' }); }
+    D.text('|L| dB', x0 + 8, m0 + 22, { s: 16, c: 'mut' }); D.text('fase', x0 + 8, p0 + 22, { s: 16, c: 'mut' });
+    var N = 260, pm = [], pp = [], prev = null, wc = null, phc = null, w180 = null, g180 = null, last = null;
+    for (var i = 0; i <= N; i++) { var w = Math.pow(10, lw0 + (lw1 - lw0) * i / N), z = sc.L(w, u), mag = 20 * Math.log10(Math.hypot(z[0], z[1]) || 1e-12), a = Math.atan2(z[1], z[0]) * 180 / Math.PI;
+      if (prev !== null) { while (a - prev > 180) a -= 360; while (a - prev < -180) a += 360; } else if (sc.ph0 !== undefined) { while (a - sc.ph0 > 180) a -= 360; while (a - sc.ph0 < -180) a += 360; } prev = a;
+      if (last && last[1] > 0 && mag <= 0 && wc === null) { var fr = last[1] / (last[1] - mag); wc = Math.pow(10, Math.log10(last[0]) + fr * (Math.log10(w) - Math.log10(last[0]))); phc = last[2] + fr * (a - last[2]); }
+      if (last && last[2] > -180 && a <= -180 && w180 === null) { var f2 = (last[2] + 180) / (last[2] - a); w180 = Math.pow(10, Math.log10(last[0]) + f2 * (Math.log10(w) - Math.log10(last[0]))); g180 = last[1] + f2 * (mag - last[1]); }
+      last = [w, mag, a];
+      if (i / N <= up) { pm.push([X(w), YM(mag)]); pp.push([X(w), YP(a)]); } }
+    D.path(pm, sc.c || 'c2', 3); D.path(pp, sc.c || 'c3', 3);
+    if (sc.margins && up >= 1) {
+      if (wc) { var xc = X(wc); D.line(xc, m0, xc, p1, 'c6', 1.5, [6, 5]); D.dot(xc, YM(0), 6, 'c6'); D.line(xc, YP(phc), xc, YP(-180), 'c6', 5); D.text('MF = ' + nf(180 + phc, 0) + '°', clamp(xc + 10, x0 + 60, x1 - 120), (YP(phc) + YP(-180)) / 2 + 8, { s: 20, bold: true, c: 'c6' }); }
+      if (w180) { var x8 = X(w180); D.line(x8, YM(g180), x8, YM(0), 'c4', 5); D.text('MG = ' + nf(-g180, 1) + ' dB', clamp(x8 + 10, x0 + 60, x1 - 150), (YM(g180) + YM(0)) / 2 + 8, { s: 20, bold: true, c: 'c4' }); }
+      else D.text('MG = ∞', x1 - 10, YM(0) - 10, { s: 20, a: 'right', bold: true, c: 'c4' }); }
+    if (sc.readout) D.text(sc.readout(u), W / 2, 232, { s: 21, a: 'center', bold: true, c: 'fg' });
+  },
+  /* Nyquist: sc.L(w, u) → [re, im]; sc.c = centro y sc.R = semiancho en unidades */
+  nyquist: function (D, sc, u) {
+    if (sc.head) D.text(sc.head, W / 2, 205, { s: 26, a: 'center', bold: true, c: 'acc' });
+    var cx = W / 2, cy = 480, Rp = 230, c = sc.c || [0, 0], RR = sc.R || 2, k = Rp / RR, wr = sc.wr || [0.01, 100], lw0 = Math.log10(wr[0]), lw1 = Math.log10(wr[1]), up = sc.full ? 1 : ease(seg(u, 0, .75));
+    function P(z) { return [cx + (z[0] - c[0]) * k, cy - (z[1] - c[1]) * k]; }
+    D.ctx.save(); D.ctx.beginPath(); D.ctx.rect(cx - Rp - 20, cy - Rp - 20, 2 * Rp + 40, 2 * Rp + 40); D.ctx.clip();
+    var o = P([0, 0]); D.line(cx - Rp - 20, o[1], cx + Rp + 20, o[1], 'mut', 1.5); D.line(o[0], cy - Rp - 20, o[0], cy + Rp + 20, 'mut', 1.5);
+    if (sc.unit) { D.ctx.save(); D.ctx.setLineDash([5, 5]); D.ring(o[0], o[1], k, 'line', 1.5); D.ctx.restore(); }
+    var N = 400, a = [], b = [];
+    for (var i = 0; i <= N; i++) { var w = Math.pow(10, lw0 + (lw1 - lw0) * i / N), z = sc.L(w, u); if (!isFinite(z[0]) || !isFinite(z[1])) continue; if (i / N <= up) a.push(P(z)); if (sc.mirror && up >= 1) b.push(P([z[0], -z[1]])); }
+    if (b.length) D.path(b, sc.c2 || 'c3', 2, [6, 6], .7);
+    D.path(a, sc.col || 'c2', 3.5);
+    var m1 = P([-1, 0]); D.dot(m1[0], m1[1], 8, 'bad'); D.text('−1', m1[0] - 6, m1[1] + 28, { s: 18, a: 'center', bold: true, c: 'bad' });
+    D.ctx.restore();
+    if (sc.readout) D.text(sc.readout(u), W / 2, cy + Rp + 52, { s: 24, a: 'center', bold: true, c: 'fg' });
+  },
+  /* plano s: sc.poles(u) → [[re, im]…], sc.R = semiancho */
+  splane: function (D, sc, u) {
+    if (sc.head) D.text(sc.head, W / 2, 210, { s: 26, a: 'center', bold: true, c: 'acc' });
+    var cx = W / 2 + 60, cy = 470, Rp = 200, k = Rp / (sc.R || 2), ctx = D.ctx;
+    ctx.save(); ctx.fillStyle = mixA('c6', .1); ctx.fillRect(cx - Rp - 60, cy - Rp, Rp + 60, 2 * Rp); ctx.fillStyle = mixA('bad', .08); ctx.fillRect(cx, cy - Rp, Rp - 40, 2 * Rp); ctx.restore();
+    D.line(cx - Rp - 60, cy, cx + Rp - 40, cy, 'mut', 1.5); D.line(cx, cy - Rp, cx, cy + Rp, 'mut', 1.5);
+    D.text('estable', cx - Rp - 50, cy - Rp + 24, { s: 18, c: 'c6', bold: true }); D.text('inestable', cx + 10, cy - Rp + 24, { s: 18, c: 'bad', bold: true });
+    D.text('σ', cx + Rp - 52, cy - 10, { s: 20, c: 'mut' }); D.text('jω', cx + 8, cy - Rp + 50, { s: 20, c: 'mut' });
+    var ps = typeof sc.poles === 'function' ? sc.poles(u) : sc.poles;
+    if (sc.trail && typeof sc.poles === 'function') { var tr = []; for (var j = 0; j <= 60; j++) { sc.poles(j / 60 * u).forEach(function (p, q) { (tr[q] = tr[q] || []).push([cx + clamp(p[0] * k, -Rp - 50, Rp - 50), cy - clamp(p[1] * k, -Rp, Rp)]); }); } tr.forEach(function (t) { D.path(t, 'c3', 2.5, [5, 5], .8); }); }
+    ps.forEach(function (p) { var x = cx + clamp(p[0] * k, -Rp - 50, Rp - 50), y = cy - clamp(p[1] * k, -Rp, Rp), bad = p[0] > 1e-6; D.line(x - 11, y - 11, x + 11, y + 11, bad ? 'bad' : 'c6', 5); D.line(x - 11, y + 11, x + 11, y - 11, bad ? 'bad' : 'c6', 5); });
+    if (sc.readout) D.text(sc.readout(u), W / 2, cy + Rp + 50, { s: 24, a: 'center', bold: true, c: 'fg' });
   },
   spectrum: function (D, sc, u) {
     if (sc.head) D.text(sc.head, W / 2, 210, { s: 28, a: 'center', bold: true, c: 'acc' });
