@@ -348,12 +348,20 @@ function voz(texto, fin) {
   speechSynthesis.cancel(); speechSynthesis.speak(u); return u;
 }
 
+/* ---------- botón de silencio: común a todos los reels ---------- */
+function pintaVoz() {
+  [].forEach.call(document.querySelectorAll('.reel-mute'), function (b) { b.textContent = VOZ.on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', VOZ.on ? 'false' : 'true'); b.setAttribute('aria-label', VOZ.on ? 'Silenciar la voz' : 'Activar la voz'); b.title = b.getAttribute('aria-label'); });
+  [].forEach.call(document.querySelectorAll('.reel-voz'), function (b) { b.textContent = VOZ.on ? '🔊 Voz activada' : '🔇 Activar la voz'; b.setAttribute('aria-pressed', VOZ.on ? 'true' : 'false'); });
+}
+function setVoz(on) { VOZ.on = on; try { localStorage.setItem('reels-voz', on ? '1' : '0'); } catch (e) {}
+  if (!window.speechSynthesis) return; if (!on) speechSynthesis.cancel(); else VOZ.v = VOZ.v || pickVoice(); pintaVoz(); }
+
 /* ---------- reproductor de un reel ---------- */
 function Reel(el, R) {
   theme(el);
   var total = R.scenes.reduce(function (s, x) { return s + (x.d || 7); }, 0), t = 0, playing = false, last = 0;
   el.innerHTML = '<div class="reel-frame"><canvas width="' + W * SC + '" height="' + H * SC + '" role="img" aria-label="' + R.title.replace(/"/g, '') + '"></canvas>' +
-    '<button type="button" class="reel-play" aria-label="Reproducir">▶</button></div>' +
+    '<button type="button" class="reel-play" aria-label="Reproducir">▶</button>' + (window.speechSynthesis ? '<button type="button" class="reel-mute"></button>' : '') + '</div>' +
     '<div class="reel-bar"><a class="reel-go" href="' + R.link + '">Ir al tema →</a></div>';
   var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), D = Draw(ctx), bp = el.querySelector('.reel-play');
   function at(tt) { var acc = 0; for (var i = 0; i < R.scenes.length; i++) { var d = R.scenes[i].d || 7; if (tt < acc + d || i === R.scenes.length - 1) return { i: i, u: clamp((tt - acc) / d, 0, 1), acc: acc }; acc += d; } }
@@ -399,6 +407,8 @@ function Reel(el, R) {
   function play() { if (playing) return; playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
   function pause() { playing = false; bp.hidden = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; spk.i = -1; }
   el.querySelector('.reel-frame').addEventListener('click', function () { playing ? pause() : play(); });
+  var bm = el.querySelector('.reel-mute');
+  if (bm) { bm.addEventListener('click', function (e) { e.stopPropagation(); setVoz(!VOZ.on); if (VOZ.on && playing) hablaEscena(at(t).i); }); pintaVoz(); }
   el.__play = play; el.__pause = pause; el.__seek = function (tt) { t = tt; render(); }; el.__dur = total; el.__playing = function () { return playing; };
   t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = 0;
   prepTex(R, function () { if (!playing) { var tt = t; t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = tt; } });
@@ -415,12 +425,10 @@ function boot() {
       [].forEach.call(feed.children, function (x) { x.hidden = !!tt && x.getAttribute('data-tema') !== tt; }); }); }
   if (window.speechSynthesis) {
     var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
-    function pinta() { bv.textContent = VOZ.on ? '🔊 Voz activada' : '🔇 Activar la voz'; bv.setAttribute('aria-pressed', VOZ.on ? 'true' : 'false'); }
-    bv.addEventListener('click', function () { VOZ.on = !VOZ.on; try { localStorage.setItem('reels-voz', VOZ.on ? '1' : '0'); } catch (e) {}
-      pinta(); if (!VOZ.on) speechSynthesis.cancel(); else { VOZ.v = pickVoice(); voz('Voz activada.'); } });
-    pinta(); (filtro || feed).parentNode.insertBefore(bv, filtro || feed);
+    bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); });
+    pintaVoz(); (filtro || feed).parentNode.insertBefore(bv, filtro || feed);
     if (!document.getElementById('reel-voz-css')) { var st = document.createElement('style'); st.id = 'reel-voz-css';
-      st.textContent = '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}';
+      st.textContent = '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}.reel-mute{position:absolute;top:30px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.reel-mute:focus-visible{outline:3px solid #fff;outline-offset:2px}';
       document.head.appendChild(st); }
     document.addEventListener('visibilitychange', function () { if (document.hidden) speechSynthesis.cancel(); });
   }
