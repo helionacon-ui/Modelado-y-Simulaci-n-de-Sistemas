@@ -6,7 +6,8 @@
   'use strict';
   var CLAVE = 'apuntes-sugerencias', TOPE = 500, TOPE_TEXTO = 1200;
   var REPO = 'https://github.com/helionacon-ui/GIEIA-UPCT',
-      CSV = 'https://raw.githubusercontent.com/helionacon-ui/GIEIA-UPCT/main/sugerencias.csv';
+      CSV = 'https://raw.githubusercontent.com/helionacon-ui/GIEIA-UPCT/main/sugerencias.csv',
+      WORKER = 'https://sugerencias-guias.helionacon.workers.dev/';
   function leeCSV(t) {
     var filas = [], f = [], c = '', q = false;
     for (var i = 0; i < t.length; i++) {
@@ -121,6 +122,7 @@
       '.sug-todas{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}' +
       '.sug-g{margin:0 0 6px;font:600 .9em/1.4 var(--display);color:var(--fg)}' +
       '.sug-p{margin:10px 0 4px;font-size:.8em;color:var(--muted)}' +
+      '.sug-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}' +
       '.sug-sup{font-size:.82em;font-weight:700;border:2px solid var(--warn,#b2482a);color:var(--warn,#b2482a);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}' +
       '.sug-pub{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.sug-pub .tx{white-space:pre-line}' +
       '.sug-vacio{margin:14px 0 0;font-size:.84em;color:var(--muted)}' +
@@ -142,13 +144,15 @@
     var opciones = TIPOS.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('');
     sec.innerHTML =
       '<h2 id="sug-t">¿Qué mejorarías de esta página?</h2>' +
-      '<p class="sug-i">«Enviar» la publica como propuesta en GitHub (hace falta una cuenta gratuita). Si se aprueba, aparece aquí debajo para todos.</p>' +
+      '<p class="sug-i">Se envía de forma anónima, sin cuenta. Si se aprueba, aparece aquí debajo para todos. No escribas datos personales.</p>' +
       '<label class="sr-only" for="sug-tx">Tu sugerencia</label>' +
       '<textarea id="sug-tx" maxlength="' + TOPE_TEXTO + '" placeholder="Por ejemplo: el paso de la tabla D-H a la matriz va muy rápido, hace falta un ejemplo intermedio."></textarea>' +
       '<div class="sug-f">' +
       '<label class="sr-only" for="sug-tp">Tipo</label><select id="sug-tp">' + opciones + '</select>' +
-      '<button type="button" class="pr sug-env">Enviar en GitHub</button>' +
+      '<input type="text" name="web" class="sug-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button type="button" class="pr sug-env">Enviar</button>' +
       '<button type="button" class="sug-add">Guardar solo aquí</button>' +
+      '<button type="button" class="sug-gh">Con mi cuenta de GitHub</button>' +
       '<button type="button" class="sug-ver"></button>' +
       '</div><p class="sug-ok" role="status"></p>' +
       '<div class="sug-todas" hidden></div>' +
@@ -262,7 +266,7 @@
       l.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 7),
                fecha: new Date().toISOString(), guia: guia(), pagina: pagina(),
                titulo: titulo(), tipo: tp.value, texto: t.slice(0, TOPE_TEXTO) });
-      if (guardar(l)) { tx.value = ''; pinta(); avisa('Guardada solo en este navegador. Para que llegue, usa «Enviar en GitHub».'); }
+      if (guardar(l)) { tx.value = ''; pinta(); avisa('Guardada solo en este navegador. Para que llegue, usa «Enviar».'); }
       else avisa('No he podido guardarla: el navegador no deja escribir aquí.');
     });
     /* botón «Supervisar»: solo aparece en el navegador del responsable.
@@ -283,16 +287,33 @@
         })['catch'](function () {});
       if (m && m[1] === 'on') avisa('Modo supervisor activado en este navegador.');
     })();
-    var bEnv = sec.querySelector('.sug-env');
-    bEnv.addEventListener('click', function () {
-      var t = tx.value.trim();
-      if (!t) { tx.focus(); avisa('Escribe primero qué mejorarías.'); return; }
-      var q = { template: 'sugerencia.yml', title: 'Sugerencia: ' + guia() + ' · ' + titulo(), texto: t.slice(0, TOPE_TEXTO),
-                tipo: etiqueta(tp.value), guia: guia(), pagina: pagina(), url: location.origin + location.pathname };
+    var bEnv = sec.querySelector('.sug-env'), bGh = sec.querySelector('.sug-gh'), hp = sec.querySelector('.sug-hp');
+    function datos(t) { return { texto: t.slice(0, TOPE_TEXTO), tipo: etiqueta(tp.value), guia: guia(), pagina: pagina(),
+      titulo: titulo(), url: location.origin + location.pathname }; }
+    function porGitHub(t) {
+      var d = datos(t), q = { template: 'sugerencia.yml', title: 'Sugerencia: ' + d.guia + ' · ' + d.titulo, texto: d.texto,
+                tipo: d.tipo, guia: d.guia, pagina: d.pagina, url: d.url };
       var u = REPO + '/issues/new?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
       var w = window.open(u, '_blank');
       if (w) { try { w.opener = null; } catch (e) {} } else location.href = u;
       avisa('Se ha abierto GitHub con tu sugerencia escrita: pulsa «Create» para enviarla.');
+    }
+    bGh.addEventListener('click', function () {
+      var t = tx.value.trim(); if (!t) { tx.focus(); avisa('Escribe primero qué mejorarías.'); return; } porGitHub(t);
+    });
+    bEnv.addEventListener('click', function () {
+      var t = tx.value.trim();
+      if (t.length < 5) { tx.focus(); avisa('Escribe primero qué mejorarías.'); return; }
+      if (!window.fetch) { porGitHub(t); return; }
+      var d = datos(t); d.web = hp.value;
+      bEnv.disabled = true; bEnv.textContent = 'Enviando…';
+      fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok) { tx.value = ''; ok.textContent = '¡Enviada! Gracias. Si se aprueba, aparecerá aquí debajo.'; }
+          else avisa((j && j.error) ? 'No se ha podido enviar: ' + j.error + '.' : 'No se ha podido enviar. Prueba «Con mi cuenta de GitHub».');
+        })['catch'](function () { avisa('Sin conexión con el servidor. Prueba más tarde o «Con mi cuenta de GitHub».'); })
+        .then(function () { bEnv.disabled = false; bEnv.textContent = 'Enviar'; });
     });
     /* sugerencias aprobadas (sugerencias.csv del repositorio del portal) */
     (function () {
