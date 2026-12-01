@@ -89,7 +89,10 @@ function pickVoice() {
   if (!vs.length) return null;
   function sc(v) { var n = v.name.toLowerCase(), s = 0;
     if (/es-es/i.test(v.lang)) s += 4; if (/natural|neural|online|google|premium|enhanced/.test(n)) s += 6;
-    if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1; return s; }
+    if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1;
+    /* voz de chico, como al principio */
+    if (/jorge|alvaro|álvaro|pablo|diego|juan|carlos|enrique|raul|raúl|jose|josé|andres|andrés|gonzalo|tomas|tomás|male|hombre/.test(n)) s += 20;
+    if (/monica|mónica|paulina|elvira|dalia|helena|laura|lucia|lucía|elena|marisol|conchita|female|mujer/.test(n)) s -= 5; return s; }
   return vs.sort(function (a, b) { return sc(b) - sc(a); })[0];
 }
 if (window.speechSynthesis) { VOZ.v = pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', function () { VOZ.v = pickVoice(); }); } catch (e) {} }
@@ -101,16 +104,30 @@ var LEE = [[/\|([^|\s]{1,14})\|/g, ' módulo de $1 '], [/①/g, 'uno: '], [/②/
   [/θ/g, ' theta '], [/τ/g, ' tau '], [/α/g, ' alfa '], [/β/g, ' beta '], [/γ/g, ' gamma '], [/δ/g, ' delta '], [/Δ/g, ' incremento de '], [/λ/g, ' lambda '], [/μ/g, ' mu '], [/ρ/g, ' ro '], [/φ/g, ' fi '], [/ξ|ζ/g, ' seta '],
   [/\//g, ' entre '], [/=/g, ' igual a '], [/\+/g, ' más '], [/[«»"“”]/g, ''], [/…/g, '.'], [/\s+/g, ' ']];
 function hablable(s) { s = String(s || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\b([A-ZÁÉÍÓÚÑ]{5,})\b/g, function (w) { return w.toLowerCase(); }); LEE.forEach(function (r) { s = s.replace(r[0], r[1]); }); return s.trim(); }
+/* voz robusta (iPhone/Safari): se desbloquea con el primer toque, trocea frases largas y no habla justo después de cancelar */
+var VZ_OK = false, VZ_GEN = 0;
+var VZ_DUM = false;
+function vzUnlock() { if (VZ_OK || !window.speechSynthesis) return; VZ_OK = true; try { var u = new SpeechSynthesisUtterance('.'); u.volume = 0; u.rate = 2; u.lang = 'es-ES'; VZ_DUM = true; u.onend = u.onerror = function () { VZ_DUM = false; }; setTimeout(function () { VZ_DUM = false; }, 1500); speechSynthesis.speak(u); } catch (e) {} }
+['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, vzUnlock, true); });
+function vzCancel() { VZ_GEN++; if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); }
+function vzHabla(txt, mk, fin) {
+  var gen = ++VZ_GEN, ps = String(txt).match(/[^.!?;:]+[.!?;:]*\s*/g) || [String(txt)], P = [];
+  ps.forEach(function (p) { if (P.length && (P[P.length - 1] + p).length < 170) P[P.length - 1] += p; else P.push(p); });
+  /* si solo suena el «desbloqueo» del primer toque, no se cancela: se habla ya, dentro del toque (Safari lo exige) */
+  var ocupado = (speechSynthesis.speaking || speechSynthesis.pending) && !VZ_DUM; if (ocupado) speechSynthesis.cancel();
+  function go() { if (gen !== VZ_GEN) return; var i = 0;
+    function next() { if (gen !== VZ_GEN) return; if (i >= P.length) { fin && fin(); return; } var u = mk(P[i++].trim() || ' '); u.onend = next; u.onerror = function () { if (gen === VZ_GEN) next(); }; speechSynthesis.speak(u); try { speechSynthesis.resume(); } catch (e) {} }
+    next(); }
+  if (ocupado) setTimeout(go, 90); else go();
+}
 function voz(texto, fin) {
   if (!window.speechSynthesis) { fin && fin(); return null; }
-  var u = new SpeechSynthesisUtterance(hablable(texto)); u.lang = 'es-ES'; if (VOZ.v) u.voice = VOZ.v; u.rate = 1.04; u.pitch = 1;
-  u.onend = u.onerror = function () { fin && fin(); };
-  speechSynthesis.cancel(); speechSynthesis.speak(u); return u;
+  vzHabla(hablable(texto), function (t) { var u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (VOZ.v) u.voice = VOZ.v; u.rate = 1.04; u.pitch = 1; return u; }, fin); return true;
 }
 
 
-window.__VOZ={get on(){return VOZ.on;},set:function(b){VOZ.on=!!b;try{localStorage.setItem('reels-voz',b?'1':'0');}catch(e){}if(!b&&window.speechSynthesis)speechSynthesis.cancel();else VOZ.v=pickVoice();document.dispatchEvent(new Event('voz-cambia'));},
-  say:voz,cancel:function(){if(window.speechSynthesis)speechSynthesis.cancel();},ok:!!window.speechSynthesis};
+window.__VOZ={get on(){return VOZ.on;},set:function(b){VOZ.on=!!b;try{localStorage.setItem('reels-voz',b?'1':'0');}catch(e){}if(!b&&window.speechSynthesis)vzCancel();else VOZ.v=pickVoice();document.dispatchEvent(new Event('voz-cambia'));},
+  say:voz,cancel:function(){if(window.speechSynthesis)vzCancel();},ok:!!window.speechSynthesis};
 })();}
 
 /* ---------- reproductor ---------- */

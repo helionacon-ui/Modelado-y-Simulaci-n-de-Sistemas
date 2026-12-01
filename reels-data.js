@@ -16,6 +16,14 @@ window.REELS = [
 "say": "Vamos con lo esencial · De la física a la función de…. Si solo te queda una hora: cualquier ejercicio de modelado sigue la misma receta. Algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE)."
 },
 {
+"t": "img",
+"src": "reels-img/t1-2-1.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "\\(F\\leftrightarrow V,\\ B\\leftrightarrow R,\\ m\\leftrightarrow L,\\ K\\leftrightarrow 1/C,\\ x\\leftrightarrow q\\). La masa hace de bobina y el muelle de…",
+"say": "Mira esta figura del tema. \\(F\\leftrightarrow V,\\ B\\leftrightarrow R,\\ m\\leftrightarrow L,\\ K\\leftrightarrow 1/C,\\ x\\leftrightarrow q\\). La masa hace de bobina y el muelle de condensador."
+},
+{
 "t": "steps",
 "head": "Paso a paso",
 "items": [
@@ -56,15 +64,20 @@ window.REELS = [
 "say": "Vamos con qué ecuaciones se usan. Algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE). Aquí se trabaja con ODE : dy/dt=(3x-y)/10 ⇒ G(s)=3/(10s+1)."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Qué ecuaciones se usan",
 "items": [
 "Algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE).",
 "Aquí se trabaja con ODE : dy/dt=(3x-y)/10 ⇒ G(s)=3/(10s+1)."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE). La segunda: aquí se trabaja con ODE : dy/dt=(3x-y)/10 ⇒ G(s)=3/(10s+1)."
+"say": "La primera idea es esta: algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE). La segunda: aquí se trabaja con ODE : dy/dt=(3x-y)/10 ⇒ G(s)=3/(10s+1).",
+"_head": "En pocas ideas",
+"_items": [
+"Algebraicas (y=4x^{2}), en derivadas parciales (PDE) o ordinarias (ODE).",
+"Aquí se trabaja con ODE : dy/dt=(3x-y)/10 ⇒ G(s)=3/(10s+1)."
+]
 },
 {
 "t": "end",
@@ -93,8 +106,8 @@ window.REELS = [
 "say": "Vamos con vocabulario mínimo. Variable controlada : la salida que mides. Variable manipulada : la entrada que ajusta el controlador."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Vocabulario mínimo",
 "items": [
 "Variable controlada : la salida que mides.",
 "Variable manipulada : la entrada que ajusta el controlador.",
@@ -102,7 +115,13 @@ window.REELS = [
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: variable controlada : la salida que mides. La segunda: variable manipulada : la entrada que ajusta el controlador. Y la tercera: perturbación : señal externa que empeora la salida."
+"say": "La primera idea es esta: variable controlada : la salida que mides. La segunda: variable manipulada : la entrada que ajusta el controlador. Y la tercera: perturbación : señal externa que empeora la salida.",
+"_head": "En pocas ideas",
+"_items": [
+"Variable controlada : la salida que mides.",
+"Variable manipulada : la entrada que ajusta el controlador.",
+"Perturbación : señal externa que empeora la salida."
+]
 },
 {
 "t": "end",
@@ -132,15 +151,20 @@ window.REELS = [
 "say": "Vamos con sistemas mecánicos. Por defecto el muelle es lineal (Kx). Si el enunciado lo dice, puede ser no lineal (Kx^{2})."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Sistemas mecánicos",
 "items": [
 "Por defecto el muelle es lineal (Kx).",
 "Si el enunciado lo dice, puede ser no lineal (Kx^{2})."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: por defecto el muelle es lineal (Kx). La segunda: si el enunciado lo dice, puede ser no lineal (Kx^{2})."
+"say": "La primera idea es esta: por defecto el muelle es lineal (Kx). La segunda: si el enunciado lo dice, puede ser no lineal (Kx^{2}).",
+"_head": "En pocas ideas",
+"_items": [
+"Por defecto el muelle es lineal (Kx).",
+"Si el enunciado lo dice, puede ser no lineal (Kx^{2})."
+]
 },
 {
 "t": "end",
@@ -247,8 +271,8 @@ window.REELS = [
 "say": "Vamos con cómo se miden K_{b} y K_{i}. v=V_{N}, par casi nulo. v=V_{N}, θ′=0 (sin fuerza contraelectromotriz)."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Cómo se miden K_{b} y K_{i}",
 "items": [
 "v=V_{N}, par casi nulo.",
 "v=V_{N}, θ′=0 (sin fuerza contraelectromotriz).",
@@ -256,7 +280,13 @@ window.REELS = [
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: v=V_{N}, par casi nulo. La segunda: v=V_{N}, θ′=0 (sin fuerza contraelectromotriz). Y la tercera: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
+"say": "La primera idea es esta: v=V_{N}, par casi nulo. La segunda: v=V_{N}, θ′=0 (sin fuerza contraelectromotriz). Y la tercera: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
+"_head": "En pocas ideas",
+"_items": [
+"v=V_{N}, par casi nulo.",
+"v=V_{N}, θ′=0 (sin fuerza contraelectromotriz).",
+"Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
+]
 },
 {
 "t": "end",
@@ -286,15 +316,20 @@ window.REELS = [
 "say": "Vamos con sistemas de fluidos. La densidad depende de presión y temperatura. Aquí β es el coeficiente de compresibilidad (en pascales) y α el de dilatación."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Sistemas de fluidos",
 "items": [
 "La densidad depende de presión y temperatura.",
 "Aquí β es el coeficiente de compresibilidad (en pascales) y α el de dilatación."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: la densidad depende de presión y temperatura. La segunda: aquí β es el coeficiente de compresibilidad (en pascales) y α el de dilatación."
+"say": "La primera idea es esta: la densidad depende de presión y temperatura. La segunda: aquí β es el coeficiente de compresibilidad (en pascales) y α el de dilatación.",
+"_head": "En pocas ideas",
+"_items": [
+"La densidad depende de presión y temperatura.",
+"Aquí β es el coeficiente de compresibilidad (en pascales) y α el de dilatación."
+]
 },
 {
 "t": "end",
@@ -360,6 +395,14 @@ window.REELS = [
 "say": "Vamos con tuberías, cambios de sección y válvulas. Válvula con apertura a. Entre dos depósitos contiguos las presiones relativas son ρ g h_{1} y ρ g h_{2}, de modo que Q=Ka√(h_{1}-h_{2}) con K absorbiendo √(ρ g)."
 },
 {
+"t": "img",
+"src": "reels-img/t1-2-16.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Depósito con válvula de apertura \\(a\\). La altura \\(h\\) es la salida y el caudal de entrada, la entrada.",
+"say": "Mira esta figura del tema. Depósito con válvula de apertura \\(a\\). La altura \\(h\\) es la salida y el caudal de entrada, la entrada."
+},
+{
 "t": "tex",
 "label": "La fórmula clave",
 "tex": [
@@ -399,16 +442,22 @@ window.REELS = [
 "say": "Vamos con ejemplo: dos depósitos en serie. Una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica; a_{2} vacía el segundo a la atmósfera. Se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza (siguiente bloque grande)."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Ejemplo: dos depósitos en serie",
 "items": [
-"Una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica; a_{2} vacía el…",
-"Se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza (siguiente bloque…",
+"Una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica…",
+"Se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza…",
 "Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica; a_{2} vacía el segundo a la atmósfera. La segunda: se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza (siguiente bloque grande). Y la tercera: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
+"say": "La primera idea es esta: una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica; a_{2} vacía el segundo a la atmósfera. La segunda: se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza (siguiente bloque grande). Y la tercera: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
+"_head": "En pocas ideas",
+"_items": [
+"Una válvula a_{0} alimenta el primero desde una presión p; a_{1} los comunica; a_{2} vacía el…",
+"Se separa en dos casos, h_{1}>h_{2} y h_{1}lt h_{2}, y después se linealiza (siguiente bloque…",
+"Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
+]
 },
 {
 "t": "end",
@@ -436,6 +485,14 @@ window.REELS = [
 "d": 6,
 "cap": "A presión constante, la energía almacenada es Mc_{p}T.",
 "say": "Vamos con sistemas térmicos. Balance. A presión constante, la energía almacenada es Mc_{p}T."
+},
+{
+"t": "img",
+"src": "reels-img/t1-2-18.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "El flujo de calor es la diferencia de temperaturas extremas dividida entre la suma de resistencias.",
+"say": "Mira esta figura del tema. El flujo de calor es la diferencia de temperaturas extremas dividida entre la suma de resistencias."
 },
 {
 "t": "tex",
@@ -489,16 +546,22 @@ window.REELS = [
 "say": "Vamos con tanque con calefactor y caudal. Si además cambia el nivel, el miembro izquierdo pasa a ρ c_{p}S(T_{0}′h+h′T_{0}). Si hay reacción química, se suma q_{r}=rVΔ H con r=Ke^{-E/RT}C_{A} y ′C_{A}=-r."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Tanque con calefactor y caudal",
 "items": [
-"Si además cambia el nivel, el miembro izquierdo pasa a ρ c_{p}S(T_{0}′h+h′T_{0}).",
+"Si además cambia el nivel, el miembro izquierdo pasa a ρ…",
 "Si hay reacción química, se suma q_{r}=rVΔ H con r=Ke^{-E/RT}C_{A} y ′C_{A}=-r.",
-"Si el calentador lo gobierna un PID, q_{h}=K_{q}V_{h} con V_{h}=K_{p}e+K_{i}∫ edt+K_{d}′e y…"
+"Si el calentador lo gobierna un PID, q_{h}=K_{q}V_{h} con V_{h}=K_{p}e+K_{i}∫…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: si además cambia el nivel, el miembro izquierdo pasa a ρ c_{p}S(T_{0}′h+h′T_{0}). La segunda: si hay reacción química, se suma q_{r}=rVΔ H con r=Ke^{-E/RT}C_{A} y ′C_{A}=-r. Y la tercera: si el calentador lo gobierna un PID, q_{h}=K_{q}V_{h} con V_{h}=K_{p}e+K_{i}∫ edt+K_{d}′e y e=T_{ref}-T_{0}."
+"say": "La primera idea es esta: si además cambia el nivel, el miembro izquierdo pasa a ρ c_{p}S(T_{0}′h+h′T_{0}). La segunda: si hay reacción química, se suma q_{r}=rVΔ H con r=Ke^{-E/RT}C_{A} y ′C_{A}=-r. Y la tercera: si el calentador lo gobierna un PID, q_{h}=K_{q}V_{h} con V_{h}=K_{p}e+K_{i}∫ edt+K_{d}′e y e=T_{ref}-T_{0}.",
+"_head": "En pocas ideas",
+"_items": [
+"Si además cambia el nivel, el miembro izquierdo pasa a ρ c_{p}S(T_{0}′h+h′T_{0}).",
+"Si hay reacción química, se suma q_{r}=rVΔ H con r=Ke^{-E/RT}C_{A} y ′C_{A}=-r.",
+"Si el calentador lo gobierna un PID, q_{h}=K_{q}V_{h} con V_{h}=K_{p}e+K_{i}∫ edt+K_{d}′e y…"
+]
 },
 {
 "t": "end",
@@ -579,16 +642,30 @@ window.REELS = [
 "say": "Vamos con aplicado a los dos depósitos (caso h_{1}>h_{2}). Con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde Δ H(s)=[L]^{-1}[J]Δ A(s)=[G(s)]Δ A(s). Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "img",
+"src": "reels-img/t1-2-21.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "El modelo se obtiene del sistema por dos vías. En esta asignatura se usa la segunda: plantear ecuaciones a partir de leyes físicas.",
+"say": "Mira esta figura del tema. El modelo se obtiene del sistema por dos vías. En esta asignatura se usa la segunda: plantear ecuaciones a partir de leyes físicas."
+},
+{
+"t": "mapa",
+"head": "Aplicado a los dos depósitos…",
 "items": [
-"Con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde Δ…",
+"Con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde…",
 "Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
-"Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+"Elegidos por coincidir con el tema del programa; contrasta siempre con los…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde Δ H(s)=[L]^{-1}[J]Δ A(s)=[G(s)]Δ A(s). La segunda: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Y la tercera: elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+"say": "La primera idea es esta: con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde Δ H(s)=[L]^{-1}[J]Δ A(s)=[G(s)]Δ A(s). La segunda: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Y la tercera: elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.",
+"_head": "En pocas ideas",
+"_items": [
+"Con Laplace y las dos ecuaciones agrupadas queda [L]Δ H(s)=[J]Δ A(s), de donde Δ…",
+"Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
+"Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+]
 },
 {
 "t": "end",
@@ -618,15 +695,20 @@ window.REELS = [
 "say": "Vamos con equivalencias entre dominios. Los cuatro dominios dan las mismas ecuaciones con otros nombres. Si dominas el circuito RLC, dominas los demás."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Equivalencias entre dominios",
 "items": [
 "Los cuatro dominios dan las mismas ecuaciones con otros nombres.",
 "Si dominas el circuito RLC, dominas los demás."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: los cuatro dominios dan las mismas ecuaciones con otros nombres. La segunda: si dominas el circuito RLC, dominas los demás."
+"say": "La primera idea es esta: los cuatro dominios dan las mismas ecuaciones con otros nombres. La segunda: si dominas el circuito RLC, dominas los demás.",
+"_head": "En pocas ideas",
+"_items": [
+"Los cuatro dominios dan las mismas ecuaciones con otros nombres.",
+"Si dominas el circuito RLC, dominas los demás."
+]
 },
 {
 "t": "end",
@@ -694,15 +776,20 @@ window.REELS = [
 "say": "Vamos con amplificadores operacionales: reguladores y filtros. Cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final R_{4}/R_{3} que devuelve el signo positivo. En el compensador, αlt1 da adelanto de fase y αgt1 da atraso."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Amplificadores operacionales…",
 "items": [
-"Cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final R_{4}/R_{3} que…",
+"Cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final…",
 "En el compensador, αlt1 da adelanto de fase y αgt1 da atraso."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final R_{4}/R_{3} que devuelve el signo positivo. La segunda: en el compensador, αlt1 da adelanto de fase y αgt1 da atraso."
+"say": "La primera idea es esta: cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final R_{4}/R_{3} que devuelve el signo positivo. La segunda: en el compensador, αlt1 da adelanto de fase y αgt1 da atraso.",
+"_head": "En pocas ideas",
+"_items": [
+"Cada regulador es una etapa inversora con Z_{i} y Z_{f} más un inversor final R_{4}/R_{3} que…",
+"En el compensador, αlt1 da adelanto de fase y αgt1 da atraso."
+]
 },
 {
 "t": "end",
@@ -993,15 +1080,20 @@ window.REELS = [
 "say": "Vamos con modelo de conocimiento. Escribes las leyes físicas (tema 1). No necesitas datos, pero sí saber cómo funciona el sistema."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Modelo de conocimiento",
 "items": [
 "Escribes las leyes físicas (tema 1).",
 "No necesitas datos, pero sí saber cómo funciona el sistema."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: escribes las leyes físicas (tema 1). La segunda: no necesitas datos, pero sí saber cómo funciona el sistema."
+"say": "La primera idea es esta: escribes las leyes físicas (tema 1). La segunda: no necesitas datos, pero sí saber cómo funciona el sistema.",
+"_head": "En pocas ideas",
+"_items": [
+"Escribes las leyes físicas (tema 1).",
+"No necesitas datos, pero sí saber cómo funciona el sistema."
+]
 },
 {
 "t": "end",
@@ -1068,6 +1160,14 @@ window.REELS = [
 "say": "Vamos con primer orden con retardo. Ganancia. Qué significan los tres números."
 },
 {
+"t": "img",
+"src": "reels-img/t3-5-4.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Respuesta de un primer orden con retardo \\(T\\). La ganancia es el cambio final de la salida entre el escalón aplicado.",
+"say": "Mira esta figura del tema. Respuesta de un primer orden con retardo \\(T\\). La ganancia es el cambio final de la salida entre el escalón aplicado."
+},
+{
 "t": "tex",
 "label": "La fórmula clave",
 "tex": [
@@ -1081,16 +1181,22 @@ window.REELS = [
 "say": "Ahora, la fórmula que tienes que dominar. K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en reaccionar (retardo puro); τ es lo rápido que sube una vez que empieza: en t=T+τ lleva el 63,2 % del camino. No la memorices sin más: piensa qué pasa si cambias cada término."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Primer orden con retardo",
 "items": [
-"K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en reaccionar…",
+"K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en…",
 "De dónde sale el 63,2 %: en t=T+τ la exponencial vale 1-e^{-1}=0,632.",
 "El 28,3 % sale de 1-e^{-1/3}=0,283."
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en reaccionar (retardo puro); τ es lo rápido que sube una vez que empieza: en t=T+τ lleva el 63,2 % del camino. La segunda: de dónde sale el 63,2 %: en t=T+τ la exponencial vale 1-e^{-1}=0,632. Y la tercera: el 28,3 % sale de 1-e^{-1/3}=0,283."
+"say": "La primera idea es esta: K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en reaccionar (retardo puro); τ es lo rápido que sube una vez que empieza: en t=T+τ lleva el 63,2 % del camino. La segunda: de dónde sale el 63,2 %: en t=T+τ la exponencial vale 1-e^{-1}=0,632. Y la tercera: el 28,3 % sale de 1-e^{-1/3}=0,283.",
+"_head": "En pocas ideas",
+"_items": [
+"K es cuánto sube la salida por cada unidad de escalón; T es lo que tarda en reaccionar…",
+"De dónde sale el 63,2 %: en t=T+τ la exponencial vale 1-e^{-1}=0,632.",
+"El 28,3 % sale de 1-e^{-1/3}=0,283."
+]
 },
 {
 "t": "tex",
@@ -1258,16 +1364,22 @@ window.REELS = [
 "say": "Ahora, la fórmula que tienes que dominar. ARMAX y OE dan regresión pseudolineal, porque el regresor depende de las estimaciones (ε o y pasados), es decir, de θ. No la memorices sin más: piensa qué pasa si cambias cada término."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Predictor",
 "items": [
-"El ruido pasado se recupera de los datos y la mejor predicción de e(k) es cero (media nula).",
+"El ruido pasado se recupera de los datos y la mejor predicción de e(k) es cero…",
 "Para que sea posible, H(q) debe ser estable , invertible y mónico .",
 "FIR y ARX dan regresión lineal : y=θ^{T}φ(k)."
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el ruido pasado se recupera de los datos y la mejor predicción de e(k) es cero (media nula). La segunda: para que sea posible, H(q) debe ser estable, invertible y mónico. Y la tercera: FIR y ARX dan regresión lineal : y=θ^{T}φ(k)."
+"say": "La primera idea es esta: el ruido pasado se recupera de los datos y la mejor predicción de e(k) es cero (media nula). La segunda: para que sea posible, H(q) debe ser estable, invertible y mónico. Y la tercera: FIR y ARX dan regresión lineal : y=θ^{T}φ(k).",
+"_head": "En pocas ideas",
+"_items": [
+"El ruido pasado se recupera de los datos y la mejor predicción de e(k) es cero (media nula).",
+"Para que sea posible, H(q) debe ser estable , invertible y mónico .",
+"FIR y ARX dan regresión lineal : y=θ^{T}φ(k)."
+]
 },
 {
 "t": "end",
@@ -1335,16 +1447,22 @@ window.REELS = [
 "say": "Vamos con mínimos cuadrados con un ejemplo FIR, paso a paso. Con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y por eso el ajuste es un problema de mínimos cuadrados. La figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de cálculo de las ecuaciones normales."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Mínimos cuadrados con un…",
 "items": [
-"Con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y por eso el…",
-"La figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de cálculo de las…",
-"Figura interactiva · modelo FIR con n_b = 2 y datos u = (1, 1, 2, 3), y = (2, 3, 4, 5)"
+"Con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y…",
+"La figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de…",
+"Figura interactiva · modelo FIR con n_b = 2 y datos u = (1, 1, 2, 3), y = (2…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y por eso el ajuste es un problema de mínimos cuadrados. La segunda: la figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de cálculo de las ecuaciones normales. Y la tercera: figura interactiva · modelo FIR con n_b = 2 y datos u = (1, 1, 2, 3), y = (2, 3, 4, 5)."
+"say": "La primera idea es esta: con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y por eso el ajuste es un problema de mínimos cuadrados. La segunda: la figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de cálculo de las ecuaciones normales. Y la tercera: figura interactiva · modelo FIR con n_b = 2 y datos u = (1, 1, 2, 3), y = (2, 3, 4, 5).",
+"_head": "En pocas ideas",
+"_items": [
+"Con un modelo FIR, la salida es una combinación lineal de entradas pasadas, y por eso el…",
+"La figura resuelve el mismo ejemplo que aparece justo debajo, en el orden de cálculo de las…",
+"Figura interactiva · modelo FIR con n_b = 2 y datos u = (1, 1, 2, 3), y = (2, 3, 4, 5)"
+]
 },
 {
 "t": "text",
@@ -1420,6 +1538,14 @@ window.REELS = [
 "d": 6,
 "cap": "",
 "say": "Vamos con trampas típicas · De los datos al modelo."
+},
+{
+"t": "img",
+"src": "reels-img/t3-5-12.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Con \\(K=1\\) se leen directamente la sobreoscilación, el tiempo de pico y el de establecimiento.",
+"say": "Mira esta figura del tema. Con \\(K=1\\) se leen directamente la sobreoscilación, el tiempo de pico y el de establecimiento."
 },
 {
 "t": "tex",
@@ -1535,15 +1661,20 @@ window.REELS = [
 "say": "Vamos con excitación. Para identificar bien, la entrada debe tener suficiente contenido de frecuencias. Un escalón o una señal PRBS (binaria pseudoaleatoria) son opciones habituales."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Excitación",
 "items": [
-"Para identificar bien, la entrada debe tener suficiente contenido de frecuencias.",
+"Para identificar bien, la entrada debe tener suficiente contenido de…",
 "Un escalón o una señal PRBS (binaria pseudoaleatoria) son opciones habituales."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: para identificar bien, la entrada debe tener suficiente contenido de frecuencias. La segunda: un escalón o una señal PRBS (binaria pseudoaleatoria) son opciones habituales."
+"say": "La primera idea es esta: para identificar bien, la entrada debe tener suficiente contenido de frecuencias. La segunda: un escalón o una señal PRBS (binaria pseudoaleatoria) son opciones habituales.",
+"_head": "En pocas ideas",
+"_items": [
+"Para identificar bien, la entrada debe tener suficiente contenido de frecuencias.",
+"Un escalón o una señal PRBS (binaria pseudoaleatoria) son opciones habituales."
+]
 },
 {
 "t": "end",
@@ -1618,15 +1749,20 @@ window.REELS = [
 "say": "Vamos con error de modelado. La diferencia entre el sistema real y el modelo es el error de modelado. Puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal estimados."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Error de modelado",
 "items": [
 "La diferencia entre el sistema real y el modelo es el error de modelado.",
-"Puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal estimados."
+"Puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal…"
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: la diferencia entre el sistema real y el modelo es el error de modelado. La segunda: puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal estimados."
+"say": "La primera idea es esta: la diferencia entre el sistema real y el modelo es el error de modelado. La segunda: puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal estimados.",
+"_head": "En pocas ideas",
+"_items": [
+"La diferencia entre el sistema real y el modelo es el error de modelado.",
+"Puede ser por simplificaciones (no linealidades ignoradas) o por parámetros mal estimados."
+]
 },
 {
 "t": "end",
@@ -1653,6 +1789,14 @@ window.REELS = [
 "d": 6,
 "cap": "Cuando llegan datos en tiempo real, no hace falta recalcular todo: el estimador recursivo actualiza la estimación con cada nueva medida.",
 "say": "Vamos con estimación de parámetros con mínimos cuadrados recursivos. Cuando llegan datos en tiempo real, no hace falta recalcular todo: el estimador recursivo actualiza la estimación con cada nueva medida. El factor de olvido permite seguir cambios lentos del sistema."
+},
+{
+"t": "img",
+"src": "reels-img/t3-5-17.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "El predictor ARX corrige con la salida medida en cada paso. El OE realimenta su propia predicción, así que el error se acumula pero el modelo no se…",
+"say": "Mira esta figura del tema. El predictor ARX corrige con la salida medida en cada paso. El OE realimenta su propia predicción, así que el error se acumula pero el modelo no se contamina con el ruido de medida."
 },
 {
 "t": "tex",
@@ -1702,15 +1846,20 @@ window.REELS = [
 "say": "Vamos con qué tiene un simulador. Un simulador es un bucle en el tiempo que, en cada paso h, calcula las derivadas del modelo con el estado actual y avanza el estado con un método numérico. Hacen falta cinco cosas: parámetros del modelo, variables de estado con su condición inicial (una por cada una), entradas en función del tiempo, el método de integración con su paso h, y qué salidas guardar para dibujarlas."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Qué tiene un simulador",
 "items": [
-"El orden de cada paso es siempre el mismo: leer la entrada en t_{k}, calcular el control si…",
+"El orden de cada paso es siempre el mismo: leer la entrada en t_{k}, calcular…",
 "La plantilla en pseudocódigo para el examen está en Métodos numéricos ."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el orden de cada paso es siempre el mismo: leer la entrada en t_{k}, calcular el control si toca, evaluar las derivadas, avanzar el estado, guardar y avanzar el tiempo. La segunda: la plantilla en pseudocódigo para el examen está en Métodos numéricos."
+"say": "La primera idea es esta: el orden de cada paso es siempre el mismo: leer la entrada en t_{k}, calcular el control si toca, evaluar las derivadas, avanzar el estado, guardar y avanzar el tiempo. La segunda: la plantilla en pseudocódigo para el examen está en Métodos numéricos.",
+"_head": "En pocas ideas",
+"_items": [
+"El orden de cada paso es siempre el mismo: leer la entrada en t_{k}, calcular el control si…",
+"La plantilla en pseudocódigo para el examen está en Métodos numéricos ."
+]
 },
 {
 "t": "end",
@@ -1740,16 +1889,22 @@ window.REELS = [
 "say": "Vamos con del pseudocódigo a Matlab. Ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado con Euler. Con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale 1,9634."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Del pseudocódigo a Matlab",
 "items": [
-"Ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado…",
-"Con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale 1,9634.",
+"Ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón…",
+"Con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale…",
 "Con h=0,1 Euler da 1,9769: el error crece con el paso."
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado con Euler. La segunda: con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale 1,9634. Y la tercera: con h=0,1 Euler da 1,9769: el error crece con el paso."
+"say": "La primera idea es esta: ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado con Euler. La segunda: con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale 1,9634. Y la tercera: con h=0,1 Euler da 1,9769: el error crece con el paso.",
+"_head": "En pocas ideas",
+"_items": [
+"Ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado…",
+"Con estos datos Euler da y(2)=1,9648 y la solución exacta K(1-e^{-t/τ}) vale 1,9634.",
+"Con h=0,1 Euler da 1,9769: el error crece con el paso."
+]
 },
 {
 "t": "text",
@@ -1976,15 +2131,20 @@ window.REELS = [
 "say": "Vamos con programar en código. La implementación debe separar la configuración, el modelo y los resultados. Así puedes repetir la simulación con otros parámetros sin reescribir el programa."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Programar en código",
 "items": [
 "La implementación debe separar la configuración, el modelo y los resultados.",
-"Así puedes repetir la simulación con otros parámetros sin reescribir el programa."
+"Así puedes repetir la simulación con otros parámetros sin reescribir el…"
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: la implementación debe separar la configuración, el modelo y los resultados. La segunda: así puedes repetir la simulación con otros parámetros sin reescribir el programa."
+"say": "La primera idea es esta: la implementación debe separar la configuración, el modelo y los resultados. La segunda: así puedes repetir la simulación con otros parámetros sin reescribir el programa.",
+"_head": "En pocas ideas",
+"_items": [
+"La implementación debe separar la configuración, el modelo y los resultados.",
+"Así puedes repetir la simulación con otros parámetros sin reescribir el programa."
+]
 },
 {
 "t": "end",
@@ -2011,6 +2171,14 @@ window.REELS = [
 "d": 6,
 "cap": "",
 "say": "Vamos con estructura de un programa de simulación."
+},
+{
+"t": "img",
+"src": "reels-img/t6-8-8.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Estructura de cualquier simulador. Si hay controlador, es un bloque más dentro del bucle: analógico en cada paso, digital solo cada \\(T_c=nh\\).",
+"say": "Mira esta figura del tema. Estructura de cualquier simulador. Si hay controlador, es un bloque más dentro del bucle: analógico en cada paso, digital solo cada \\(T_c=nh\\)."
 },
 {
 "t": "tex",
@@ -2197,16 +2365,22 @@ window.REELS = [
 "say": "Vamos con de una ecuación de segundo orden a un sistema. Masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y. Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "De una ecuación de segundo…",
 "items": [
 "Masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y.",
 "Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
-"Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+"Elegidos por coincidir con el tema del programa; contrasta siempre con los…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y. La segunda: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Y la tercera: elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+"say": "La primera idea es esta: masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y. La segunda: vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Y la tercera: elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.",
+"_head": "En pocas ideas",
+"_items": [
+"Masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y.",
+"Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.",
+"Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes."
+]
 },
 {
 "t": "text",
@@ -2244,15 +2418,20 @@ window.REELS = [
 "say": "Vamos con runge-Kutta. Los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f. La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de f en puntos intermedios."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Runge-Kutta",
 "items": [
 "Los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f.",
-"La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de f en…"
+"La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo…"
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f. La segunda: la idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de f en puntos intermedios."
+"say": "La primera idea es esta: los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f. La segunda: la idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de f en puntos intermedios.",
+"_head": "En pocas ideas",
+"_items": [
+"Los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f.",
+"La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de f en…"
+]
 },
 {
 "t": "end",
@@ -2281,6 +2460,14 @@ window.REELS = [
 "say": "Vamos con runge-Kutta de orden 2. RK2 (punto medio). Se parte de Taylor de orden 2, w+h[f+()/h2 f'], y se aproxima el corchete por af(y+β,t+α)."
 },
 {
+"t": "img",
+"src": "reels-img/t9-11-5.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "RK4 mira la pendiente cuatro veces dentro del paso: al principio (\\(K_1\\)), dos veces en el punto medio (\\(K_2\\) y \\(K_3\\)) y al final (\\(K_4\\)). La…",
+"say": "Mira esta figura del tema. RK4 mira la pendiente cuatro veces dentro del paso: al principio (\\(K_1\\)), dos veces en el punto medio (\\(K_2\\) y \\(K_3\\)) y al final (\\(K_4\\)). La pendiente que usa es la media ponderada, con peso doble para las del medio."
+},
+{
 "t": "tex",
 "label": "La fórmula clave",
 "tex": [
@@ -2293,15 +2480,20 @@ window.REELS = [
 "say": "Ahora, la fórmula que tienes que dominar. Al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y β=()/h2 f. No la memorices sin más: piensa qué pasa si cambias cada término."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Runge-Kutta de orden 2",
 "items": [
-"Al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y β=()/h2 f.",
+"Al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y…",
 "Es de orden 2 y no necesita derivadas, pero evalúa f dos veces por paso."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y β=()/h2 f. La segunda: es de orden 2 y no necesita derivadas, pero evalúa f dos veces por paso."
+"say": "La primera idea es esta: al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y β=()/h2 f. La segunda: es de orden 2 y no necesita derivadas, pero evalúa f dos veces por paso.",
+"_head": "En pocas ideas",
+"_items": [
+"Al igualar los términos del desarrollo de dos variables salen a=1, α=h/2 y β=()/h2 f.",
+"Es de orden 2 y no necesita derivadas, pero evalúa f dos veces por paso."
+]
 },
 {
 "t": "end",
@@ -2467,16 +2659,22 @@ window.REELS = [
 "say": "Vamos con predictor-corrector. En un método implícito w(k+1) aparece a los dos lados. Se puede resolver la ecuación con Newton o usar un predictor-corrector : un método explícito (predictor) da una primera estimación de w(k+1), con ella se calcula f(w(k+1),t(k+1)) y el método implícito (corrector) da el valor final."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Predictor-corrector",
 "items": [
 "En un método implícito w(k+1) aparece a los dos lados.",
-"Se puede resolver la ecuación con Newton o usar un predictor-corrector : un método explícito…",
-"Un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el…"
+"Se puede resolver la ecuación con Newton o usar un predictor-corrector : un…",
+"Un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: en un método implícito w(k+1) aparece a los dos lados. La segunda: se puede resolver la ecuación con Newton o usar un predictor-corrector : un método explícito (predictor) da una primera estimación de w(k+1), con ella se calcula f(w(k+1),t(k+1)) y el método implícito (corrector) da el valor final. Y la tercera: un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el corrector Adams-Moulton, con los tres primeros valores calculados con RK4."
+"say": "La primera idea es esta: en un método implícito w(k+1) aparece a los dos lados. La segunda: se puede resolver la ecuación con Newton o usar un predictor-corrector : un método explícito (predictor) da una primera estimación de w(k+1), con ella se calcula f(w(k+1),t(k+1)) y el método implícito (corrector) da el valor final. Y la tercera: un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el corrector Adams-Moulton, con los tres primeros valores calculados con RK4.",
+"_head": "En pocas ideas",
+"_items": [
+"En un método implícito w(k+1) aparece a los dos lados.",
+"Se puede resolver la ecuación con Newton o usar un predictor-corrector : un método explícito…",
+"Un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el…"
+]
 },
 {
 "t": "end",
@@ -2504,6 +2702,14 @@ window.REELS = [
 "d": 6,
 "cap": "La idea es mantener el error de truncamiento local por debajo de una cota ε: cada paso tiene su propio h(k), pequeño donde la solución cambia deprisa…",
 "say": "Vamos con paso variable. La idea es mantener el error de truncamiento local por debajo de una cota ε: cada paso tiene su propio h(k), pequeño donde la solución cambia deprisa y grande donde cambia poco. Runge-Kutta-Fehlberg usa un RK de orden 4 y otro de orden 5 con las mismas evaluaciones."
+},
+{
+"t": "img",
+"src": "reels-img/t9-11-11.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Un método de paso variable usa pasos largos mientras la solución cambia poco y los acorta en la zona donde cambia deprisa. Así mantiene el error por…",
+"say": "Mira esta figura del tema. Un método de paso variable usa pasos largos mientras la solución cambia poco y los acorta en la zona donde cambia deprisa. Así mantiene el error por debajo de la tolerancia con menos cálculo que un paso fijo pequeño."
 },
 {
 "t": "tex",
@@ -2558,16 +2764,22 @@ window.REELS = [
 "say": "Vamos con solvers de Simulink. Configuración del modelo → Solver. Variable-step : ode45 por defecto."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Solvers de Simulink",
 "items": [
 "Configuración del modelo → Solver.",
 "Variable-step : ode45 por defecto.",
-"Fixed-step : ode1 es Euler; ode2 , ode3 , ode4 , ode5 y ode8 son Runge-Kutta de ese orden."
+"Fixed-step : ode1 es Euler; ode2 , ode3 , ode4 , ode5 y ode8 son Runge-Kutta de…"
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: configuración del modelo → Solver. La segunda: variable-step : ode45 por defecto. Y la tercera: fixed-step : ode1 es Euler; ode2, ode3, ode4, ode5 y ode8 son Runge-Kutta de ese orden."
+"say": "La primera idea es esta: configuración del modelo → Solver. La segunda: variable-step : ode45 por defecto. Y la tercera: fixed-step : ode1 es Euler; ode2, ode3, ode4, ode5 y ode8 son Runge-Kutta de ese orden.",
+"_head": "En pocas ideas",
+"_items": [
+"Configuración del modelo → Solver.",
+"Variable-step : ode45 por defecto.",
+"Fixed-step : ode1 es Euler; ode2 , ode3 , ode4 , ode5 y ode8 son Runge-Kutta de ese orden."
+]
 },
 {
 "t": "end",
@@ -2597,6 +2809,14 @@ window.REELS = [
 "say": "Vamos con ecuaciones rígidas. Paso máximo estable con Euler. Un sistema es rígido cuando tiene dinámicas muy rápidas junto a otras muy lentas."
 },
 {
+"t": "img",
+"src": "reels-img/t9-11-13.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Según el paso, el factor \\(1+\\lambda h\\) cae en una de tres zonas. Solo la solución numérica de las dos primeras tiende a 0 como la real.",
+"say": "Mira esta figura del tema. Según el paso, el factor \\(1+\\lambda h\\) cae en una de tres zonas. Solo la solución numérica de las dos primeras tiende a 0 como la real."
+},
+{
 "t": "tex",
 "label": "La fórmula clave",
 "tex": [
@@ -2609,15 +2829,20 @@ window.REELS = [
 "say": "Ahora, la fórmula que tienes que dominar. La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto durante toda la simulación aunque lo que interese sea la escala lenta. No la memorices sin más: piensa qué pasa si cambias cada término."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Ecuaciones rígidas",
 "items": [
-"La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto…",
+"La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso…",
 "Caso mínimo: y'=λ y, λlt0, cuya solución α e^{λ t} tiende a 0."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: la rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto durante toda la simulación aunque lo que interese sea la escala lenta. La segunda: caso mínimo: y'=λ y, λlt0, cuya solución α e^{λ t} tiende a 0."
+"say": "La primera idea es esta: la rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto durante toda la simulación aunque lo que interese sea la escala lenta. La segunda: caso mínimo: y'=λ y, λlt0, cuya solución α e^{λ t} tiende a 0.",
+"_head": "En pocas ideas",
+"_items": [
+"La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto…",
+"Caso mínimo: y'=λ y, λlt0, cuya solución α e^{λ t} tiende a 0."
+]
 },
 {
 "t": "end",
@@ -2647,8 +2872,8 @@ window.REELS = [
 "say": "Vamos con y'=-10y, α=1. Límite hlt2/10=0,2. Con h=0,1 la solución cae a 0 en un paso."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "y'=-10y, α=1",
 "items": [
 "Límite hlt2/10=0,2.",
 "Con h=0,1 la solución cae a 0 en un paso.",
@@ -2656,7 +2881,13 @@ window.REELS = [
 ],
 "d": 11,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: límite hlt2/10=0,2. La segunda: con h=0,1 la solución cae a 0 en un paso. Y la tercera: con h=0,19 el factor es -0,9: oscila pero decae."
+"say": "La primera idea es esta: límite hlt2/10=0,2. La segunda: con h=0,1 la solución cae a 0 en un paso. Y la tercera: con h=0,19 el factor es -0,9: oscila pero decae.",
+"_head": "En pocas ideas",
+"_items": [
+"Límite hlt2/10=0,2.",
+"Con h=0,1 la solución cae a 0 en un paso.",
+"Con h=0,19 el factor es -0,9: oscila pero decae."
+]
 },
 {
 "t": "end",
@@ -2686,15 +2917,20 @@ window.REELS = [
 "say": "Vamos con ejemplo físico. Un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra de minutos, o una suspensión con una masa pequeña unida a otra muy grande (M_{1}=10, M_{2}=1000). Hay que simular minutos con un paso que respete los milisegundos."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Ejemplo físico",
 "items": [
-"Un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra…",
+"Un circuito o un sistema térmico con una constante de tiempo de milisegundos…",
 "Hay que simular minutos con un paso que respete los milisegundos."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra de minutos, o una suspensión con una masa pequeña unida a otra muy grande (M_{1}=10, M_{2}=1000). La segunda: hay que simular minutos con un paso que respete los milisegundos."
+"say": "La primera idea es esta: un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra de minutos, o una suspensión con una masa pequeña unida a otra muy grande (M_{1}=10, M_{2}=1000). La segunda: hay que simular minutos con un paso que respete los milisegundos.",
+"_head": "En pocas ideas",
+"_items": [
+"Un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra…",
+"Hay que simular minutos con un paso que respete los milisegundos."
+]
 },
 {
 "t": "end",
@@ -2762,15 +2998,28 @@ window.REELS = [
 "say": "Vamos con con control por computador (discreto). El controlador solo actúa cada periodo T_{c}=nh, con n entero. Entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden cero), mientras la planta sigue integrándose con el paso h."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "img",
+"src": "reels-img/t9-11-18.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "En el control por computador, el controlador solo ve la salida cada \\(T_c\\) y mantiene la acción constante hasta la siguiente muestra. La planta…",
+"say": "Mira esta figura del tema. En el control por computador, el controlador solo ve la salida cada \\(T_c\\) y mantiene la acción constante hasta la siguiente muestra. La planta sigue siendo continua, y por eso se integra con el paso \\(h\\), más pequeño."
+},
+{
+"t": "mapa",
+"head": "Con control por computador…",
 "items": [
 "El controlador solo actúa cada periodo T_{c}=nh, con n entero.",
-"Entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden…"
+"Entre dos actuaciones la salida del controlador se mantiene constante…"
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: el controlador solo actúa cada periodo T_{c}=nh, con n entero. La segunda: entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden cero), mientras la planta sigue integrándose con el paso h."
+"say": "La primera idea es esta: el controlador solo actúa cada periodo T_{c}=nh, con n entero. La segunda: entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden cero), mientras la planta sigue integrándose con el paso h.",
+"_head": "En pocas ideas",
+"_items": [
+"El controlador solo actúa cada periodo T_{c}=nh, con n entero.",
+"Entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden…"
+]
 },
 {
 "t": "end",
@@ -2862,6 +3111,14 @@ window.REELS = [
 "d": 6,
 "cap": "Es el más sencillo, pero con error proporcional al paso.",
 "say": "Vamos con integración numérica: Euler. El método de Euler avanza la solución con la pendiente en el instante actual. Es el más sencillo, pero con error proporcional al paso."
+},
+{
+"t": "img",
+"src": "reels-img/t9-11-20.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Un paso de Euler: se parte del punto conocido, se avanza \\(h\\) siguiendo la tangente y se llega a \\(w(k+1)\\). Como la solución se curva, la tangente…",
+"say": "Mira esta figura del tema. Un paso de Euler: se parte del punto conocido, se avanza \\(h\\) siguiendo la tangente y se llega a \\(w(k+1)\\). Como la solución se curva, la tangente se separa de ella: esa distancia es el error local, proporcional a \\(h\\)."
 },
 {
 "t": "tex",
@@ -3013,15 +3270,20 @@ window.REELS = [
 "say": "Vamos con simulación de eventos discretos. Algunos sistemas cambian solo en instantes concretos (colas, máquinas). Se simulan avanzando de evento en evento, no con un paso fijo."
 },
 {
-"t": "steps",
-"head": "En pocas ideas",
+"t": "mapa",
+"head": "Simulación de eventos discretos",
 "items": [
 "Algunos sistemas cambian solo en instantes concretos (colas, máquinas).",
 "Se simulan avanzando de evento en evento, no con un paso fijo."
 ],
 "d": 9,
 "cap": "Léelo una vez y explícalo con tus palabras: así se queda.",
-"say": "La primera idea es esta: algunos sistemas cambian solo en instantes concretos (colas, máquinas). La segunda: se simulan avanzando de evento en evento, no con un paso fijo."
+"say": "La primera idea es esta: algunos sistemas cambian solo en instantes concretos (colas, máquinas). La segunda: se simulan avanzando de evento en evento, no con un paso fijo.",
+"_head": "En pocas ideas",
+"_items": [
+"Algunos sistemas cambian solo en instantes concretos (colas, máquinas).",
+"Se simulan avanzando de evento en evento, no con un paso fijo."
+]
 },
 {
 "t": "end",
@@ -3094,6 +3356,14 @@ window.REELS = [
 "d": 6,
 "cap": "",
 "say": "Vamos con lo esencial · Predicción y análisis del error."
+},
+{
+"t": "img",
+"src": "reels-img/t12-13-1.webp",
+"head": "Míralo en la figura",
+"d": 9,
+"cap": "Misma entrada, dos formas de realimentar. Con ARX se vuelve a empezar desde la medida en cada muestra; con OE el modelo se simula solo.",
+"say": "Mira esta figura del tema. Misma entrada, dos formas de realimentar. Con ARX se vuelve a empezar desde la medida en cada muestra; con OE el modelo se simula solo."
 },
 {
 "t": "steps",
