@@ -1,10 +1,25 @@
 /* Sugerencias de las guías.
-   Cada página lleva un recuadro para anotar qué mejorar. Lo anotado se guarda en
-   este navegador (no se envía a ningún sitio), se revisa en un panel con todas las
-   asignaturas juntas y se copia o se descarga de una vez para pedir los cambios. */
+   Cada página lleva un recuadro para proponer mejoras. «Enviar en GitHub» abre una issue
+   rellenada en helionacon-ui/GIEIA-UPCT; las que llevan la etiqueta «aprobada» se vuelcan a
+   sugerencias.csv (Action) y se muestran aquí debajo. «Guardar solo aquí» sigue guardando en el navegador. */
 (function () {
   'use strict';
   var CLAVE = 'apuntes-sugerencias', TOPE = 500, TOPE_TEXTO = 1200;
+  var REPO = 'https://github.com/helionacon-ui/GIEIA-UPCT',
+      CSV = 'https://raw.githubusercontent.com/helionacon-ui/GIEIA-UPCT/main/sugerencias.csv';
+  function leeCSV(t) {
+    var filas = [], f = [], c = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { f.push(c); c = ''; }
+      else if (ch === '\n') { f.push(c); filas.push(f); f = []; c = ''; }
+      else if (ch !== '\r') c += ch;
+    }
+    if (c || f.length) { f.push(c); filas.push(f); }
+    return filas;
+  }
   var TIPOS = [
     ['fallo', 'Hay un error'],
     ['confuso', 'No se entiende'],
@@ -23,8 +38,9 @@
     catch (e) { return false; }
   }
   function guia() {
-    var t = (document.title || '').split('·');
-    if (t.length >= 2) return t[t.length - 2].trim();
+    var t = (document.title || '').split('·').map(function (x) { return x.trim(); }).filter(Boolean);
+    while (t.length > 1 && /^(apuntes|gu[ií]a)/i.test(t[t.length - 1])) t.pop();
+    if (t.length >= 2) return t[t.length - 1];
     var p = location.pathname.split('/').filter(Boolean);
     return p.length ? decodeURIComponent(p[0]).replace(/-/g, ' ') : 'Guía';
   }
@@ -105,6 +121,7 @@
       '.sug-todas{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}' +
       '.sug-g{margin:0 0 6px;font:600 .9em/1.4 var(--display);color:var(--fg)}' +
       '.sug-p{margin:10px 0 4px;font-size:.8em;color:var(--muted)}' +
+      '.sug-pub{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.sug-pub .tx{white-space:pre-line}' +
       '.sug-vacio{margin:14px 0 0;font-size:.84em;color:var(--muted)}' +
       '.sug .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;'+
       'clip:rect(0 0 0 0);white-space:nowrap;border:0}'+
@@ -124,15 +141,17 @@
     var opciones = TIPOS.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('');
     sec.innerHTML =
       '<h2 id="sug-t">¿Qué mejorarías de esta página?</h2>' +
-      '<p class="sug-i">Se guarda solo en este navegador: no se envía a ningún sitio. Luego puedes repasarlas todas juntas y copiarlas de una vez.</p>' +
+      '<p class="sug-i">«Enviar» la publica como propuesta en GitHub (hace falta una cuenta gratuita). Si se aprueba, aparece aquí debajo para todos.</p>' +
       '<label class="sr-only" for="sug-tx">Tu sugerencia</label>' +
       '<textarea id="sug-tx" maxlength="' + TOPE_TEXTO + '" placeholder="Por ejemplo: el paso de la tabla D-H a la matriz va muy rápido, hace falta un ejemplo intermedio."></textarea>' +
       '<div class="sug-f">' +
       '<label class="sr-only" for="sug-tp">Tipo</label><select id="sug-tp">' + opciones + '</select>' +
-      '<button type="button" class="pr sug-add">Guardar</button>' +
+      '<button type="button" class="pr sug-env">Enviar en GitHub</button>' +
+      '<button type="button" class="sug-add">Guardar solo aquí</button>' +
       '<button type="button" class="sug-ver"></button>' +
       '</div><p class="sug-ok" role="status"></p>' +
-      '<div class="sug-todas" hidden></div>';
+      '<div class="sug-todas" hidden></div>' +
+      '<div class="sug-pub" hidden><p class="sug-g">Sugerencias aprobadas de esta página</p><ul class="sug-l"></ul></div>';
 
     if (pager && pager.parentNode) pager.parentNode.insertBefore(sec, pager);
     else destino.parentNode ? destino.parentNode.insertBefore(sec, destino.nextSibling) : destino.appendChild(sec);
@@ -242,9 +261,41 @@
       l.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 7),
                fecha: new Date().toISOString(), guia: guia(), pagina: pagina(),
                titulo: titulo(), tipo: tp.value, texto: t.slice(0, TOPE_TEXTO) });
-      if (guardar(l)) { tx.value = ''; pinta(); avisa('Guardada. Solo está en este navegador.'); }
+      if (guardar(l)) { tx.value = ''; pinta(); avisa('Guardada solo en este navegador. Para que llegue, usa «Enviar en GitHub».'); }
       else avisa('No he podido guardarla: el navegador no deja escribir aquí.');
     });
+    var bEnv = sec.querySelector('.sug-env');
+    bEnv.addEventListener('click', function () {
+      var t = tx.value.trim();
+      if (!t) { tx.focus(); avisa('Escribe primero qué mejorarías.'); return; }
+      var q = { template: 'sugerencia.yml', title: 'Sugerencia: ' + guia() + ' · ' + titulo(), texto: t.slice(0, TOPE_TEXTO),
+                tipo: etiqueta(tp.value), guia: guia(), pagina: pagina(), url: location.origin + location.pathname };
+      var u = REPO + '/issues/new?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
+      var w = window.open(u, '_blank');
+      if (w) { try { w.opener = null; } catch (e) {} } else location.href = u;
+      avisa('Se ha abierto GitHub con tu sugerencia escrita: pulsa «Create» para enviarla.');
+    });
+    /* sugerencias aprobadas (sugerencias.csv del repositorio del portal) */
+    (function () {
+      var pub = sec.querySelector('.sug-pub'), ul = pub.querySelector('ul');
+      if (!window.fetch) return;
+      fetch(CSV, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
+        var filas = leeCSV(txt); if (filas.length < 2) return;
+        var cab = filas[0], idx = {}; cab.forEach(function (c, i) { idx[c] = i; });
+        var mias = filas.slice(1).filter(function (f) { return f[idx.guia] === guia() && f[idx.pagina] === pagina(); });
+        if (!mias.length) return;
+        mias.reverse().forEach(function (f) {
+          var li = document.createElement('li');
+          li.innerHTML = '<div class="sug-c"><span class="tp">' + esc(f[idx.tipo] || 'Sugerencia') + '</span><span class="pg">' +
+            (f[idx.estado] === 'hecha' ? '✓ hecha' : 'pendiente') + '</span><span class="fh">' + esc(f[idx.fecha] || '') +
+            '</span></div><p class="tx"></p>';
+          li.querySelector('.tx').textContent = f[idx.texto] || '';
+          if (f[idx.enlace]) { var a = document.createElement('a'); a.href = f[idx.enlace]; a.textContent = 'Ver en GitHub #' + f[idx.numero]; a.rel = 'noopener'; a.style.fontSize = '.82em'; li.appendChild(a); }
+          ul.appendChild(li);
+        });
+        pub.hidden = false;
+      })['catch'](function () {});
+    })();
     bVer.addEventListener('click', function () {
       todas.hidden = !todas.hidden;
       pinta();
