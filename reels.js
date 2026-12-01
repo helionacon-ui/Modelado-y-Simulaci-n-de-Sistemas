@@ -341,44 +341,85 @@ function narra(sc) {
   }
   return p.join(' ');
 }
+/* hash del texto hablado: nombre del audio pregenerado (audio/<hash>.mp3) */
+function hashTxt(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+var VEL = 1; try { VEL = +localStorage.getItem('reels-vel') || 1; } catch (e) {}
+var AU = null;
+function vozPara() { if (window.speechSynthesis) speechSynthesis.cancel(); if (AU) { AU.onended = AU.onerror = null; AU.pause(); AU = null; } }
 function voz(texto, fin) {
+  var txt = hablable(texto), h = hashTxt(txt); vozPara();
+  if (window.REELS_AUDIO && window.REELS_AUDIO[h]) {
+    var a = new Audio((window.REELS_AUDIO_BASE || 'audio/') + h + '.mp3'); a.playbackRate = VEL; AU = a;
+    var done = false, f = function () { if (done) return; done = true; if (AU === a) AU = null; fin && fin(); };
+    a.onended = f; a.onerror = function () { if (AU !== a) return; AU = null; vozSint(txt, fin); };
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (AU === a) { AU = null; vozSint(txt, fin); } });
+    return a;
+  }
+  return vozSint(txt, fin);
+}
+function vozSint(txt, fin) {
   if (!window.speechSynthesis) { fin && fin(); return null; }
-  var u = new SpeechSynthesisUtterance(hablable(texto)); u.lang = 'es-ES'; if (VOZ.v) u.voice = VOZ.v; u.rate = 1.04; u.pitch = 1;
+  var u = new SpeechSynthesisUtterance(txt); u.lang = 'es-ES'; if (VOZ.v) u.voice = VOZ.v; u.rate = Math.min(2, 1.04 * VEL); u.pitch = 1;
   u.onend = u.onerror = function () { fin && fin(); };
   speechSynthesis.cancel(); speechSynthesis.speak(u); return u;
 }
+var PUEDE_VOZ = !!(window.speechSynthesis || window.REELS_AUDIO);
 
-/* ---------- botón de silencio: común a todos los reels ---------- */
+/* ---------- progreso guardado en este navegador ---------- */
+var PK = 'reels-prog:' + location.pathname.replace(/[^/]*$/, '');
+function prog() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } }
+function progSet(f) { var o = prog(); o.seen = o.seen || {}; o.pos = o.pos || {}; o.ans = o.ans || {}; o.fails = o.fails || {}; f(o); try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) {} pintaProg(); return o; }
+function pintaProg() { var o = prog(), s = o.seen || {};
+  [].forEach.call(document.querySelectorAll('.reel[data-id]'), function (el) { var v = el.querySelector('.reel-visto'); if (v) v.hidden = !s[el.getAttribute('data-id')]; });
+  var c = document.getElementById('reels-cnt'); if (c && window.REELS) { var n = window.REELS.filter(function (r) { return s[r.id]; }).length; c.textContent = 'Vistos: ' + n + ' / ' + window.REELS.length; }
+  var lc = document.getElementById('lecciones-cnt'); if (lc && window.LECCIONES) { var m = window.LECCIONES.filter(function (r) { return s[r.id]; }).length; lc.textContent = 'Lecciones terminadas: ' + m + ' / ' + window.LECCIONES.length; }
+  if (window.__fallos) window.__fallos(); }
+
+/* ---------- botón de silencio y velocidad: comunes a todos los reels ---------- */
 function pintaVoz() {
   [].forEach.call(document.querySelectorAll('.reel-mute'), function (b) { b.textContent = VOZ.on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', VOZ.on ? 'false' : 'true'); b.setAttribute('aria-label', VOZ.on ? 'Silenciar la voz' : 'Activar la voz'); b.title = b.getAttribute('aria-label'); });
   [].forEach.call(document.querySelectorAll('.reel-voz'), function (b) { b.textContent = VOZ.on ? '🔊 Voz activada' : '🔇 Activar la voz'; b.setAttribute('aria-pressed', VOZ.on ? 'true' : 'false'); });
+  [].forEach.call(document.querySelectorAll('.reel-vel'), function (b) { b.textContent = String(VEL).replace('.', ',') + '×'; });
 }
 function setVoz(on) { VOZ.on = on; try { localStorage.setItem('reels-voz', on ? '1' : '0'); } catch (e) {}
-  if (!window.speechSynthesis) return; if (!on) speechSynthesis.cancel(); else VOZ.v = VOZ.v || pickVoice(); pintaVoz(); }
+  if (!on) vozPara(); else if (window.speechSynthesis) VOZ.v = VOZ.v || pickVoice(); pintaVoz(); }
+function setVel(v) { VEL = v; try { localStorage.setItem('reels-vel', String(v)); } catch (e) {} if (AU) AU.playbackRate = v; pintaVoz(); }
+var ACTIVO = null;
+document.addEventListener('keydown', function (e) {
+  if (!ACTIVO || e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea|button/i.test((e.target.tagName || '')) && e.key === ' ') return;
+  if (/input|select|textarea/i.test(e.target.tagName || '')) return;
+  var r = ACTIVO.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === ' ' || e.key === 'k') { e.preventDefault(); ACTIVO.__toggle(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); ACTIVO.__salta(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); ACTIVO.__salta(-1); }
+  else if (e.key === 'm') { setVoz(!VOZ.on); }
+});
 
 /* ---------- reproductor de un reel ---------- */
 function Reel(el, R) {
   theme(el);
-  var total = R.scenes.reduce(function (s, x) { return s + (x.d || 7); }, 0), t = 0, playing = false, last = 0;
+  var total = R.scenes.reduce(function (s, x) { return s + (x.d || 7); }, 0), t = 0, playing = false, last = 0, ovU = null;
   el.innerHTML = '<div class="reel-frame"><canvas width="' + W * SC + '" height="' + H * SC + '" role="img" aria-label="' + R.title.replace(/"/g, '') + '"></canvas>' +
-    '<button type="button" class="reel-play" aria-label="Reproducir">▶</button>' + (window.speechSynthesis ? '<button type="button" class="reel-mute"></button>' : '') + '</div>' +
-    '<div class="reel-bar"><a class="reel-go" href="' + R.link + '">Ir al tema →</a></div>';
-  var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), D = Draw(ctx), bp = el.querySelector('.reel-play');
+    '<button type="button" class="reel-play" aria-label="Reproducir">▶</button>' + (PUEDE_VOZ ? '<button type="button" class="reel-mute"></button>' : '') +
+    '<div class="reel-try" hidden></div><div class="reel-sl" hidden><label><span></span><input type="range" min="0" max="1000" value="0"></label></div></div>' +
+    '<div class="reel-bar"><a class="reel-go" href="' + R.link + '">Ir al tema →</a><span class="reel-visto" hidden>✓ Visto</span><button type="button" class="reel-vel" title="Velocidad"></button></div>' +
+    '<details class="reel-tx"><summary>Texto del vídeo</summary><div></div></details>';
+  var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), D = Draw(ctx), bp = el.querySelector('.reel-play'), fr = el.querySelector('.reel-frame');
+  var tryBox = el.querySelector('.reel-try'), sl = el.querySelector('.reel-sl'), slIn = sl.querySelector('input');
+  function acc0(i) { var a = 0; for (var k = 0; k < i; k++) a += R.scenes[k].d || 7; return a; }
   function at(tt) { var acc = 0; for (var i = 0; i < R.scenes.length; i++) { var d = R.scenes[i].d || 7; if (tt < acc + d || i === R.scenes.length - 1) return { i: i, u: clamp((tt - acc) / d, 0, 1), acc: acc }; acc += d; } }
   function render() {
-    var p = at(t), sc = R.scenes[p.i];
+    var p = at(t), sc = R.scenes[p.i], uu = ovU !== null && sc.interactive ? ovU : p.u;
     ctx.setTransform(SC, 0, 0, SC, 0, 0);
     motionBg(D, t);
-    /* barras de historia */
     var n = R.scenes.length, bw = (W - 40 - (n - 1) * 6) / n;
     R.scenes.forEach(function (s, i) { var f = i < p.i ? 1 : (i === p.i ? p.u : 0); D.rrect(20 + i * (bw + 6), 18, bw, 5, 2.5, null, mixA('fg', .22)); if (f > 0) D.rrect(20 + i * (bw + 6), 18, bw * f, 5, 2.5, null, col('fg')); });
-    D.text(R.tema, 22, 66, { s: 20, bold: true, mono: true, c: 'acc', maxw: W - 44 });
+    D.text(R.tema, 22, 66, { s: 20, bold: true, mono: true, c: 'acc', maxw: W - 90 });
     D.text(R.title, 22, 108, { s: 32, bold: true, maxw: W - 44 });
-    var dd = sc.d || 7, ts = p.u * dd, fade = ease(seg(ts, 0, .35)), out = p.i === R.scenes.length - 1 ? 1 : 1 - ease(seg(ts, dd - .35, dd));
+    var dd = sc.d || 7, ts = p.u * dd, fade = ease(seg(ts, 0, .35)), out = p.i === R.scenes.length - 1 || ovU !== null ? 1 : 1 - ease(seg(ts, dd - .35, dd));
     var zoom = 1 + .025 * (1 - ease(seg(ts, 0, 1.2))) + .012 * p.u;
-    ctx.save(); ctx.globalAlpha = fade * out; ctx.translate(W / 2, 470); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -470); S[sc.t](D, sc, p.u, t); ctx.restore();
-    /* subtítulo tipo karaoke: se van iluminando las palabras */
-    if (sc.cap) {
+    ctx.save(); ctx.globalAlpha = fade * out; ctx.translate(W / 2, 470); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -470); S[sc.t](D, sc, uu, t); ctx.restore();
+    if (sc.cap && !(sc.interactive && !playing) && !trying && !asking) {
       var cg = ease(seg(ts, .15, .6));
       if (cg > 0) {
         D.rrect(16, 790 + (1 - cg) * 40, W - 32, 150, 20, null, mixA('bg2', .86 * cg));
@@ -389,75 +430,135 @@ function Reel(el, R) {
       }
     }
     if (p.i > 0) wipe(D, seg(ts, 0, .5));
+    /* deslizador de las escenas interactivas: visible en pausa */
+    var showSl = !!sc.interactive && !playing && !asking && !trying;
+    if (sl.hidden === showSl) { sl.hidden = !showSl; if (showSl) { sl.querySelector('span').textContent = '👆 ' + (sc.interactive === true ? 'Muévelo tú' : sc.interactive); slIn.value = Math.round((ovU !== null ? ovU : p.u) * 1000); } }
   }
+  slIn.addEventListener('input', function (e) { ovU = slIn.value / 1000; render(); });
+  slIn.addEventListener('click', function (e) { e.stopPropagation(); }); sl.addEventListener('click', function (e) { e.stopPropagation(); });
   var spk = { i: -1, busy: false };
-  function sceneEnd(i) { var acc = 0; for (var k = 0; k <= i; k++) acc += R.scenes[k].d || 7; return acc; }
-  function hablaEscena(i) { spk.i = i; if (!VOZ.on || !window.speechSynthesis) { spk.busy = false; return; } spk.busy = true;
-    var txt = narra(R.scenes[i]), est = 2 + hablable(txt).split(' ').length * .5;
+  function sceneEnd(i) { return acc0(i) + (R.scenes[i].d || 7); }
+  function hablaEscena(i) { spk.i = i; if (!VOZ.on || !PUEDE_VOZ) { spk.busy = false; return; } spk.busy = true;
+    var txt = narra(R.scenes[i]), est = 2 + hablable(txt).split(' ').length * .5 / VEL;
     voz(txt, function () { if (spk.i === i) spk.busy = false; });
     setTimeout(function () { if (spk.i === i) spk.busy = false; }, est * 1000 + 2500); }
-  function frame(ts) { if (!playing) return; var dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts;
-    var i = at(t).i; if (i !== spk.i) hablaEscena(i);
+  /* «inténtalo tú»: antes de mostrar el paso sc.try, se para y te deja pensar */
+  var tried = {}, trying = false, tryT = null;
+  function tryU(sc) { var n = sc.items.length; return .06 + sc.try / (n + .8) * .8 - .01; }
+  function tryStart(i) { var sc = R.scenes[i]; tried[i] = true; trying = true; playing = false; vozPara(); spk.busy = false; spk.i = -1;
+    t = acc0(i) + tryU(sc) * (sc.d || 7); render(); bp.hidden = true;
+    var n = 6; tryBox.hidden = false;
+    tryBox.innerHTML = '<p><b>✍ Inténtalo tú</b>' + (sc.tryq || '¿Cuál es el siguiente paso? Hazlo en un papel antes de seguir.') + '</p><div><span class="reel-cd">' + n + '</span><button type="button">Ver la solución ▶</button></div>';
+    if (VOZ.on) voz('Inténtalo tú. ' + (sc.tryq || 'Piensa el siguiente paso antes de seguir.'));
+    function go() { clearInterval(tryT); tryT = null; tryBox.hidden = true; trying = false; play(); }
+    tryBox.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); go(); });
+    tryBox.addEventListener('click', function (e) { e.stopPropagation(); });
+    var cdn = tryBox.querySelector('.reel-cd'), wait = VOZ.on ? 4 : 0;
+    tryT = setInterval(function () { if (wait > 0) { wait--; return; } n--; cdn.textContent = n; if (n <= 0) go(); }, 1000); }
+  function frame(ts) { if (!playing) return; var dt = last ? Math.min(.05, (ts - last) / 1000) * VEL : 0; last = ts;
+    var p = at(t), i = p.i, sc = R.scenes[i];
+    if (sc.try !== undefined && !tried[i] && sc.items && p.u < tryU(sc) + .02) { tryStart(i); return; }
+    if (i !== spk.i) hablaEscena(i);
     var nt = t + dt, end = sceneEnd(i);
-    if (spk.busy && nt >= end - .25) nt = Math.max(t, end - .25);           /* espera a que acabe la frase */
-    else if (VOZ.on && !spk.busy && i < R.scenes.length - 1 && nt < end - .6 && at(t).u > .5 && spk.i === i) nt = Math.min(end - .3, nt + dt * 1.5); /* si ya ha terminado de hablar, acelera un poco */
-    for (var si = 0; si < stops.length; si++) { var st = stops[si], se = sceneEnd(st.after); if (!st.done && t < se && nt >= se - .02) { st.done = true; t = se - .05; render(); playing = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; ask(st); return; } }
+    if (spk.busy && nt >= end - .25) nt = Math.max(t, end - .25);
+    else if (VOZ.on && !spk.busy && i < R.scenes.length - 1 && nt < end - .6 && p.u > .5 && spk.i === i) nt = Math.min(end - .3, nt + dt * 1.5);
+    for (var si = 0; si < stops.length; si++) { var st = stops[si], se = sceneEnd(st.after); if (!st.done && t < se && nt >= se - .02) { st.done = true; t = se - .45; playing = false; vozPara(); spk.busy = false; ask(st); render(); return; } }
     t = nt;
-    if (t >= total || (VOZ.on && !spk.busy && i === R.scenes.length - 1 && t >= total - .3)) { t = total - 0.001; render(); pause(); t = 0; spk.i = -1; return; }
+    if (t >= total || (VOZ.on && !spk.busy && i === R.scenes.length - 1 && t >= total - .3)) { t = total - 0.001; render(); fin(); return; }
     render(); requestAnimationFrame(frame); }
-  function play() { if (playing) return; if (asking) { qz.hidden = true; asking = false; } if (t <= 0.001) stops.forEach(function (x) { x.done = false; }); playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
-  function pause() { playing = false; bp.hidden = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; spk.i = -1; }
-  el.querySelector('.reel-frame').addEventListener('click', function () { if (asking) return; playing ? pause() : play(); });
+  function fin() { pause(); progSet(function (o) { o.seen[R.id] = 1; delete o.pos[R.id]; }); t = 0; spk.i = -1; tried = {}; }
+  function play() { if (playing) return; if (trying) return; if (asking) { qz.hidden = true; asking = false; } ovU = null; sl.hidden = true;
+    if (t <= 0.001) { stops.forEach(function (x) { x.done = false; }); tried = {}; }
+    if (ACTIVO && ACTIVO !== el && ACTIVO.__playing && ACTIVO.__playing()) ACTIVO.__pause(); ACTIVO = el;
+    playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
+  function pause() { playing = false; bp.hidden = false; vozPara(); spk.busy = false; spk.i = -1;
+    if (R.lesson && t > 1 && t < total - 1) progSet(function (o) { o.pos[R.id] = t; o.last = R.id; }); render(); }
+  function salta(dir) { if (asking || trying) return; var p = at(t), i = p.i;
+    var j = dir < 0 ? (p.u * (R.scenes[i].d || 7) > 1.2 ? i : Math.max(0, i - 1)) : Math.min(R.scenes.length - 1, i + 1);
+    stops.forEach(function (x) { if (x.after < j) x.done = true; else x.done = false; });
+    t = acc0(j) + .01; spk.i = -1; vozPara(); spk.busy = false; ovU = null; render(); }
+  fr.addEventListener('click', function (e) { if (asking || trying) return; ACTIVO = el;
+    var r = fr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (e.target === bp || (x > .3 && x < .7) || !e.clientX) { playing ? pause() : play(); return; }
+    salta(x < .3 ? -1 : 1); });
   /* lección: preguntas al terminar ciertas escenas */
   var stops = R.stops || [], asking = false, qz = null, qp = null;
-  if (stops.length) { qz = document.createElement('div'); qz.className = 'reel-q'; qz.hidden = true; qz.setAttribute('aria-live', 'polite'); el.querySelector('.reel-frame').appendChild(qz);
+  if (stops.length) { qz = document.createElement('div'); qz.className = 'reel-q'; qz.hidden = true; qz.setAttribute('aria-live', 'polite'); fr.appendChild(qz);
     qz.addEventListener('click', function (e) { e.stopPropagation(); });
-    qp = document.createElement('span'); qp.className = 'reel-qp'; el.querySelector('.reel-bar').appendChild(qp); }
+    qp = document.createElement('span'); qp.className = 'reel-qp'; el.querySelector('.reel-bar').insertBefore(qp, el.querySelector('.reel-vel')); }
   function qprog() { if (!qp) return; qp.textContent = 'Aciertos: ' + stops.filter(function (x) { return x.ok; }).length + ' / ' + stops.length; }
   qprog();
-  function ask(st) { asking = true; qz.hidden = false; bp.hidden = true;
-    if (VOZ.on) voz('Pregunta. ' + st.q + '. ' + st.o.join('. '));
-    qz.innerHTML = '<p class="reel-qq"><b>Pregunta</b>' + st.q + '</p><div class="reel-qo">' + st.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="reel-qf"></p>';
+  function fmt(x) { return String(x).replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>'); }
+  function mezcla(st) { var g = st.gen ? st.gen() : { q: st.q, o: st.o.slice(), a: st.a, why: st.why }, ix = g.o.map(function (_, i) { return i; });
+    for (var i = ix.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = ix[i]; ix[i] = ix[j]; ix[j] = x; }
+    return { q: g.q, o: ix.map(function (i) { return g.o[i]; }), a: ix.indexOf(g.a), why: g.why }; }
+  function ask(st) { asking = true; qz.hidden = false; bp.hidden = true; sl.hidden = true;
+    var Q = mezcla(st);
+    if (VOZ.on) voz('Pregunta. ' + Q.q + ' Elige una opción.');
+    qz.innerHTML = '<p class="reel-qq"><b>Pregunta' + (st.gen ? ' · cambia cada vez' : '') + '</b>' + fmt(Q.q) + '</p><div class="reel-qo">' + Q.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + fmt(o) + '</button>'; }).join('') + '</div><p class="reel-qf"></p>';
     var f = qz.querySelector('.reel-qf');
-    [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'), ok = i === st.a;
-      [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (x, j) { x.disabled = true; if (j === st.a) x.classList.add('ok'); else if (j === i) x.classList.add('ko'); });
-      if (st.ok === undefined) st.ok = ok; qprog();
-      f.innerHTML = '<span>' + (ok ? '<b>¡Bien!</b> ' : '<b>No exactamente.</b> ') + (st.why || '') + '</span><button type="button" class="reel-qc">Continuar ▶</button>';
-      if (VOZ.on) voz((ok ? 'Bien. ' : 'No exactamente. ') + (st.why || ''));
+    [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'), ok = i === Q.a;
+      [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (x, j) { x.disabled = true; if (j === Q.a) x.classList.add('ok'); else if (j === i) x.classList.add('ko'); });
+      if (st.ok === undefined) st.ok = ok; qprog(); registra(st, ok);
+      f.innerHTML = '<span>' + (ok ? '<b>¡Bien!</b> ' : '<b>No exactamente.</b> ') + fmt(Q.why || '') + '</span><button type="button" class="reel-qc">Continuar ▶</button>';
+      if (VOZ.on) voz((ok ? 'Bien. ' : 'No exactamente. ') + (Q.why || ''));
       var c = f.querySelector('.reel-qc'); c.addEventListener('click', function () { qz.hidden = true; asking = false; play(); }); c.focus(); }); });
     var b0 = qz.querySelector('.reel-qo button'); if (b0) b0.focus({ preventScroll: true }); }
+  /* fallos: se guardan hasta acertarlos dos veces seguidas */
+  function registra(st, ok) { if (!st.key) return; progSet(function (o) { var f = o.fails[st.key];
+    if (!ok) o.fails[st.key] = { n: 0, l: R.id };
+    else if (f) { f.n++; if (f.n >= 2) delete o.fails[st.key]; } }); }
   var bm = el.querySelector('.reel-mute');
-  if (bm) { bm.addEventListener('click', function (e) { e.stopPropagation(); setVoz(!VOZ.on); if (VOZ.on && playing) hablaEscena(at(t).i); }); pintaVoz(); }
+  if (bm) bm.addEventListener('click', function (e) { e.stopPropagation(); setVoz(!VOZ.on); if (VOZ.on && playing) hablaEscena(at(t).i); });
+  el.querySelector('.reel-vel').addEventListener('click', function () { setVel(VEL === 1 ? 1.5 : VEL === 1.5 ? 2 : 1); });
+  /* transcripción */
+  el.querySelector('.reel-tx div').innerHTML = R.scenes.map(function (sc) { return '<p>' + narra(sc).replace(/</g, '&lt;') + '</p>'; }).join('');
+  pintaVoz(); pintaProg();
   el.__play = play; el.__pause = pause; el.__seek = function (tt) { t = tt; render(); }; el.__dur = total; el.__playing = function () { return playing; };
+  el.__ocupado = function () { return playing || asking || trying; };
+  el.__toggle = function () { if (asking || trying) return; playing ? pause() : play(); }; el.__salta = salta;
   if (R.lesson) { bp.textContent = '▶'; bp.setAttribute('aria-label', 'Empezar la lección'); }
-  t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = 0;
-  prepTex(R, function () { if (!playing) { var tt = t; t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = tt; } });
+  var poster = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2);
+  t = poster; render(); t = 0;
+  var pos = R.lesson && prog().pos ? prog().pos[R.id] : 0; if (pos) { t = pos; render(); }
+  prepTex(R, function () { if (!playing) { var tt = t; if (!tt) { t = poster; render(); t = 0; } else render(); } });
   try { new MutationObserver(function () { theme(el); if (!playing) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) {}
 }
 
-/* ---------- estilos de botones y preguntas ---------- */
+/* ---------- estilos ---------- */
 function css() { if (document.getElementById('reel-q-css')) return; var st = document.createElement('style'); st.id = 'reel-q-css';
-  st.textContent = '.reel-q{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:100%;overflow:auto;background:rgba(10,16,22,.93);color:#fff;padding:16px 16px 18px;border-radius:18px 18px 0 0;font:16px/1.4 var(--body,inherit)}.reel-q[hidden]{display:none}.reel-qq{margin:0 0 12px}.reel-qq b{display:block;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#7fd3c4;margin-bottom:6px}.reel-qo{display:flex;flex-direction:column;gap:8px}.reel-qo button,.reel-qc{font:600 15px/1.3 var(--body,inherit);text-align:left;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}.reel-qo button.ok{background:#1f7a5a;border-color:#3fd19c}.reel-qo button.ko{background:#7a2730;border-color:#f07b86}.reel-qf{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}.reel-qf:empty{display:none}.reel-qc{text-align:center;background:#7fd3c4;color:#08201b;border:0}.reel-qp{font:600 13px var(--mono,monospace);color:var(--muted)}';
+  st.textContent = '.reel-q{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:100%;overflow:auto;background:rgba(10,16,22,.97);color:#fff;padding:16px 16px 18px;border-radius:18px 18px 0 0;font:16px/1.4 var(--body,inherit)}.reel-q[hidden]{display:none}.reel-qq{margin:0 0 12px}.reel-qq b{display:block;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#7fd3c4;margin-bottom:6px}.reel-qo{display:flex;flex-direction:column;gap:8px}.reel-qo button,.reel-qc{font:600 15px/1.3 var(--body,inherit);text-align:left;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}.reel-qo button.ok{background:#1f7a5a;border-color:#3fd19c}.reel-qo button.ko{background:#7a2730;border-color:#f07b86}.reel-qf{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}.reel-qf:empty{display:none}.reel-qc{text-align:center;background:#7fd3c4;color:#08201b;border:0}.reel-qp,.reel-visto{font:600 13px var(--mono,monospace);color:var(--muted)}.reel-visto{color:var(--c6,#4cc38a)}' +
+  '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}' +
+  '.reel-mute{position:absolute;top:30px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.reel-mute:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+  '.reel-bar .reel-vel{font:700 14px/1 var(--mono,monospace);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:9px 12px;min-height:40px;min-width:52px;cursor:pointer}' +
+  '.reel-try{position:absolute;left:12px;right:12px;bottom:14px;z-index:4;background:rgba(10,16,22,.93);color:#fff;border-radius:16px;padding:14px 16px;font:16px/1.4 var(--body,inherit)}.reel-try[hidden]{display:none}.reel-try p{margin:0 0 10px}.reel-try b{display:block;color:#f0c35a;font-size:17px;margin-bottom:4px}.reel-try div{display:flex;align-items:center;gap:12px}.reel-cd{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:3px solid #f0c35a;font:700 18px var(--mono,monospace)}.reel-try button{flex:1;font:700 15px var(--body,inherit);border:0;border-radius:12px;padding:11px;background:#f0c35a;color:#2a1d00;cursor:pointer;min-height:44px}' +
+  '.reel-sl{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;background:rgba(10,16,22,.88);color:#fff;border-radius:16px;padding:12px 16px}.reel-sl[hidden]{display:none}.reel-sl label{display:flex;flex-direction:column;gap:8px;font:700 15px var(--body,inherit)}.reel-sl input{width:100%;accent-color:#7fd3c4;min-height:32px}' +
+  '.reel:empty{aspect-ratio:9/17.2}.reel-tx{margin:6px 4px 0;font-size:15px}.reel-tx summary{cursor:pointer;color:var(--muted);font-weight:600;padding:6px 0}.reel-tx p{margin:0 0 8px;line-height:1.5}' +
+  '.reel-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin:0 0 14px;font:600 14px var(--body,inherit);color:var(--muted)}.reel-tools button{font:600 14px/1 var(--body,inherit);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}.reel-help{font-size:13px;color:var(--muted);text-align:center;margin:-6px 0 14px}';
   document.head.appendChild(st); }
+function cabecera(box, tipo) {
+  css();
+  if (PUEDE_VOZ) { var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
+    bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); }); box.parentNode.insertBefore(bv, box);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) vozPara(); }); }
+  var tl = document.createElement('div'); tl.className = 'reel-tools';
+  tl.innerHTML = '<span id="' + tipo + '-cnt"></span>' + (tipo === 'lecciones' ? '<button type="button" class="reel-seguir" hidden>▶ Seguir donde lo dejé</button>' : '<button type="button" class="reel-seguir">▶ Primer reel sin ver</button>');
+  box.parentNode.insertBefore(tl, box);
+  var h = document.createElement('p'); h.className = 'reel-help'; h.textContent = 'Toca el centro para pausar, la izquierda o la derecha para ir a la escena anterior o siguiente. En el ordenador: espacio, ← → y M para la voz.';
+  box.parentNode.insertBefore(h, box);
+  return tl.querySelector('.reel-seguir'); }
+function irA(el, t) { if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { if (el.__seek && t) el.__seek(t); }, 700); }
 
 /* ---------- feed ---------- */
 function boot() { bootLecciones();
   var feed = document.getElementById('reels'); if (!feed || !window.REELS) return;
   var filtro = document.getElementById('reels-f');
   var temas = []; window.REELS.forEach(function (r) { if (temas.indexOf(r.tema) < 0) temas.push(r.tema); });
-  if (filtro) { filtro.innerHTML = '<button type="button" class="reel-chip on" data-t="">Todos (' + window.REELS.length + ')</button>' + temas.map(function (t) { return '<button type="button" class="reel-chip" data-t="' + t + '">' + t + '</button>'; }).join('');
-    filtro.addEventListener('click', function (e) { var b = e.target.closest('.reel-chip'); if (!b) return; [].forEach.call(filtro.children, function (x) { x.classList.toggle('on', x === b); }); var tt = b.getAttribute('data-t');
-      [].forEach.call(feed.children, function (x) { x.hidden = !!tt && x.getAttribute('data-tema') !== tt; }); }); }
-  css();
-  if (window.speechSynthesis) {
-    var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
-    bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); });
-    pintaVoz(); (filtro || feed).parentNode.insertBefore(bv, filtro || feed);
-    if (!document.getElementById('reel-voz-css')) { var st = document.createElement('style'); st.id = 'reel-voz-css';
-      st.textContent = '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}.reel-mute{position:absolute;top:30px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.reel-mute:focus-visible{outline:3px solid #fff;outline-offset:2px}';
-      document.head.appendChild(st); }
-    document.addEventListener('visibilitychange', function () { if (document.hidden) speechSynthesis.cancel(); });
-  }
+  if (filtro) { filtro.innerHTML = '<button type="button" class="reel-chip on" data-t="">Todos (' + window.REELS.length + ')</button>' + temas.map(function (t) { return '<button type="button" class="reel-chip" data-t="' + t + '">' + t + '</button>'; }).join('') + '<button type="button" class="reel-chip" data-t="__nv">Sin ver</button>';
+    filtro.addEventListener('click', function (e) { var b = e.target.closest('.reel-chip'); if (!b) return; [].forEach.call(filtro.children, function (x) { x.classList.toggle('on', x === b); }); var tt = b.getAttribute('data-t'), s = prog().seen || {};
+      [].forEach.call(feed.children, function (x) { x.hidden = tt === '__nv' ? !!s[x.getAttribute('data-id')] : (!!tt && x.getAttribute('data-tema') !== tt); }); }); }
+  var seg1 = cabecera(filtro || feed, 'reels');
+  seg1.addEventListener('click', function () { var s = prog().seen || {}, r = window.REELS.filter(function (x) { return !s[x.id]; })[0]; if (r) irA(document.getElementById('r-' + r.id)); });
   feed.innerHTML = window.REELS.map(function (r) { return '<article class="reel" id="r-' + r.id + '" data-tema="' + r.tema + '" data-id="' + r.id + '"></article>'; }).join('');
   var map = {}; window.REELS.forEach(function (r) { map[r.id] = r; });
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -465,21 +566,33 @@ function boot() { bootLecciones();
       if (e.intersectionRatio > .7) { if (!el.__auto) { el.__auto = 1; el.__play(); } } else if (el.__playing && el.__playing()) el.__pause(); });
   }, { threshold: [0, .7] }) : null;
   [].forEach.call(feed.children, function (el) { if (io) io.observe(el); else { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } });
+  pintaProg();
   var h = location.hash.slice(1); if (h) { var tg = document.getElementById(h); if (tg) setTimeout(function () { tg.scrollIntoView(); }, 300); }
 }
 /* ---------- lecciones largas: sin autoplay, con preguntas ---------- */
 function bootLecciones() {
-  var box = document.getElementById('lecciones-r'); if (!box || !window.LECCIONES) return; css();
-  if (window.speechSynthesis && !document.getElementById('reels')) { var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
-    bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); }); box.parentNode.insertBefore(bv, box);
-    if (!document.getElementById('reel-voz-css')) { var st = document.createElement('style'); st.id = 'reel-voz-css'; st.textContent = '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}.reel-mute{position:absolute;top:30px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}'; document.head.appendChild(st); }
-    pintaVoz(); document.addEventListener('visibilitychange', function () { if (document.hidden) speechSynthesis.cancel(); }); }
-  box.innerHTML = window.LECCIONES.map(function (r) { return '<article class="reel" id="' + r.id + '" data-id="' + r.id + '"></article>'; }).join('');
-  var map = {}; window.LECCIONES.forEach(function (r) { r.lesson = true; map[r.id] = r; });
+  var box = document.getElementById('lecciones-r'); if (!box || !window.LECCIONES) return;
+  var seg1 = cabecera(box, 'lecciones');
+  var all = window.LECCIONES.slice(), QK = {};
+  all.forEach(function (l) { (l.stops || []).forEach(function (s, k) { s.key = s.key || (l.id + ':' + k); QK[s.key] = s; }); });
+  box.innerHTML = '<article class="reel" id="l-fallos" data-id="l-fallos" hidden></article>' + all.map(function (r) { return '<article class="reel" id="' + r.id + '" data-id="' + r.id + '"></article>'; }).join('');
+  var map = {}; all.forEach(function (r) { r.lesson = true; map[r.id] = r; });
+  /* lección «Mis fallos»: se rehace con las preguntas falladas */
+  var fel = document.getElementById('l-fallos'), firma = '';
+  window.__fallos = function () { var f = prog().fails || {}, ks = Object.keys(f).filter(function (k) { return QK[k]; }), s = ks.join('|');
+    if (s === firma) return; if (fel.__ocupado && fel.__ocupado()) return; firma = s; fel.hidden = !ks.length; if (!ks.length) { fel.innerHTML = ''; return; }
+    var sc = [{ t: 'title', kick: 'REPASO', text: 'Mis fallos', sub: ks.length + ' preguntas por repasar', d: 4, say: 'Repaso de fallos. Vamos con las ' + ks.length + ' preguntas que fallaste. Cada una desaparece de aquí cuando la aciertes dos veces seguidas.' }], st = [];
+    ks.forEach(function (k, j) { var q = QK[k]; sc.push({ t: 'text', head: 'Pregunta ' + (j + 1) + ' de ' + ks.length, body: (map[f[k].l] || {}).title || '', cap: 'Piensa la respuesta antes de ver las opciones.', d: 3, say: 'Pregunta ' + (j + 1) + '.' });
+      st.push({ after: sc.length - 1, q: q.q, o: q.o, a: q.a, why: q.why, gen: q.gen, key: k }); });
+    sc.push({ t: 'end', items: ['Lo que falles vuelve aquí', 'Dos aciertos seguidos y sale', 'Repasa también la parte del vídeo'], d: 5, say: 'Fin del repaso. Lo que hayas vuelto a fallar seguirá aquí la próxima vez.' });
+    var R = { id: 'l-fallos', tema: 'Repaso', title: 'Mis fallos', link: '#lecciones-r', scenes: sc, stops: st, lesson: true, poster: 1.5 };
+    fel.__built = 1; Reel(fel, R); };
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var el = e.target;
       if (!el.__built) { if (e.isIntersecting) { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } return; }
       if (!e.isIntersecting && el.__playing && el.__playing()) el.__pause(); }); }, { rootMargin: '300px 0px' }) : null;
-  [].forEach.call(box.children, function (el) { if (io) io.observe(el); else { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } });
+  [].forEach.call(box.children, function (el) { if (el.id === 'l-fallos') return; if (io) io.observe(el); else { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } });
+  var o = prog(); if (o.last && map[o.last] && o.pos && o.pos[o.last]) { seg1.hidden = false; seg1.addEventListener('click', function () { var el = document.getElementById(o.last); if (!el.__built) { el.__built = 1; Reel(el, map[o.last]); } irA(el, o.pos[o.last]); }); }
+  window.__fallos(); pintaProg();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
