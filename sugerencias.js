@@ -121,6 +121,7 @@
       '.sug-todas{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}' +
       '.sug-g{margin:0 0 6px;font:600 .9em/1.4 var(--display);color:var(--fg)}' +
       '.sug-p{margin:10px 0 4px;font-size:.8em;color:var(--muted)}' +
+      '.sug-sup{font-size:.82em;font-weight:700;border:2px solid var(--warn,#b2482a);color:var(--warn,#b2482a);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}' +
       '.sug-pub{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.sug-pub .tx{white-space:pre-line}' +
       '.sug-vacio{margin:14px 0 0;font-size:.84em;color:var(--muted)}' +
       '.sug .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;'+
@@ -264,6 +265,24 @@
       if (guardar(l)) { tx.value = ''; pinta(); avisa('Guardada solo en este navegador. Para que llegue, usa «Enviar en GitHub».'); }
       else avisa('No he podido guardarla: el navegador no deja escribir aquí.');
     });
+    /* botón «Supervisar»: solo aparece en el navegador del responsable.
+       Se activa una vez abriendo cualquier página con ?supervisar=on (y se quita con ?supervisar=off). */
+    (function () {
+      var K = 'apuntes-supervisor', m = /[?&]supervisar=(on|off)\b/.exec(location.search);
+      try { if (m) { if (m[1] === 'on') localStorage.setItem(K, '1'); else localStorage.removeItem(K); } } catch (e) {}
+      var on = false; try { on = localStorage.getItem(K) === '1'; } catch (e) {}
+      if (!on) return;
+      var a = document.createElement('a');
+      a.href = REPO + '/issues'; a.target = '_blank'; a.rel = 'noopener'; a.className = 'sug-sup';
+      a.textContent = '🛡 Supervisar';
+      sec.querySelector('.sug-f').appendChild(a);
+      if (window.fetch) fetch('https://api.github.com/repos/helionacon-ui/GIEIA-UPCT/issues?labels=sugerencia&state=open&per_page=100')
+        .then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+          var n = (l || []).filter(function (i) { return !(i.labels || []).some(function (x) { return x.name === 'aprobada'; }); }).length;
+          if (n) a.textContent = '🛡 Supervisar (' + n + ' por revisar)';
+        })['catch'](function () {});
+      if (m && m[1] === 'on') avisa('Modo supervisor activado en este navegador.');
+    })();
     var bEnv = sec.querySelector('.sug-env');
     bEnv.addEventListener('click', function () {
       var t = tx.value.trim();
