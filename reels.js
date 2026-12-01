@@ -1,6 +1,6 @@
 /* Reels verticales (9:16) de Control por Computador.
    Cada reel es una lista de escenas declarativas (window.REELS, en reels-data.js).
-   El feed (#reels) reproduce cada reel al verlo, se pausa al tocarlo y se descarga en vídeo. */
+   El feed (#reels) reproduce cada reel al verlo, se pausa al tocarlo . */
 (function () {
 'use strict';
 var W = 540, H = 960, SC = 2;
@@ -354,8 +354,8 @@ function Reel(el, R) {
   var total = R.scenes.reduce(function (s, x) { return s + (x.d || 7); }, 0), t = 0, playing = false, last = 0;
   el.innerHTML = '<div class="reel-frame"><canvas width="' + W * SC + '" height="' + H * SC + '" role="img" aria-label="' + R.title.replace(/"/g, '') + '"></canvas>' +
     '<button type="button" class="reel-play" aria-label="Reproducir">▶</button></div>' +
-    '<div class="reel-bar"><a class="reel-go" href="' + R.link + '">Ir al tema →</a><button type="button" class="reel-dl">⬇ Vídeo</button></div>';
-  var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), D = Draw(ctx), bp = el.querySelector('.reel-play'), bd = el.querySelector('.reel-dl');
+    '<div class="reel-bar"><a class="reel-go" href="' + R.link + '">Ir al tema →</a></div>';
+  var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), D = Draw(ctx), bp = el.querySelector('.reel-play');
   function at(tt) { var acc = 0; for (var i = 0; i < R.scenes.length; i++) { var d = R.scenes[i].d || 7; if (tt < acc + d || i === R.scenes.length - 1) return { i: i, u: clamp((tt - acc) / d, 0, 1), acc: acc }; acc += d; } }
   function render() {
     var p = at(t), sc = R.scenes[p.i];
@@ -400,18 +400,6 @@ function Reel(el, R) {
   function pause() { playing = false; bp.hidden = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; spk.i = -1; }
   el.querySelector('.reel-frame').addEventListener('click', function () { playing ? pause() : play(); });
   el.__play = play; el.__pause = pause; el.__seek = function (tt) { t = tt; render(); }; el.__dur = total; el.__playing = function () { return playing; };
-  if (!(window.MediaRecorder && cv.captureStream)) bd.style.display = 'none';
-  bd.addEventListener('click', function () {
-    if (bd.disabled) return; pause();
-    var types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'], mt = '';
-    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { mt = types[i]; break; }
-    var rec; try { rec = new MediaRecorder(cv.captureStream(30), mt ? { mimeType: mt, videoBitsPerSecond: 6e6 } : undefined); } catch (e) { return; }
-    var chunks = [], t0 = null; rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = function () { var ext = /mp4/.test(rec.mimeType || mt) ? 'mp4' : 'webm', a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || mt })); a.download = R.id + '.' + ext; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); bd.disabled = false; bd.textContent = '⬇ Vídeo'; t = 0; render(); };
-    bd.disabled = true; t = 0; rec.start(250);
-    function step(ts) { if (t0 === null) t0 = ts; t = Math.min(total - .001, (ts - t0) / 1000); render(); bd.textContent = 'Grabando… ' + Math.ceil(total - t) + ' s'; if ((ts - t0) / 1000 < total) requestAnimationFrame(step); else setTimeout(function () { rec.stop(); }, 300); }
-    requestAnimationFrame(step);
-  });
   t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = 0;
   prepTex(R, function () { if (!playing) { var tt = t; t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = tt; } });
   try { new MutationObserver(function () { theme(el); if (!playing) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) {}
