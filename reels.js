@@ -401,28 +401,54 @@ function Reel(el, R) {
     var nt = t + dt, end = sceneEnd(i);
     if (spk.busy && nt >= end - .25) nt = Math.max(t, end - .25);           /* espera a que acabe la frase */
     else if (VOZ.on && !spk.busy && i < R.scenes.length - 1 && nt < end - .6 && at(t).u > .5 && spk.i === i) nt = Math.min(end - .3, nt + dt * 1.5); /* si ya ha terminado de hablar, acelera un poco */
+    for (var si = 0; si < stops.length; si++) { var st = stops[si], se = sceneEnd(st.after); if (!st.done && t < se && nt >= se - .02) { st.done = true; t = se - .05; render(); playing = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; ask(st); return; } }
     t = nt;
     if (t >= total || (VOZ.on && !spk.busy && i === R.scenes.length - 1 && t >= total - .3)) { t = total - 0.001; render(); pause(); t = 0; spk.i = -1; return; }
     render(); requestAnimationFrame(frame); }
-  function play() { if (playing) return; playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
+  function play() { if (playing) return; if (asking) { qz.hidden = true; asking = false; } if (t <= 0.001) stops.forEach(function (x) { x.done = false; }); playing = true; last = 0; bp.hidden = true; spk.i = -1; requestAnimationFrame(frame); }
   function pause() { playing = false; bp.hidden = false; if (window.speechSynthesis && spk.busy) speechSynthesis.cancel(); spk.busy = false; spk.i = -1; }
-  el.querySelector('.reel-frame').addEventListener('click', function () { playing ? pause() : play(); });
+  el.querySelector('.reel-frame').addEventListener('click', function () { if (asking) return; playing ? pause() : play(); });
+  /* lección: preguntas al terminar ciertas escenas */
+  var stops = R.stops || [], asking = false, qz = null, qp = null;
+  if (stops.length) { qz = document.createElement('div'); qz.className = 'reel-q'; qz.hidden = true; qz.setAttribute('aria-live', 'polite'); el.querySelector('.reel-frame').appendChild(qz);
+    qz.addEventListener('click', function (e) { e.stopPropagation(); });
+    qp = document.createElement('span'); qp.className = 'reel-qp'; el.querySelector('.reel-bar').appendChild(qp); }
+  function qprog() { if (!qp) return; qp.textContent = 'Aciertos: ' + stops.filter(function (x) { return x.ok; }).length + ' / ' + stops.length; }
+  qprog();
+  function ask(st) { asking = true; qz.hidden = false; bp.hidden = true;
+    if (VOZ.on) voz('Pregunta. ' + st.q + '. ' + st.o.join('. '));
+    qz.innerHTML = '<p class="reel-qq"><b>Pregunta</b>' + st.q + '</p><div class="reel-qo">' + st.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="reel-qf"></p>';
+    var f = qz.querySelector('.reel-qf');
+    [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'), ok = i === st.a;
+      [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (x, j) { x.disabled = true; if (j === st.a) x.classList.add('ok'); else if (j === i) x.classList.add('ko'); });
+      if (st.ok === undefined) st.ok = ok; qprog();
+      f.innerHTML = '<span>' + (ok ? '<b>¡Bien!</b> ' : '<b>No exactamente.</b> ') + (st.why || '') + '</span><button type="button" class="reel-qc">Continuar ▶</button>';
+      if (VOZ.on) voz((ok ? 'Bien. ' : 'No exactamente. ') + (st.why || ''));
+      var c = f.querySelector('.reel-qc'); c.addEventListener('click', function () { qz.hidden = true; asking = false; play(); }); c.focus(); }); });
+    var b0 = qz.querySelector('.reel-qo button'); if (b0) b0.focus({ preventScroll: true }); }
   var bm = el.querySelector('.reel-mute');
   if (bm) { bm.addEventListener('click', function (e) { e.stopPropagation(); setVoz(!VOZ.on); if (VOZ.on && playing) hablaEscena(at(t).i); }); pintaVoz(); }
   el.__play = play; el.__pause = pause; el.__seek = function (tt) { t = tt; render(); }; el.__dur = total; el.__playing = function () { return playing; };
+  if (R.lesson) { bp.textContent = '▶'; bp.setAttribute('aria-label', 'Empezar la lección'); }
   t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = 0;
   prepTex(R, function () { if (!playing) { var tt = t; t = R.poster !== undefined ? R.poster : Math.min(total * .45, (R.scenes[0].d || 7) + 2); render(); t = tt; } });
   try { new MutationObserver(function () { theme(el); if (!playing) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); } catch (e) {}
 }
 
+/* ---------- estilos de botones y preguntas ---------- */
+function css() { if (document.getElementById('reel-q-css')) return; var st = document.createElement('style'); st.id = 'reel-q-css';
+  st.textContent = '.reel-q{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:100%;overflow:auto;background:rgba(10,16,22,.93);color:#fff;padding:16px 16px 18px;border-radius:18px 18px 0 0;font:16px/1.4 var(--body,inherit)}.reel-q[hidden]{display:none}.reel-qq{margin:0 0 12px}.reel-qq b{display:block;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#7fd3c4;margin-bottom:6px}.reel-qo{display:flex;flex-direction:column;gap:8px}.reel-qo button,.reel-qc{font:600 15px/1.3 var(--body,inherit);text-align:left;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}.reel-qo button.ok{background:#1f7a5a;border-color:#3fd19c}.reel-qo button.ko{background:#7a2730;border-color:#f07b86}.reel-qf{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}.reel-qf:empty{display:none}.reel-qc{text-align:center;background:#7fd3c4;color:#08201b;border:0}.reel-qp{font:600 13px var(--mono,monospace);color:var(--muted)}';
+  document.head.appendChild(st); }
+
 /* ---------- feed ---------- */
-function boot() {
+function boot() { bootLecciones();
   var feed = document.getElementById('reels'); if (!feed || !window.REELS) return;
   var filtro = document.getElementById('reels-f');
   var temas = []; window.REELS.forEach(function (r) { if (temas.indexOf(r.tema) < 0) temas.push(r.tema); });
   if (filtro) { filtro.innerHTML = '<button type="button" class="reel-chip on" data-t="">Todos (' + window.REELS.length + ')</button>' + temas.map(function (t) { return '<button type="button" class="reel-chip" data-t="' + t + '">' + t + '</button>'; }).join('');
     filtro.addEventListener('click', function (e) { var b = e.target.closest('.reel-chip'); if (!b) return; [].forEach.call(filtro.children, function (x) { x.classList.toggle('on', x === b); }); var tt = b.getAttribute('data-t');
       [].forEach.call(feed.children, function (x) { x.hidden = !!tt && x.getAttribute('data-tema') !== tt; }); }); }
+  css();
   if (window.speechSynthesis) {
     var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
     bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); });
@@ -440,6 +466,20 @@ function boot() {
   }, { threshold: [0, .7] }) : null;
   [].forEach.call(feed.children, function (el) { if (io) io.observe(el); else { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } });
   var h = location.hash.slice(1); if (h) { var tg = document.getElementById(h); if (tg) setTimeout(function () { tg.scrollIntoView(); }, 300); }
+}
+/* ---------- lecciones largas: sin autoplay, con preguntas ---------- */
+function bootLecciones() {
+  var box = document.getElementById('lecciones-r'); if (!box || !window.LECCIONES) return; css();
+  if (window.speechSynthesis && !document.getElementById('reels')) { var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
+    bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); }); box.parentNode.insertBefore(bv, box);
+    if (!document.getElementById('reel-voz-css')) { var st = document.createElement('style'); st.id = 'reel-voz-css'; st.textContent = '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}.reel-mute{position:absolute;top:30px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}'; document.head.appendChild(st); }
+    pintaVoz(); document.addEventListener('visibilitychange', function () { if (document.hidden) speechSynthesis.cancel(); }); }
+  box.innerHTML = window.LECCIONES.map(function (r) { return '<article class="reel" id="' + r.id + '" data-id="' + r.id + '"></article>'; }).join('');
+  var map = {}; window.LECCIONES.forEach(function (r) { r.lesson = true; map[r.id] = r; });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var el = e.target;
+      if (!el.__built) { if (e.isIntersecting) { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } return; }
+      if (!e.isIntersecting && el.__playing && el.__playing()) el.__pause(); }); }, { rootMargin: '300px 0px' }) : null;
+  [].forEach.call(box.children, function (el) { if (io) io.observe(el); else { el.__built = 1; Reel(el, map[el.getAttribute('data-id')]); } });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

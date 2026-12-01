@@ -122,7 +122,7 @@ function Player(el,spec){
   var bar=document.createElement('div');bar.className='manim-bar';
   bar.innerHTML='<button type="button" class="mp" aria-label="Reproducir">▶ Reproducir</button><button type="button" class="mr" aria-label="Volver a empezar">↺</button>'+
     '<input type="range" min="0" max="1000" value="0" aria-label="Posición de la animación"><span class="manim-t">0,0 s</span>'+
-    '<select aria-label="Velocidad"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><button type="button" class="mv" aria-label="Descargar la animación como vídeo vertical">⬇ Vídeo</button><button type="button" class="mz" aria-pressed="false">🔇 Voz</button>';
+    '<select aria-label="Velocidad"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><button type="button" class="mz" aria-pressed="false">🔇 Voz</button>';
   el.appendChild(bar);
   var tr=document.createElement('div');tr.className='manim-try';tr.innerHTML='<b>Prueba tú:</b><input type="range" min="0" max="1000" value="500" aria-label="Mover el parámetro de la animación"><button type="button">Automático</button>';el.appendChild(tr);
   var tin=tr.querySelector('input'),tauto=tr.querySelector('button'),man=null;
@@ -149,7 +149,7 @@ function Player(el,spec){
   br.addEventListener('click',function(){t=0;render();play();});
   rg.addEventListener('input',function(){t=rg.value/1000*spec.dur;render();});
   sp.addEventListener('change',function(){speed=+sp.value;});
-  var bv=bar.querySelector('.mv');if(!(window.MediaRecorder&&cv.captureStream))bv.style.display='none';
+  var bv=document.createElement('button');if(!(window.MediaRecorder&&cv.captureStream))bv.style.display='none';
   bv.addEventListener('click',function(){if(bv.disabled)return;pause();man=null;var VW=1080,VH=1920,off=document.createElement('canvas');off.width=VW;off.height=VH;var o=off.getContext('2d');
     var types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'],mt='';for(var i=0;i<types.length;i++){if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(types[i])){mt=types[i];break;}}
     var rec;try{rec=new MediaRecorder(off.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:6e6}:undefined);}catch(e){cap.textContent='Este navegador no permite grabar vídeo.';return;}
