@@ -229,15 +229,15 @@
       });
       sec.appendChild(steps);
       sec.appendChild(el('h2',null,'Las '+items.length+' páginas de la guía'));
-      var grid=el('div','an-cards');
+      var grid=null,lastG=null;
       items.forEach(function(it){
+        if(it.g!==lastG){lastG=it.g;var hg=el('h3','an-grp',esc(it.g||'Guía'));hg.style.cssText='margin:26px 0 12px;font:700 15px/1.2 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#1f4fd1)';sec.appendChild(hg);grid=el('div','an-cards');sec.appendChild(grid);}
         var m=it.t.match(/^(?:T|Tema\s*)(\d+)(?:\s*[\u2013\u2014-]\s*T?(\d+))?\b[\s.:·-]*(.*)$/i), code,title,lab=it.g||'Guía';
         if(m){code='T'+m[1]; title=m[3]||it.t; lab=(it.g?it.g+' · ':'')+(m[2]?'Temas '+m[1]+'–'+m[2]:'Tema '+m[1]);}
-        else{title=it.t; var w=title.replace(/\b(de|del|la|las|los|y|e|en|el|a|para|por|con)\b/gi,'').split(/\s+/).filter(Boolean); code=((w[0]||'')[0]||'')+((w[1]||'')[0]||''); code=code.toUpperCase()||'·';}
+        else{title=it.t.replace(/^▶\s*/,''); var w=title.replace(/\b(de|del|la|las|los|y|e|en|el|a|para|por|con)\b/gi,'').split(/\s+/).filter(Boolean); code=((w[0]||'')[0]||'')+((w[1]||'')[0]||''); code=code.toUpperCase()||'·';}
         var a=el('a','an-card','<span class="ac">'+esc(code)+'</span><span class="al">'+esc(lab)+'</span><span class="at">'+esc(title)+'</span><span class="ag">Abrir →</span>');
         a.href=it.h; a.style.setProperty('--k',col(it.g)); grid.appendChild(a);
       });
-      sec.appendChild(grid);
       host.parentNode.insertBefore(sec,host);
     }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cards); else cards();

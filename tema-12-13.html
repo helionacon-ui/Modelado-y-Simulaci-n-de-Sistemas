@@ -1,5 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>T12–13 Predicción y análisis del error · Modelado y Simulación</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b45309"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script src="asig-nav.js?v=20261201c" defer></script>
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>T12–13 Predicción y análisis del error · Modelado y Simulación</title><link href="manifest.webmanifest" rel="manifest"/><meta content="#b45309" name="theme-color"/><link href="assets/icon.svg" rel="icon"/><link href="assets/style.css" rel="stylesheet"/><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -88,180 +88,212 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head-a"/></marker></defs></svg><div class="top"><div class="top-in"><button class="icon-btn menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Abrir índice">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">☾</button></div></div><div class="layout"><nav class="side" id="side" aria-label="Índice"><div class="pg"><div class="grp">Empezar</div><a href="index.html" style="--tc:var(--c0)">Portada</a><a class="sub" href="index.html#cero" style="--tc:var(--c0)">Empieza aquí desde cero</a><a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a><a class="sub" href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a><a class="sub" href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a><div class="grp">Unidades</div><a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a><a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a><a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a><a href="tema-9-11.html" style="--tc:var(--c4)">T9–11 Métodos numéricos</a><a href="tema-12-13.html" aria-current="page" class="cur" style="--tc:var(--c5)">T12–13 Predicción y error</a><div class="grp">Prácticas</div><a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a><div class="grp">Practicar</div><a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a><a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a><a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a><a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a><a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a><a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a><a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a><div class="grp">Repasar</div><a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a><a href="glosario.html" style="--tc:var(--c8)">Glosario</a><a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a><div class="grp">Todo junto</div><a href="guia-completa.html">Guía completa en una página</a></div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#prediccion">Calcular la predicción</a><a href="#estimadores">Herramientas para analizar el error</a><a href="#ejemplo-oe">Ejemplo resuelto: modelo OE y probabilidad dentro de una desviación</a><a href="#ejemplo-gs">Ejemplo resuelto: modelo en función de transferencia</a></div></nav><main id="top" style="--tc:var(--c5)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input type="search" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" autocomplete="off" spellcheck="false"><div id="gsrch-out" class="gs-out" hidden></div></div><header>
-  <div class="kicker">UD 2 y 5 · Caja negra, predicción y análisis del error</div>
-  <h1>Predicción y análisis del error</h1>
-  <p class="lead">Cómo comprobar si un modelo identificado es bueno: calcular lo que predice, restar a lo medido y estudiar el error. En el examen sale en una cuestión casi todos los años.</p>
-  <div class="tags"><span class="tag ctl">identificación</span><span class="tag">cálculo con datos</span><span class="tag">examen: todos los años</span></div>
-  <p class="notice">Guía no oficial. Los dos ejemplos resueltos usan datos de enunciados de convocatorias anteriores y se han comprobado con código.</p>
-</header>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
+<a href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a>
+<a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
+<div class="grp">Unidades</div>
+<a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
+<a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
+<a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
+<a href="tema-9-11.html" style="--tc:var(--c4)">T9–11 Métodos numéricos</a>
+<a aria-current="page" class="cur" href="tema-12-13.html" style="--tc:var(--c5)">T12–13 Predicción y error</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a>
+<a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a>
+<a href="glosario.html" style="--tc:var(--c8)">Glosario</a>
+<a href="guia-completa.html" style="--tc:var(--c3)">Guía completa en una página</a>
+<div class="grp">Practicar</div>
+<a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a>
+<a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a>
+<a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a>
+<a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a>
+<a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a>
+<div class="grp">Laboratorio</div>
+<a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a>
+</div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#prediccion">Calcular la predicción</a><a href="#estimadores">Herramientas para analizar el error</a><a href="#ejemplo-oe">Ejemplo resuelto: modelo OE y probabilidad dentro de una desviación</a><a href="#ejemplo-gs">Ejemplo resuelto: modelo en función de transferencia</a></div></nav><main id="top" style="--tc:var(--c5)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input autocomplete="off" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" spellcheck="false" type="search"/><div class="gs-out" hidden="" id="gsrch-out"></div></div><header>
+<div class="kicker">UD 2 y 5 · Caja negra, predicción y análisis del error</div>
+<h1>Predicción y análisis del error</h1>
+<p class="lead">Cómo comprobar si un modelo identificado es bueno: calcular lo que predice, restar a lo medido y estudiar el error. En el examen sale en una cuestión casi todos los años.</p>
+<div class="tags"><span class="tag ctl">identificación</span><span class="tag">cálculo con datos</span><span class="tag">examen: todos los años</span></div>
+<p class="notice">Guía no oficial. Los dos ejemplos resueltos usan datos de enunciados de convocatorias anteriores y se han comprobado con código.</p>
+</header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>ARX: dos formas de predecir:</b> Un ARX con A=1-0,9951q<sup>-1</sup>+0,0001816q<sup>-2</sup> y B=0,003712q<sup>-1</sup>+9,237·10<sup>-5</sup>q<sup>-2</sup> (periodo de muestreo 0,01 s) da</li><li><b>Predicción:</b> Predecir es estimar la salida del sistema para entradas o instantes nuevos.</li><li><b>Análisis del error:</b> La raíz del MSE tiene las mismas unidades que la salida, lo que facilita interpretarla.</li></ul><div class="go"><a href="reels.html#r-t12-13-1">▶ Reels del tema →</a></div></div>
 <details class="nom"><summary>Nomenclatura de la unidad 5 (temas 12 y 13) <span class="src">6 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(e(k)\)</td><td>Error del modelo: \(y(k)-\hat y(k)\)</td><td>la de \(y\)</td></tr><tr><td>\(N\)</td><td>Número de muestras</td><td>—</td></tr><tr><td>\(\bar e\)</td><td>Media del error</td><td>la de \(e\)</td></tr><tr><td>\(\sigma_e\)</td><td>Desviación típica del error</td><td>la de \(e\)</td></tr><tr><td>\(\hat R(r)\)</td><td>Autocorrelación estimada con desfase \(r\)</td><td>la de \(e^2\)</td></tr><tr><td>\(\mathrm{RMS}\)</td><td>Raíz del valor medio cuadrático</td><td>la de \(e\)</td></tr></tbody></table></div></details>
-
-
 <section class="sec" id="esencial">
-  <h2><span class="dot"></span>Lo esencial</h2>
-  <ul>
-    <li>Un modelo de <b>caja negra</b> se construye solo con datos de entrada y salida, sin usar la estructura interna del sistema.</li>
-    <li>Se valida con el <b>error de predicción</b>: \(e(k)=y(k)-\hat y(k)\), salida real menos salida del modelo.</li>
-    <li>Si el modelo es bueno, \(e(k)\) debe parecer <b>ruido blanco</b>: media cercana a cero, valores en campana de Gauss, sin relación entre una muestra y otra y energía repartida por todas las frecuencias.</li>
-    <li>Con datos muestreados no se usan las integrales teóricas: se usan <b>estimadores</b> con sumas finitas.</li>
-  </ul>
+<h2><span class="dot"></span>Lo esencial</h2>
+<ul>
+<li>Un modelo de <b>caja negra</b> se construye solo con datos de entrada y salida, sin usar la estructura interna del sistema.</li>
+<li>Se valida con el <b>error de predicción</b>: \(e(k)=y(k)-\hat y(k)\), salida real menos salida del modelo.</li>
+<li>Si el modelo es bueno, \(e(k)\) debe parecer <b>ruido blanco</b>: media cercana a cero, valores en campana de Gauss, sin relación entre una muestra y otra y energía repartida por todas las frecuencias.</li>
+<li>Con datos muestreados no se usan las integrales teóricas: se usan <b>estimadores</b> con sumas finitas.</li>
+</ul>
 </section>
-
 <section class="sec ctl" id="prediccion">
-  <h2><span class="dot"></span>Calcular la predicción</h2>
-  <p>La estructura general, con operador desplazamiento \(q\) (\(q^{-1}y(k)=y(k-1)\)), es</p>
-  <div class="eq"><span class="lab">Modelo general</span>\[A(q)\,y(k)=\frac{B(q)}{F(q)}\,u(k)+\frac{C(q)}{D(q)}\,e(k)\]</div>
-  <p>Los modelos FIR, ARX, ARMAX, OE y Box-Jenkins son casos particulares; están explicados en la <a href="tema-3-5.html">página de identificación</a>. Aquí se usa el <b>modelo de predicción</b>, que da \(\hat y(k)\) con valores anteriores:</p>
-  <div class="grid2">
-    <div class="eq"><span class="lab">FIR</span>\[\hat y(k)=b_1u(k-1)+\dots+b_{nb}u(k-nb)\]</div>
-    <div class="eq"><span class="lab">ARX</span>\[\hat y(k)=-a_1y(k-1)-\dots+b_1u(k-1)+\dots\]</div>
-    <div class="eq wide"><span class="lab">ARMAX</span>\[\hat y(k)=-\sum a_iy(k-i)+\sum b_iu(k-i)+\sum c_i\,\varepsilon(k-i),\qquad \varepsilon(k-i)=y(k-i)-\hat y(k-i)\]</div>
-    <div class="eq wide"><span class="lab">OE: \(y=\tfrac BF u+e\)</span>\[\hat y(k)=-f_1\hat y(k-1)-\dots-f_{nf}\hat y(k-nf)+b_1u(k-1)+\dots+b_{nb}u(k-nb)\]</div>
-  </div>
-  <p>Lo que hay que fijarse es <b>qué valores se realimentan</b>:</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Modelo</th><th>Usa en la predicción</th></tr></thead>
-    <tbody>
-      <tr><td>FIR</td><td>Solo entradas pasadas</td></tr>
-      <tr><td>ARX</td><td>Salidas <b>reales</b> pasadas y entradas pasadas</td></tr>
-      <tr><td>ARMAX</td><td>Como ARX, más los errores de predicción pasados</td></tr>
-      <tr><td>OE</td><td>Salidas <b>predichas</b> pasadas (el modelo se simula solo, sin ver la salida real)</td></tr>
-    </tbody></table></div>
-  <figure>
-    <svg viewBox="0 0 640 262" role="img" aria-labelledby="arx-oet"><title id="arx-oet">Diferencia entre predecir con un modelo ARX, que usa la salida medida, y con un OE, que usa su propia predicción</title><rect x="90" y="98" width="120" height="70" rx="8" class="s-acc" style="fill:var(--accent-soft)"/><text x="150.0" y="138.0" text-anchor="middle" class="s-tx">ARX</text><text x="12" y="66" text-anchor="start" class="s-it">u(k−1)…</text><path d="M60 72 Q80 100 90 118" class="s-thin" marker-end="url(#ah)"/><text x="12" y="224" text-anchor="start" class="s-it">y(k−1)… real</text><path d="M60 212 Q80 170 90 150" class="s-thin" marker-end="url(#ah)"/><path d="M210 133 H262" class="s-thin" marker-end="url(#aha)"/><text x="262" y="120" text-anchor="end" class="s-it">ŷ(k)</text><rect x="420" y="98" width="120" height="70" rx="8" class="s-acc" style="fill:var(--accent-soft)"/><text x="480.0" y="138.0" text-anchor="middle" class="s-tx">OE</text><text x="342" y="66" text-anchor="start" class="s-it">u(k−1)…</text><path d="M390 72 Q410 100 420 118" class="s-thin" marker-end="url(#ah)"/><text x="342" y="224" text-anchor="start" class="s-it">ŷ(k−1)… predicha</text><path d="M390 212 Q410 170 420 150" class="s-thin" marker-end="url(#ah)"/><path d="M540 133 H592" class="s-thin" marker-end="url(#aha)"/><text x="592" y="120" text-anchor="end" class="s-it">ŷ(k)</text><text x="150" y="32" text-anchor="middle" class="s-tx">ARX: realimenta lo MEDIDO</text><text x="480" y="32" text-anchor="middle" class="s-tx">OE: realimenta lo PREDICHO</text><path d="M320 14 V250" class="s-thin" stroke-dasharray="4 5"/><text x="150" y="248" text-anchor="middle" class="s-tx2">corrige con la salida real en cada paso</text><text x="480" y="248" text-anchor="middle" class="s-tx2">el modelo corre solo con la entrada</text></svg>
-    <figcaption>Misma entrada, dos formas de realimentar. Con ARX se vuelve a empezar desde la medida en cada muestra; con OE el modelo se simula solo.</figcaption>
-  </figure>
-  <h3>ARX: dos formas de predecir</h3>
-  <p>Un ARX con \(A=1-0{,}9951q^{-1}+0{,}0001816q^{-2}\) y \(B=0{,}003712q^{-1}+9{,}237\cdot10^{-5}q^{-2}\) (periodo de muestreo 0,01 s) da</p>
-  <div class="eq"><span class="lab">Modelo de predicción</span>\[\hat y(k)=0{,}9951\,y(k-1)-0{,}0001816\,y(k-2)+0{,}003712\,u(k-1)+9{,}237\cdot10^{-5}\,u(k-2)\]</div>
-  <ul>
-    <li><b>Caso 1: se conoce la salida real anterior.</b> Se usan \(y(k-1)\), \(y(k-2)\) medidos. Es la predicción a un paso.</li>
-    <li><b>Caso 2: solo se conoce la entrada.</b> En lugar de \(y\) se usan las propias predicciones \(\hat y^*(k-1)\), \(\hat y^*(k-2)\). Es la simulación libre del modelo.</li>
-  </ul>
-  <p>Con \(u(k)=0{,}01k\) y valores anteriores a \(k=0\) iguales a cero, la simulación libre (caso 2) da:</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>\(k\)</th><th>\(u(k)\)</th><th>\(\hat y^*(k)\)</th></tr></thead>
-    <tbody>
-      <tr><td>0</td><td>0</td><td>0</td></tr>
-      <tr><td>1</td><td>0,01</td><td>0</td></tr>
-      <tr><td>2</td><td>0,02</td><td>0,0000371</td></tr>
-      <tr><td>3</td><td>0,03</td><td>0,0001121</td></tr>
-      <tr><td>4</td><td>0,04</td><td>0,0002247</td></tr>
-    </tbody></table></div>
-  <div class="trap"><b class="t">Trampa</b><p>El signo de \(a_i\): el modelo de predicción lleva \(-a_1y(k-1)\). Con \(a_1=-0{,}9951\) queda \(+0{,}9951\,y(k-1)\). Y la predicción de \(\hat y(k)\) usa \(u(k-1)\), no \(u(k)\): el primer término de \(B(q)\) lleva \(q^{-1}\).</p></div>
+<h2><span class="dot"></span>Calcular la predicción</h2>
+<p>La estructura general, con operador desplazamiento \(q\) (\(q^{-1}y(k)=y(k-1)\)), es</p>
+<div class="eq"><span class="lab">Modelo general</span>\[A(q)\,y(k)=\frac{B(q)}{F(q)}\,u(k)+\frac{C(q)}{D(q)}\,e(k)\]</div>
+<p>Los modelos FIR, ARX, ARMAX, OE y Box-Jenkins son casos particulares; están explicados en la <a href="tema-3-5.html">página de identificación</a>. Aquí se usa el <b>modelo de predicción</b>, que da \(\hat y(k)\) con valores anteriores:</p>
+<div class="grid2">
+<div class="eq"><span class="lab">FIR</span>\[\hat y(k)=b_1u(k-1)+\dots+b_{nb}u(k-nb)\]</div>
+<div class="eq"><span class="lab">ARX</span>\[\hat y(k)=-a_1y(k-1)-\dots+b_1u(k-1)+\dots\]</div>
+<div class="eq wide"><span class="lab">ARMAX</span>\[\hat y(k)=-\sum a_iy(k-i)+\sum b_iu(k-i)+\sum c_i\,\varepsilon(k-i),\qquad \varepsilon(k-i)=y(k-i)-\hat y(k-i)\]</div>
+<div class="eq wide"><span class="lab">OE: \(y=\tfrac BF u+e\)</span>\[\hat y(k)=-f_1\hat y(k-1)-\dots-f_{nf}\hat y(k-nf)+b_1u(k-1)+\dots+b_{nb}u(k-nb)\]</div>
+</div>
+<p>Lo que hay que fijarse es <b>qué valores se realimentan</b>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Modelo</th><th>Usa en la predicción</th></tr></thead>
+<tbody>
+<tr><td>FIR</td><td>Solo entradas pasadas</td></tr>
+<tr><td>ARX</td><td>Salidas <b>reales</b> pasadas y entradas pasadas</td></tr>
+<tr><td>ARMAX</td><td>Como ARX, más los errores de predicción pasados</td></tr>
+<tr><td>OE</td><td>Salidas <b>predichas</b> pasadas (el modelo se simula solo, sin ver la salida real)</td></tr>
+</tbody></table></div>
+<figure>
+<svg aria-labelledby="arx-oet" role="img" viewbox="0 0 640 262"><title id="arx-oet">Diferencia entre predecir con un modelo ARX, que usa la salida medida, y con un OE, que usa su propia predicción</title><rect class="s-acc" height="70" rx="8" style="fill:var(--accent-soft)" width="120" x="90" y="98"></rect><text class="s-tx" text-anchor="middle" x="150.0" y="138.0">ARX</text><text class="s-it" text-anchor="start" x="12" y="66">u(k−1)…</text><path class="s-thin" d="M60 72 Q80 100 90 118" marker-end="url(#ah)"></path><text class="s-it" text-anchor="start" x="12" y="224">y(k−1)… real</text><path class="s-thin" d="M60 212 Q80 170 90 150" marker-end="url(#ah)"></path><path class="s-thin" d="M210 133 H262" marker-end="url(#aha)"></path><text class="s-it" text-anchor="end" x="262" y="120">ŷ(k)</text><rect class="s-acc" height="70" rx="8" style="fill:var(--accent-soft)" width="120" x="420" y="98"></rect><text class="s-tx" text-anchor="middle" x="480.0" y="138.0">OE</text><text class="s-it" text-anchor="start" x="342" y="66">u(k−1)…</text><path class="s-thin" d="M390 72 Q410 100 420 118" marker-end="url(#ah)"></path><text class="s-it" text-anchor="start" x="342" y="224">ŷ(k−1)… predicha</text><path class="s-thin" d="M390 212 Q410 170 420 150" marker-end="url(#ah)"></path><path class="s-thin" d="M540 133 H592" marker-end="url(#aha)"></path><text class="s-it" text-anchor="end" x="592" y="120">ŷ(k)</text><text class="s-tx" text-anchor="middle" x="150" y="32">ARX: realimenta lo MEDIDO</text><text class="s-tx" text-anchor="middle" x="480" y="32">OE: realimenta lo PREDICHO</text><path class="s-thin" d="M320 14 V250" stroke-dasharray="4 5"></path><text class="s-tx2" text-anchor="middle" x="150" y="248">corrige con la salida real en cada paso</text><text class="s-tx2" text-anchor="middle" x="480" y="248">el modelo corre solo con la entrada</text></svg>
+<figcaption>Misma entrada, dos formas de realimentar. Con ARX se vuelve a empezar desde la medida en cada muestra; con OE el modelo se simula solo.</figcaption>
+</figure>
+<h3>ARX: dos formas de predecir</h3>
+<p>Un ARX con \(A=1-0{,}9951q^{-1}+0{,}0001816q^{-2}\) y \(B=0{,}003712q^{-1}+9{,}237\cdot10^{-5}q^{-2}\) (periodo de muestreo 0,01 s) da</p>
+<div class="eq"><span class="lab">Modelo de predicción</span>\[\hat y(k)=0{,}9951\,y(k-1)-0{,}0001816\,y(k-2)+0{,}003712\,u(k-1)+9{,}237\cdot10^{-5}\,u(k-2)\]</div>
+<ul>
+<li><b>Caso 1: se conoce la salida real anterior.</b> Se usan \(y(k-1)\), \(y(k-2)\) medidos. Es la predicción a un paso.</li>
+<li><b>Caso 2: solo se conoce la entrada.</b> En lugar de \(y\) se usan las propias predicciones \(\hat y^*(k-1)\), \(\hat y^*(k-2)\). Es la simulación libre del modelo.</li>
+</ul>
+<p>Con \(u(k)=0{,}01k\) y valores anteriores a \(k=0\) iguales a cero, la simulación libre (caso 2) da:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>\(k\)</th><th>\(u(k)\)</th><th>\(\hat y^*(k)\)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0,01</td><td>0</td></tr>
+<tr><td>2</td><td>0,02</td><td>0,0000371</td></tr>
+<tr><td>3</td><td>0,03</td><td>0,0001121</td></tr>
+<tr><td>4</td><td>0,04</td><td>0,0002247</td></tr>
+</tbody></table></div>
+<div class="trap"><b class="t">Trampa</b><p>El signo de \(a_i\): el modelo de predicción lleva \(-a_1y(k-1)\). Con \(a_1=-0{,}9951\) queda \(+0{,}9951\,y(k-1)\). Y la predicción de \(\hat y(k)\) usa \(u(k-1)\), no \(u(k)\): el primer término de \(B(q)\) lleva \(q^{-1}\).</p></div>
 </section>
-
 <section class="sec" id="estimadores">
-  <h2><span class="dot"></span>Herramientas para analizar el error</h2>
-  <p>Sobre \(e(k)\), \(k=1,\dots,N\), muestreada cada \(\Delta t\):</p>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Media</span>\[\bar e=\frac1N\sum_{k=1}^{N}e(k)\]</div>
-    <div class="eq"><span class="lab">Valor medio cuadrático</span>\[\mathrm{RMS}^2=\frac1N\sum_{k=1}^{N}e^2(k)\]</div>
-    <div class="eq"><span class="lab">Varianza (apuntes)</span>\[\sigma_e^2=\frac1{N-1}\sum_{k=1}^{N}\big(e(k)-\bar e\big)^2\]</div>
-    <div class="eq"><span class="lab">Autocorrelación</span>\[\hat R_e(r)=\frac1{N-r}\sum_{k=1}^{N-r}e(k)\,e(k+r)\]</div>
-    <div class="eq wide"><span class="lab">Densidad de probabilidad (histograma con \(D\) intervalos)</span>\[\hat p\big(e(i)\big)=\frac{N_e}{N},\qquad \Delta e=\frac{\max e-\min e}{D}\]</div>
-    <div class="eq wide"><span class="lab">Espectro de energía</span>\[\hat G_e(f)=\text{transformada de Fourier discreta de }\hat R_e(r)\]</div>
-  </div>
-  <p>Cada una mira el error desde un ángulo distinto:</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Herramienta</th><th>Qué dice</th><th>Si el modelo es bueno</th></tr></thead>
-    <tbody>
-      <tr><td>Media</td><td>Si el error tiene tendencia (sesgo)</td><td>Cerca de 0</td></tr>
-      <tr><td>RMS / varianza</td><td>Tamaño y dispersión del error</td><td>Pequeños</td></tr>
-      <tr><td>Densidad de probabilidad</td><td>Con qué frecuencia aparece cada valor</td><td>Campana de Gauss centrada</td></tr>
-      <tr><td>Autocorrelación</td><td>Relación entre el error ahora y dentro de \(r\) muestras</td><td>\(\hat R(0)=\mathrm{RMS}^2\) y \(\hat R(r)\approx0\) para \(r\ne0\)</td></tr>
-      <tr><td>Espectro</td><td>En qué frecuencias está la energía del error</td><td>Casi plano (todas las frecuencias por igual)</td></tr>
-    </tbody></table></div>
-  <h3>Pruébalo tú</h3>
-  <p>Elige un tipo de error y mira las tres vistas a la vez. Un error que parece bueno en la media puede delatarse en la autocorrelación: con el ruido sesgado, la correlación no se anula porque \(R(r)\) no resta la media; y con el ruido coloreado, la correlación decae despacio.</p>
-  <div class="sim" data-sim="error"></div>
-  <p><b>Ejemplo de contraste.</b> Con \(\Delta t=0{,}001\), un ruido normal de media 0 y varianza 1 da media \(-0{,}004\), varianza \(0{,}999\), campana de Gauss, autocorrelación nula salvo en 0 y espectro plano. Una suma de senoides (de 1, 50 y 100 Hz) da media nula pero varianza 1,5, una distribución que no es campana, autocorrelación periódica y picos en el espectro justo en 1, 50 y 100 Hz. Un error con ese aspecto indica que <b>el modelo no captura parte de la dinámica</b>.</p>
-  <div class="trap"><b class="t">Trampa: \(1/N\) o \(1/(N-1)\)</b><p>Los apuntes de teoría estiman la desviación típica con \(1/(N-1)\); la tabla de la práctica 4 define la varianza con \(1/N\). Para \(N\) pequeño los dos dan resultados distintos. Usa la fórmula que dé el enunciado y, si no la da, indica cuál usas.</p></div>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 12</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="Vg5PD7FROgo" data-title="Varianza, desviación típica y coeficiente de variación"><a href="https://www.youtube.com/watch?v=Vg5PD7FROgo" target="_blank" rel="noopener">Varianza, desviación típica y coeficiente de variación (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Herramientas para analizar el error</h2>
+<p>Sobre \(e(k)\), \(k=1,\dots,N\), muestreada cada \(\Delta t\):</p>
+<div class="grid2">
+<div class="eq"><span class="lab">Media</span>\[\bar e=\frac1N\sum_{k=1}^{N}e(k)\]</div>
+<div class="eq"><span class="lab">Valor medio cuadrático</span>\[\mathrm{RMS}^2=\frac1N\sum_{k=1}^{N}e^2(k)\]</div>
+<div class="eq"><span class="lab">Varianza (apuntes)</span>\[\sigma_e^2=\frac1{N-1}\sum_{k=1}^{N}\big(e(k)-\bar e\big)^2\]</div>
+<div class="eq"><span class="lab">Autocorrelación</span>\[\hat R_e(r)=\frac1{N-r}\sum_{k=1}^{N-r}e(k)\,e(k+r)\]</div>
+<div class="eq wide"><span class="lab">Densidad de probabilidad (histograma con \(D\) intervalos)</span>\[\hat p\big(e(i)\big)=\frac{N_e}{N},\qquad \Delta e=\frac{\max e-\min e}{D}\]</div>
+<div class="eq wide"><span class="lab">Espectro de energía</span>\[\hat G_e(f)=\text{transformada de Fourier discreta de }\hat R_e(r)\]</div>
+</div>
+<p>Cada una mira el error desde un ángulo distinto:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Herramienta</th><th>Qué dice</th><th>Si el modelo es bueno</th></tr></thead>
+<tbody>
+<tr><td>Media</td><td>Si el error tiene tendencia (sesgo)</td><td>Cerca de 0</td></tr>
+<tr><td>RMS / varianza</td><td>Tamaño y dispersión del error</td><td>Pequeños</td></tr>
+<tr><td>Densidad de probabilidad</td><td>Con qué frecuencia aparece cada valor</td><td>Campana de Gauss centrada</td></tr>
+<tr><td>Autocorrelación</td><td>Relación entre el error ahora y dentro de \(r\) muestras</td><td>\(\hat R(0)=\mathrm{RMS}^2\) y \(\hat R(r)\approx0\) para \(r\ne0\)</td></tr>
+<tr><td>Espectro</td><td>En qué frecuencias está la energía del error</td><td>Casi plano (todas las frecuencias por igual)</td></tr>
+</tbody></table></div>
+<h3>Pruébalo tú</h3>
+<p>Elige un tipo de error y mira las tres vistas a la vez. Un error que parece bueno en la media puede delatarse en la autocorrelación: con el ruido sesgado, la correlación no se anula porque \(R(r)\) no resta la media; y con el ruido coloreado, la correlación decae despacio.</p>
+<div class="sim" data-sim="error"></div>
+<p><b>Ejemplo de contraste.</b> Con \(\Delta t=0{,}001\), un ruido normal de media 0 y varianza 1 da media \(-0{,}004\), varianza \(0{,}999\), campana de Gauss, autocorrelación nula salvo en 0 y espectro plano. Una suma de senoides (de 1, 50 y 100 Hz) da media nula pero varianza 1,5, una distribución que no es campana, autocorrelación periódica y picos en el espectro justo en 1, 50 y 100 Hz. Un error con ese aspecto indica que <b>el modelo no captura parte de la dinámica</b>.</p>
+<div class="trap"><b class="t">Trampa: \(1/N\) o \(1/(N-1)\)</b><p>Los apuntes de teoría estiman la desviación típica con \(1/(N-1)\); la tabla de la práctica 4 define la varianza con \(1/N\). Para \(N\) pequeño los dos dan resultados distintos. Usa la fórmula que dé el enunciado y, si no la da, indica cuál usas.</p></div>
+<div class="vids"><h3>Vídeos para reforzar · Tema 12</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="Vg5PD7FROgo" data-title="Varianza, desviación típica y coeficiente de variación"><a href="https://www.youtube.com/watch?v=Vg5PD7FROgo" rel="noopener" target="_blank">Varianza, desviación típica y coeficiente de variación (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec" id="ejemplo-oe">
-  <h2><span class="dot"></span>Ejemplo resuelto: modelo OE y probabilidad dentro de una desviación</h2>
-  <p>Un sistema se ha identificado con un modelo OE: \(B(q)=0{,}0001096\,q^{-1}\), \(F(q)=1-1{,}999\,q^{-1}+0{,}999\,q^{-2}\). Con la entrada \(u(k)=2,3,\dots,10\) la salida real es</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>\(k\)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
-    <tbody>
-      <tr><td>\(u(k)\)</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
-      <tr><td>\(y(k)\)</td><td>−0,0107</td><td>−0,0040</td><td>0,0075</td><td>−0,0036</td><td>0,0081</td><td>0,0061</td><td>0,0156</td><td>0,0025</td><td>0,0161</td></tr>
-    </tbody></table></div>
-  <p>Calcula la probabilidad de que \(|e-\bar e|\le\sigma_e\) y los tres primeros términos de la autocorrelación del error.</p>
-  <details class="sol"><summary>Ver resolución</summary>
-    <ol class="steps">
-      <li><b>Predicción.</b> En un OE: \(\hat y(k)=1{,}999\,\hat y(k-1)-0{,}999\,\hat y(k-2)+0{,}0001096\,u(k-1)\), con las predicciones anteriores a \(k=1\) y las entradas anteriores a \(k=1\) iguales a cero.
-        <br>\(\hat y(1)=0\); \(\hat y(2)=0{,}0001096\cdot2=0{,}000219\); \(\hat y(3)=1{,}999\cdot0{,}000219-0+0{,}0001096\cdot3=0{,}000767\); y así sucesivamente.</li>
-      <li><b>Error</b> \(e=y-\hat y\):
+<h2><span class="dot"></span>Ejemplo resuelto: modelo OE y probabilidad dentro de una desviación</h2>
+<p>Un sistema se ha identificado con un modelo OE: \(B(q)=0{,}0001096\,q^{-1}\), \(F(q)=1-1{,}999\,q^{-1}+0{,}999\,q^{-2}\). Con la entrada \(u(k)=2,3,\dots,10\) la salida real es</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>\(k\)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+<tbody>
+<tr><td>\(u(k)\)</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>\(y(k)\)</td><td>−0,0107</td><td>−0,0040</td><td>0,0075</td><td>−0,0036</td><td>0,0081</td><td>0,0061</td><td>0,0156</td><td>0,0025</td><td>0,0161</td></tr>
+</tbody></table></div>
+<p>Calcula la probabilidad de que \(|e-\bar e|\le\sigma_e\) y los tres primeros términos de la autocorrelación del error.</p>
+<details class="sol"><summary>Ver resolución</summary>
+<ol class="steps">
+<li><b>Predicción.</b> En un OE: \(\hat y(k)=1{,}999\,\hat y(k-1)-0{,}999\,\hat y(k-2)+0{,}0001096\,u(k-1)\), con las predicciones anteriores a \(k=1\) y las entradas anteriores a \(k=1\) iguales a cero.
+        <br/>\(\hat y(1)=0\); \(\hat y(2)=0{,}0001096\cdot2=0{,}000219\); \(\hat y(3)=1{,}999\cdot0{,}000219-0+0{,}0001096\cdot3=0{,}000767\); y así sucesivamente.</li>
+<li><b>Error</b> \(e=y-\hat y\):
         <div class="tbl-wrap"><table>
-          <thead><tr><th>\(k\)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
-          <tbody>
-            <tr><td>\(\hat y(k)\)</td><td>0</td><td>0,00022</td><td>0,00077</td><td>0,00175</td><td>0,00329</td><td>0,00547</td><td>0,00843</td><td>0,01226</td><td>0,01707</td></tr>
-            <tr><td>\(e(k)\)</td><td>−0,0107</td><td>−0,0042</td><td>0,0067</td><td>−0,0054</td><td>0,0048</td><td>0,0006</td><td>0,0072</td><td>−0,0098</td><td>−0,0010</td></tr>
-          </tbody></table></div></li>
-      <li><b>Media y desviación.</b> \(\bar e=-0{,}00129\). Con \(1/(N-1)\): \(\sigma_e=0{,}00673\); con \(1/N\): \(\sigma_e=0{,}00634\).</li>
-      <li><b>Probabilidad empírica.</b> Se cuentan las muestras con \(|e-\bar e|\le\sigma_e\): son 5 de 9 con cualquiera de las dos desviaciones, es decir
+<thead><tr><th>\(k\)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+<tbody>
+<tr><td>\(\hat y(k)\)</td><td>0</td><td>0,00022</td><td>0,00077</td><td>0,00175</td><td>0,00329</td><td>0,00547</td><td>0,00843</td><td>0,01226</td><td>0,01707</td></tr>
+<tr><td>\(e(k)\)</td><td>−0,0107</td><td>−0,0042</td><td>0,0067</td><td>−0,0054</td><td>0,0048</td><td>0,0006</td><td>0,0072</td><td>−0,0098</td><td>−0,0010</td></tr>
+</tbody></table></div></li>
+<li><b>Media y desviación.</b> \(\bar e=-0{,}00129\). Con \(1/(N-1)\): \(\sigma_e=0{,}00673\); con \(1/N\): \(\sigma_e=0{,}00634\).</li>
+<li><b>Probabilidad empírica.</b> Se cuentan las muestras con \(|e-\bar e|\le\sigma_e\): son 5 de 9 con cualquiera de las dos desviaciones, es decir
         \[P\big(|e-\bar e|\le\sigma_e\big)\approx\frac59=0{,}56\]</li>
-      <li><b>Autocorrelación</b> con \(\hat R(r)=\frac1{N-r}\sum e(k)e(k+r)\):
+<li><b>Autocorrelación</b> con \(\hat R(r)=\frac1{N-r}\sum e(k)e(k+r)\):
         \[\hat R(0)=4{,}19\cdot10^{-5},\qquad \hat R(1)=-1{,}23\cdot10^{-5},\qquad \hat R(2)=1{,}6\cdot10^{-7}\]</li>
-    </ol>
-    <p><b>Lectura.</b> Para un error gaussiano la probabilidad esperada dentro de una desviación es del 68 %. Con solo 9 muestras, 56 % no permite rechazar el modelo. La autocorrelación en \(r=2\) es prácticamente nula, y en \(r=1\) es un 29 % de \(\hat R(0)\), con signo negativo: no hay una dependencia fuerte entre muestras seguidas.</p>
-    <div class="trap"><b class="t">Trampa</b><p>El enunciado da 9 valores de entrada y 10 de salida. Se han usado los 9 primeros pares; con la salida sobrante no se puede predecir sin conocer \(u(10)\). Si te pasa en el examen, indica qué muestras usas.</p></div>
-    <p><b>Comprobación.</b> Todo el cálculo se ha repetido con código: predicción, media, desviación con ambas fórmulas, conteo de muestras y autocorrelación.</p>
-  </details>
+</ol>
+<p><b>Lectura.</b> Para un error gaussiano la probabilidad esperada dentro de una desviación es del 68 %. Con solo 9 muestras, 56 % no permite rechazar el modelo. La autocorrelación en \(r=2\) es prácticamente nula, y en \(r=1\) es un 29 % de \(\hat R(0)\), con signo negativo: no hay una dependencia fuerte entre muestras seguidas.</p>
+<div class="trap"><b class="t">Trampa</b><p>El enunciado da 9 valores de entrada y 10 de salida. Se han usado los 9 primeros pares; con la salida sobrante no se puede predecir sin conocer \(u(10)\). Si te pasa en el examen, indica qué muestras usas.</p></div>
+<p><b>Comprobación.</b> Todo el cálculo se ha repetido con código: predicción, media, desviación con ambas fórmulas, conteo de muestras y autocorrelación.</p>
+</details>
 </section>
-
 <section class="sec" id="ejemplo-gs">
-  <h2><span class="dot"></span>Ejemplo resuelto: modelo en función de transferencia</h2>
-  <p>Un sistema se identifica como \(G(s)=\dfrac{10}{0{,}2s+1}\). Se conocen \(u(k)\), \(t(k)\) (paso 0,1) y \(y(k)\), con \(y(0)\) como condición inicial:</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>\(k\)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
-    <tbody>
-      <tr><td>\(u\)</td><td>0</td><td>8,09</td><td>3,09</td><td>−3,09</td><td>−8,09</td><td>−10</td><td>−8,09</td><td>−3,09</td><td>3,09</td><td>8,09</td><td>10</td></tr>
-      <tr><td>\(y\)</td><td>−0,25</td><td>0,86</td><td>41,24</td><td>13,08</td><td>−10,55</td><td>−27,72</td><td>−34,26</td><td>−23,81</td><td>−5,85</td><td>11,78</td><td>24,55</td></tr>
-    </tbody></table></div>
-  <p>Estima la probabilidad de que el error de modelado sea positivo.</p>
-  <details class="sol"><summary>Ver resolución</summary>
-    <ol class="steps">
-      <li><b>Pasar el modelo al tiempo.</b> \(0{,}2\,\dot y+y=10\,u\), es decir \(\dot y=\dfrac{10u-y}{0{,}2}\).</li>
-      <li><b>Simular con Euler</b> desde \(\hat y(0)=y(0)\) con \(h=0{,}1\):
+<h2><span class="dot"></span>Ejemplo resuelto: modelo en función de transferencia</h2>
+<p>Un sistema se identifica como \(G(s)=\dfrac{10}{0{,}2s+1}\). Se conocen \(u(k)\), \(t(k)\) (paso 0,1) y \(y(k)\), con \(y(0)\) como condición inicial:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>\(k\)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody>
+<tr><td>\(u\)</td><td>0</td><td>8,09</td><td>3,09</td><td>−3,09</td><td>−8,09</td><td>−10</td><td>−8,09</td><td>−3,09</td><td>3,09</td><td>8,09</td><td>10</td></tr>
+<tr><td>\(y\)</td><td>−0,25</td><td>0,86</td><td>41,24</td><td>13,08</td><td>−10,55</td><td>−27,72</td><td>−34,26</td><td>−23,81</td><td>−5,85</td><td>11,78</td><td>24,55</td></tr>
+</tbody></table></div>
+<p>Estima la probabilidad de que el error de modelado sea positivo.</p>
+<details class="sol"><summary>Ver resolución</summary>
+<ol class="steps">
+<li><b>Pasar el modelo al tiempo.</b> \(0{,}2\,\dot y+y=10\,u\), es decir \(\dot y=\dfrac{10u-y}{0{,}2}\).</li>
+<li><b>Simular con Euler</b> desde \(\hat y(0)=y(0)\) con \(h=0{,}1\):
         \[\hat y(k+1)=\hat y(k)+\frac{h}{0{,}2}\big(10\,u(k)-\hat y(k)\big)\]
         Es estable porque \(h/\tau=0{,}5\lt2\).</li>
-      <li><b>Error</b> \(e=y-\hat y\) y recuento de los positivos.</li>
-    </ol>
-    <p>Salen 7 errores positivos de 11 muestras (el de \(k=0\) vale cero y no cuenta). Por tanto \(P(e>0)\approx7/11\approx0{,}64\).</p>
-    <p><b>Comprobación.</b> Con una discretización exacta (retenedor de orden cero, \(\hat y(k+1)=e^{-h/\tau}\hat y(k)+K(1-e^{-h/\tau})u(k)\)) el reparto de signos es el mismo, 7 de 11. El resultado no depende de la discretización elegida.</p>
-    <div class="trap"><b class="t">Trampa</b><p>Al pedir «la probabilidad de que el error sea positivo» no se calcula una integral de la gaussiana: se cuenta la fracción de muestras con \(e>0\). La media del error (\(\approx11\)) está lejos de cero: este modelo tiene un sesgo grande y no es bueno.</p></div>
-  </details>
+<li><b>Error</b> \(e=y-\hat y\) y recuento de los positivos.</li>
+</ol>
+<p>Salen 7 errores positivos de 11 muestras (el de \(k=0\) vale cero y no cuenta). Por tanto \(P(e&gt;0)\approx7/11\approx0{,}64\).</p>
+<p><b>Comprobación.</b> Con una discretización exacta (retenedor de orden cero, \(\hat y(k+1)=e^{-h/\tau}\hat y(k)+K(1-e^{-h/\tau})u(k)\)) el reparto de signos es el mismo, 7 de 11. El resultado no depende de la discretización elegida.</p>
+<div class="trap"><b class="t">Trampa</b><p>Al pedir «la probabilidad de que el error sea positivo» no se calcula una integral de la gaussiana: se cuenta la fracción de muestras con \(e&gt;0\). La media del error (\(\approx11\)) está lejos de cero: este modelo tiene un sesgo grande y no es bueno.</p></div>
+</details>
 <!--manim:ms-err--><figure class="fig manim-fig" id="anim-ms-err"><p class="ft">Animación · Residuos del modelo</p><div class="manim" data-anim="ms-err"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
-<!--deep--><h3 id="t12-profundiza">Desarrollo teórico a fondo · Tema 12</h3><div class="deep">
+<!--deep--><details class="fold" id="t12-profundiza"><summary>Desarrollo teórico a fondo · Tema 12 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Predicción</h4>
 <div class="box key deepnote"><b>Idea clave.</b> predecir es estimar la salida del sistema para entradas o instantes nuevos. La calidad de la predicción depende del modelo y de la incertidumbre de sus parámetros.</div>
 <div class="eqd">\[\hat y_k=\varphi_k^{T}\hat\theta\]</div>
 <details class="dem"><summary><span class="pn">∴</span>Error de predicción</summary><div class="inner"><div class="eqd">\[e_k=y_k-\hat y_k\]</div>
 <p>Un buen modelo produce errores pequeños y sin patrón. Si los errores muestran una tendencia o una dependencia temporal, el modelo tiene algo que mejorar.</p>
 <div class="box trap deepnote"><b>Cuidado.</b> Un error pequeño sobre los datos de ajuste puede esconder un modelo que falla en datos nuevos. Evalúa siempre con datos no usados.</div></div></details>
-</div><!--/deep--><!--deep--><h3 id="t13-profundiza">Desarrollo teórico a fondo · Tema 13</h3><div class="deep">
+</div><!--/deep--><!--deep--></div></details><details class="fold" id="t13-profundiza"><summary>Desarrollo teórico a fondo · Tema 13 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Análisis del error</h4>
 <ul><li><b>Error cuadrático medio</b> (MSE): \(\frac{1}{N}\sum e_k^2\). Penaliza los errores grandes.</li><li><b>Error medio absoluto</b> (MAE): \(\frac{1}{N}\sum |e_k|\). Más robusto frente a valores atípicos.</li></ul>
 <p>La raíz del MSE tiene las mismas unidades que la salida, lo que facilita interpretarla.</p>
 <details class="dem"><summary><span class="pn">∴</span>Intervalos de confianza</summary><div class="inner"><div class="eqd">\[\hat\theta\pm t_{\alpha/2}\sqrt{\widehat{\mathrm{Var}}(\hat\theta)}\]</div>
 <div class="box trap deepnote"><b>Cuidado.</b> Un intervalo de confianza estrecho no garantiza un buen modelo. Solo indica la precisión con la que se han estimado los parámetros dentro de ese modelo.</div></div></details>
-</div><!--/deep--></section>
-
-
-<nav class="pager" aria-label="Páginas"><a href="tema-9-11.html"><small>← Anterior</small>T9–11 Métodos numéricos</a><a class="nx" href="practicas.html"><small>Siguiente →</small>Prácticas del curso</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body></html>
+</div><!--/deep--></div></details></section>
+<nav aria-label="Páginas" class="pager"><a href="tema-9-11.html"><small>← Anterior</small>T9–11 Métodos numéricos</a><a class="nx" href="practicas.html"><small>Siguiente →</small>Prácticas del curso</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button aria-label="Volver arriba" class="totop" id="totop" type="button">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body></html>

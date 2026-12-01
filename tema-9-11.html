@@ -1,5 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>T9–11 Métodos numéricos para simular · Modelado y Simulación</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b45309"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script src="asig-nav.js?v=20261201c" defer></script>
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>T9–11 Métodos numéricos para simular · Modelado y Simulación</title><link href="manifest.webmanifest" rel="manifest"/><meta content="#b45309" name="theme-color"/><link href="assets/icon.svg" rel="icon"/><link href="assets/style.css" rel="stylesheet"/><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -88,192 +88,222 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head-a"/></marker></defs></svg><div class="top"><div class="top-in"><button class="icon-btn menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Abrir índice">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">☾</button></div></div><div class="layout"><nav class="side" id="side" aria-label="Índice"><div class="pg"><div class="grp">Empezar</div><a href="index.html" style="--tc:var(--c0)">Portada</a><a class="sub" href="index.html#cero" style="--tc:var(--c0)">Empieza aquí desde cero</a><a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a><a class="sub" href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a><a class="sub" href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a><div class="grp">Unidades</div><a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a><a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a><a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a><a href="tema-9-11.html" aria-current="page" class="cur" style="--tc:var(--c4)">T9–11 Métodos numéricos</a><a href="tema-12-13.html" style="--tc:var(--c5)">T12–13 Predicción y error</a><div class="grp">Prácticas</div><a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a><div class="grp">Practicar</div><a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a><a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a><a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a><a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a><a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a><a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a><a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a><div class="grp">Repasar</div><a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a><a href="glosario.html" style="--tc:var(--c8)">Glosario</a><a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a><div class="grp">Todo junto</div><a href="guia-completa.html">Guía completa en una página</a></div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#euler">Método de Euler</a><a href="#rk">Runge-Kutta</a><a href="#multipaso">Métodos multipaso: Adams</a><a href="#paso-variable">Paso variable</a><a href="#rigidez">Ecuaciones rígidas</a><a href="#plantilla">Plantilla de pseudocódigo para el examen</a><a href="#trampas">Trampas habituales</a></div></nav><main id="top" style="--tc:var(--c4)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input type="search" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" autocomplete="off" spellcheck="false"><div id="gsrch-out" class="gs-out" hidden></div></div><header>
-  <div class="kicker">UD 4 · Métodos numéricos (temas 9 a 11)</div>
-  <h1>Métodos numéricos para simular</h1>
-  <p class="lead">Cómo convertir un modelo en un programa: Euler, Runge-Kutta, Adams-Bashforth, paso variable y rigidez. Es la parte que más se pregunta como pseudocódigo en el examen.</p>
-  <div class="tags"><span class="tag ctl">simulación</span><span class="tag">pseudocódigo</span><span class="tag">examen: todos los años</span></div>
-  <p class="notice">Guía no oficial. Resumida y reescrita a partir de los apuntes del aula virtual del curso 2025-2026. Los errores de la tabla de orden se calcularon con código.</p>
-</header>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
+<a href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a>
+<a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
+<div class="grp">Unidades</div>
+<a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
+<a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
+<a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
+<a aria-current="page" class="cur" href="tema-9-11.html" style="--tc:var(--c4)">T9–11 Métodos numéricos</a>
+<a href="tema-12-13.html" style="--tc:var(--c5)">T12–13 Predicción y error</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a>
+<a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a>
+<a href="glosario.html" style="--tc:var(--c8)">Glosario</a>
+<a href="guia-completa.html" style="--tc:var(--c3)">Guía completa en una página</a>
+<div class="grp">Practicar</div>
+<a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a>
+<a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a>
+<a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a>
+<a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a>
+<a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a>
+<div class="grp">Laboratorio</div>
+<a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a>
+</div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#euler">Método de Euler</a><a href="#rk">Runge-Kutta</a><a href="#multipaso">Métodos multipaso: Adams</a><a href="#paso-variable">Paso variable</a><a href="#rigidez">Ecuaciones rígidas</a><a href="#plantilla">Plantilla de pseudocódigo para el examen</a><a href="#trampas">Trampas habituales</a></div></nav><main id="top" style="--tc:var(--c4)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input autocomplete="off" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" spellcheck="false" type="search"/><div class="gs-out" hidden="" id="gsrch-out"></div></div><header>
+<div class="kicker">UD 4 · Métodos numéricos (temas 9 a 11)</div>
+<h1>Métodos numéricos para simular</h1>
+<p class="lead">Cómo convertir un modelo en un programa: Euler, Runge-Kutta, Adams-Bashforth, paso variable y rigidez. Es la parte que más se pregunta como pseudocódigo en el examen.</p>
+<div class="tags"><span class="tag ctl">simulación</span><span class="tag">pseudocódigo</span><span class="tag">examen: todos los años</span></div>
+<p class="notice">Guía no oficial. Resumida y reescrita a partir de los apuntes del aula virtual del curso 2025-2026. Los errores de la tabla de orden se calcularon con código.</p>
+</header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Método de Euler:</b> Euler</li><li><b>De una ecuación de segundo orden a un sistema:</b> Masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y.</li><li><b>Runge-Kutta:</b> Los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f.</li><li><b>Runge-Kutta de orden 2:</b> RK2 (punto medio)</li><li><b>Cuánto mejora el orden:</b> Masa-muelle-fricción con M=1, K=5, B=1, y(0)=1.</li></ul><div class="go"><a href="reels.html#r-t9-11-1">▶ Reels del tema →</a></div></div>
 <details class="nom"><summary>Nomenclatura de la unidad 4 (temas 9 a 11) <span class="src">8 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(h\)</td><td>Paso de integración</td><td>s</td></tr><tr><td>\(t_k=t_0+kh\)</td><td>Instante del paso \(k\)</td><td>s</td></tr><tr><td>\(w_k\)</td><td>Aproximación numérica de \(y(t_k)\)</td><td>la de \(y\)</td></tr><tr><td>\(f(t,y)\)</td><td>Derivada: \(y'=f(t,y)\)</td><td>—</td></tr><tr><td>\(k_1,\dots,k_4\)</td><td>Pendientes intermedias de Runge-Kutta</td><td>—</td></tr><tr><td>\(\lambda\)</td><td>Autovalor (polo) del sistema</td><td>1/s</td></tr><tr><td>\(T_c=nh\)</td><td>Periodo de control digital: \(n\) pasos de simulación</td><td>s</td></tr><tr><td>\(\alpha\)</td><td>Condición inicial: \(y(t_0)=\alpha\)</td><td>la de \(y\)</td></tr></tbody></table></div></details>
-
-
 <section class="sec" id="esencial">
-  <h2><span class="dot"></span>Lo esencial</h2>
-  <ul>
-    <li>Un simulador resuelve un <b>problema de valor inicial</b>: \(y'=f(y,t)\), \(y(a)=\alpha\), en \(a\le t\le b\), y devuelve \(w(k)\approx y(a+kh)\).</li>
-    <li>Los métodos están definidos para ecuaciones de <b>primer orden</b>. Una ecuación de orden \(n\) se pasa a un sistema de \(n\) ecuaciones de primer orden con variables de estado.</li>
-    <li><b>Un solo paso</b> (Euler, Runge-Kutta): \(w(k+1)\) depende solo de \(w(k)\). <b>Multipaso</b> (Adams): usa también \(w(k-1),\dots\)</li>
-    <li><b>Explícito</b>: \(w(k+1)\) queda despejado. <b>Implícito</b>: aparece a los dos lados y hay que resolver una ecuación (o usar predictor-corrector).</li>
-    <li>El orden \(n\) del método dice cómo baja el error al reducir \(h\): con orden \(n\), dividir \(h\) entre 2 divide el error entre \(2^n\).</li>
-  </ul>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Método</th><th>Tipo</th><th>Error local</th><th>Evaluaciones de \(f\) por paso</th></tr></thead>
-    <tbody>
-      <tr><td>Euler</td><td>1 paso, explícito</td><td>\(O(h)\)</td><td>1</td></tr>
-      <tr><td>Runge-Kutta 2</td><td>1 paso, explícito</td><td>\(O(h^2)\)</td><td>2</td></tr>
-      <tr><td>Runge-Kutta 4</td><td>1 paso, explícito</td><td>\(O(h^4)\)</td><td>4</td></tr>
-      <tr><td>Adams-Bashforth de \(m\) pasos</td><td>multipaso, explícito</td><td>\(O(h^m)\)</td><td>1</td></tr>
-      <tr><td>Adams-Moulton de \(m\) pasos</td><td>multipaso, implícito</td><td>\(O(h^{m+1})\)</td><td>1 (más resolver la ecuación)</td></tr>
-    </tbody></table></div>
+<h2><span class="dot"></span>Lo esencial</h2>
+<ul>
+<li>Un simulador resuelve un <b>problema de valor inicial</b>: \(y'=f(y,t)\), \(y(a)=\alpha\), en \(a\le t\le b\), y devuelve \(w(k)\approx y(a+kh)\).</li>
+<li>Los métodos están definidos para ecuaciones de <b>primer orden</b>. Una ecuación de orden \(n\) se pasa a un sistema de \(n\) ecuaciones de primer orden con variables de estado.</li>
+<li><b>Un solo paso</b> (Euler, Runge-Kutta): \(w(k+1)\) depende solo de \(w(k)\). <b>Multipaso</b> (Adams): usa también \(w(k-1),\dots\)</li>
+<li><b>Explícito</b>: \(w(k+1)\) queda despejado. <b>Implícito</b>: aparece a los dos lados y hay que resolver una ecuación (o usar predictor-corrector).</li>
+<li>El orden \(n\) del método dice cómo baja el error al reducir \(h\): con orden \(n\), dividir \(h\) entre 2 divide el error entre \(2^n\).</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Método</th><th>Tipo</th><th>Error local</th><th>Evaluaciones de \(f\) por paso</th></tr></thead>
+<tbody>
+<tr><td>Euler</td><td>1 paso, explícito</td><td>\(O(h)\)</td><td>1</td></tr>
+<tr><td>Runge-Kutta 2</td><td>1 paso, explícito</td><td>\(O(h^2)\)</td><td>2</td></tr>
+<tr><td>Runge-Kutta 4</td><td>1 paso, explícito</td><td>\(O(h^4)\)</td><td>4</td></tr>
+<tr><td>Adams-Bashforth de \(m\) pasos</td><td>multipaso, explícito</td><td>\(O(h^m)\)</td><td>1</td></tr>
+<tr><td>Adams-Moulton de \(m\) pasos</td><td>multipaso, implícito</td><td>\(O(h^{m+1})\)</td><td>1 (más resolver la ecuación)</td></tr>
+</tbody></table></div>
 </section>
-
 <section class="sec" id="euler">
-  <h2><span class="dot"></span>Método de Euler</h2>
-  <p>Se queda con el término lineal del desarrollo de Taylor: \(y(t+h)\approx y(t)+h\,y'(t)\).</p>
-  <div class="eq key"><span class="lab">Euler</span>\[w(0)=\alpha,\qquad w(k+1)=w(k)+h\,f\big(w(k),t(k)\big),\qquad t(k)=a+kh\]</div>
-  <figure>
-    <svg viewBox="0 0 640 245" role="img" aria-labelledby="eulert"><title id="eulert">Un paso de Euler: se avanza por la tangente y el valor queda por encima de la solución real</title><path d="M70 20 V215 H610" class="s-ln"/><path d="M70.0 215.0 L76.0 204.8 L82.0 195.3 L88.0 186.4 L94.0 178.1 L100.0 170.4 L106.0 163.2 L112.0 156.5 L118.0 150.3 L124.0 144.5 L130.0 139.1 L136.0 134.0 L142.0 129.3 L148.0 124.9 L154.0 120.8 L160.0 117.0 L166.0 113.5 L172.0 110.2 L178.0 107.1 L184.0 104.2 L190.0 101.6 L196.0 99.1 L202.0 96.7 L208.0 94.6 L214.0 92.6 L220.0 90.7 L226.0 88.9 L232.0 87.3 L238.0 85.8 L244.0 84.4 L250.0 83.0 L256.0 81.8 L262.0 80.7 L268.0 79.6 L274.0 78.6 L280.0 77.7 L286.0 76.8 L292.0 76.0 L298.0 75.3 L304.0 74.6 L310.0 73.9 L316.0 73.3 L322.0 72.7 L328.0 72.2 L334.0 71.7 L340.0 71.3 L346.0 70.8 L352.0 70.4 L358.0 70.1 L364.0 69.7 L370.0 69.4 L376.0 69.1 L382.0 68.8 L388.0 68.6 L394.0 68.3 L400.0 68.1 L406.0 67.9 L412.0 67.7 L418.0 67.5 L424.0 67.3 L430.0 67.2 L436.0 67.0 L442.0 66.9 L448.0 66.8 L454.0 66.6 L460.0 66.5 L466.0 66.4 L472.0 66.3 L478.0 66.2 L484.0 66.2 L490.0 66.1 L496.0 66.0 L502.0 65.9 L508.0 65.9 L514.0 65.8 L520.0 65.8 L526.0 65.7 L532.0 65.7 L538.0 65.6 L544.0 65.6 L550.0 65.5 L556.0 65.5 L562.0 65.5 L568.0 65.4 L574.0 65.4 L580.0 65.4 L586.0 65.3 L592.0 65.3 L598.0 65.3" class="s-ln"/><path d="M150 123.5 L290 27.1" class="s-acc"/><circle cx="150" cy="123.5" r="4.5" fill="var(--fg)"/><circle cx="290" cy="27.1" r="4.5" fill="var(--accent)"/><circle cx="290" cy="76.3" r="4.5" fill="var(--fg)"/><path d="M150 123.5 V215 M290 76.3 V215" class="s-thin" stroke-dasharray="4 4"/><path d="M302 27.1 V76.3" class="s-thin" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="150" y="233" text-anchor="middle" class="s-tx">t(k)</text><text x="290" y="233" text-anchor="middle" class="s-tx">t(k)+h</text><text x="310" y="55.70179099404091" text-anchor="start" class="s-tx2">error local</text><text x="280" y="17.13070019708458" text-anchor="end" class="s-tx">w(k+1)</text><text x="310" y="100.27288179099725" text-anchor="start" class="s-tx2">y(t(k+1))</text><text x="164" y="157.5252815135965" text-anchor="start" class="s-tx2">pendiente f(w(k), t(k))</text><text x="590" y="238" text-anchor="end" class="s-it">t</text><text x="60" y="30" text-anchor="end" class="s-it">y</text></svg>
-    <figcaption>Un paso de Euler: se parte del punto conocido, se avanza \(h\) siguiendo la tangente y se llega a \(w(k+1)\). Como la solución se curva, la tangente se separa de ella: esa distancia es el error local, proporcional a \(h\).</figcaption>
-  </figure>
-  <h3>De una ecuación de segundo orden a un sistema</h3>
-  <p>Masa, muelle y fricción con \(y(0)=1\) y sin velocidad inicial: \(M\ddot y=-Ky-B\dot y\). Se definen \(x_1=y\) y \(x_2=\dot y\):</p>
-  <div class="eq"><span class="lab">Sistema de primer orden</span>\[\dot x_1=x_2,\qquad \dot x_2=\frac1M\,(-Kx_1-Bx_2),\qquad x_1(0)=1,\ x_2(0)=0\]</div>
-  <pre class="code">h = (b - a) / N
+<h2><span class="dot"></span>Método de Euler</h2>
+<p>Se queda con el término lineal del desarrollo de Taylor: \(y(t+h)\approx y(t)+h\,y'(t)\).</p>
+<div class="eq key"><span class="lab">Euler</span>\[w(0)=\alpha,\qquad w(k+1)=w(k)+h\,f\big(w(k),t(k)\big),\qquad t(k)=a+kh\]</div>
+<figure>
+<svg aria-labelledby="eulert" role="img" viewbox="0 0 640 245"><title id="eulert">Un paso de Euler: se avanza por la tangente y el valor queda por encima de la solución real</title><path class="s-ln" d="M70 20 V215 H610"></path><path class="s-ln" d="M70.0 215.0 L76.0 204.8 L82.0 195.3 L88.0 186.4 L94.0 178.1 L100.0 170.4 L106.0 163.2 L112.0 156.5 L118.0 150.3 L124.0 144.5 L130.0 139.1 L136.0 134.0 L142.0 129.3 L148.0 124.9 L154.0 120.8 L160.0 117.0 L166.0 113.5 L172.0 110.2 L178.0 107.1 L184.0 104.2 L190.0 101.6 L196.0 99.1 L202.0 96.7 L208.0 94.6 L214.0 92.6 L220.0 90.7 L226.0 88.9 L232.0 87.3 L238.0 85.8 L244.0 84.4 L250.0 83.0 L256.0 81.8 L262.0 80.7 L268.0 79.6 L274.0 78.6 L280.0 77.7 L286.0 76.8 L292.0 76.0 L298.0 75.3 L304.0 74.6 L310.0 73.9 L316.0 73.3 L322.0 72.7 L328.0 72.2 L334.0 71.7 L340.0 71.3 L346.0 70.8 L352.0 70.4 L358.0 70.1 L364.0 69.7 L370.0 69.4 L376.0 69.1 L382.0 68.8 L388.0 68.6 L394.0 68.3 L400.0 68.1 L406.0 67.9 L412.0 67.7 L418.0 67.5 L424.0 67.3 L430.0 67.2 L436.0 67.0 L442.0 66.9 L448.0 66.8 L454.0 66.6 L460.0 66.5 L466.0 66.4 L472.0 66.3 L478.0 66.2 L484.0 66.2 L490.0 66.1 L496.0 66.0 L502.0 65.9 L508.0 65.9 L514.0 65.8 L520.0 65.8 L526.0 65.7 L532.0 65.7 L538.0 65.6 L544.0 65.6 L550.0 65.5 L556.0 65.5 L562.0 65.5 L568.0 65.4 L574.0 65.4 L580.0 65.4 L586.0 65.3 L592.0 65.3 L598.0 65.3"></path><path class="s-acc" d="M150 123.5 L290 27.1"></path><circle cx="150" cy="123.5" fill="var(--fg)" r="4.5"></circle><circle cx="290" cy="27.1" fill="var(--accent)" r="4.5"></circle><circle cx="290" cy="76.3" fill="var(--fg)" r="4.5"></circle><path class="s-thin" d="M150 123.5 V215 M290 76.3 V215" stroke-dasharray="4 4"></path><path class="s-thin" d="M302 27.1 V76.3" marker-end="url(#ah)" marker-start="url(#ah)"></path><text class="s-tx" text-anchor="middle" x="150" y="233">t(k)</text><text class="s-tx" text-anchor="middle" x="290" y="233">t(k)+h</text><text class="s-tx2" text-anchor="start" x="310" y="55.70179099404091">error local</text><text class="s-tx" text-anchor="end" x="280" y="17.13070019708458">w(k+1)</text><text class="s-tx2" text-anchor="start" x="310" y="100.27288179099725">y(t(k+1))</text><text class="s-tx2" text-anchor="start" x="164" y="157.5252815135965">pendiente f(w(k), t(k))</text><text class="s-it" text-anchor="end" x="590" y="238">t</text><text class="s-it" text-anchor="end" x="60" y="30">y</text></svg>
+<figcaption>Un paso de Euler: se parte del punto conocido, se avanza \(h\) siguiendo la tangente y se llega a \(w(k+1)\). Como la solución se curva, la tangente se separa de ella: esa distancia es el error local, proporcional a \(h\).</figcaption>
+</figure>
+<h3>De una ecuación de segundo orden a un sistema</h3>
+<p>Masa, muelle y fricción con \(y(0)=1\) y sin velocidad inicial: \(M\ddot y=-Ky-B\dot y\). Se definen \(x_1=y\) y \(x_2=\dot y\):</p>
+<div class="eq"><span class="lab">Sistema de primer orden</span>\[\dot x_1=x_2,\qquad \dot x_2=\frac1M\,(-Kx_1-Bx_2),\qquad x_1(0)=1,\ x_2(0)=0\]</div>
+<pre class="code">h = (b - a) / N
 w1[0] = 1 ; w2[0] = 0
 para k = 0 hasta N-1:
     w1[k+1] = w1[k] + h * w2[k]
     w2[k+1] = w2[k] + (h/M) * ( -K*w1[k] - B*w2[k] )</pre>
-  <div class="trap"><b class="t">Trampa</b><p>Las dos actualizaciones usan los valores del paso <b>anterior</b> (<code>w1[k]</code>, <code>w2[k]</code>). Si actualizas <code>w1</code> y luego usas el <code>w1[k+1]</code> nuevo en la segunda línea, ya no es Euler. Además, en Matlab los vectores empiezan en 1: el \(w(0)\) de la teoría es <code>w(1)</code>.</p></div>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="oGukxV8tD24" data-title="Método de Euler para resolver ecuaciones diferenciales de valor inicial"><a href="https://www.youtube.com/watch?v=oGukxV8tD24" target="_blank" rel="noopener">Método de Euler para resolver ecuaciones diferenciales de valor inicial (YouTube)</a></div>
-    <div class="yt" data-id="v97dj56NAU0" data-title="Método de Euler para un sistema de ecuaciones diferenciales"><a href="https://www.youtube.com/watch?v=v97dj56NAU0" target="_blank" rel="noopener">Método de Euler para un sistema de ecuaciones diferenciales (YouTube)</a></div>
-  </div></div>
+<div class="trap"><b class="t">Trampa</b><p>Las dos actualizaciones usan los valores del paso <b>anterior</b> (<code>w1[k]</code>, <code>w2[k]</code>). Si actualizas <code>w1</code> y luego usas el <code>w1[k+1]</code> nuevo en la segunda línea, ya no es Euler. Además, en Matlab los vectores empiezan en 1: el \(w(0)\) de la teoría es <code>w(1)</code>.</p></div>
+<div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="oGukxV8tD24" data-title="Método de Euler para resolver ecuaciones diferenciales de valor inicial"><a href="https://www.youtube.com/watch?v=oGukxV8tD24" rel="noopener" target="_blank">Método de Euler para resolver ecuaciones diferenciales de valor inicial (YouTube)</a></div>
+<div class="yt" data-id="v97dj56NAU0" data-title="Método de Euler para un sistema de ecuaciones diferenciales"><a href="https://www.youtube.com/watch?v=v97dj56NAU0" rel="noopener" target="_blank">Método de Euler para un sistema de ecuaciones diferenciales (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec" id="rk">
-  <h2><span class="dot"></span>Runge-Kutta</h2>
-  <p>Los métodos de Taylor de orden \(n\) mejoran Euler pero necesitan derivadas de \(f\). La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de \(f\) en puntos intermedios.</p>
-  <h3>Runge-Kutta de orden 2</h3>
-  <p>Se parte de Taylor de orden 2, \(w+h\big[f+\tfrac h2 f'\big]\), y se aproxima el corchete por \(a\,f(y+\beta,\,t+\alpha)\). Al igualar los términos del desarrollo de dos variables salen \(a=1\), \(\alpha=h/2\) y \(\beta=\tfrac h2 f\).</p>
-  <div class="eq key"><span class="lab">RK2 (punto medio)</span>\[w(k+1)=w(k)+h\,f\Big(w(k)+\frac h2 f\big(w(k),t(k)\big),\ t(k)+\frac h2\Big)\]</div>
-  <p>Es de orden 2 y no necesita derivadas, pero evalúa \(f\) dos veces por paso.</p>
-  <h3>Runge-Kutta de orden 4</h3>
-  <figure>
-    <svg viewBox="0 0 640 245" role="img" aria-labelledby="rk4t"><title id="rk4t">Runge-Kutta de orden 4: cuatro pendientes dentro del paso y una pendiente media ponderada</title><path d="M90 20 V215 H610" class="s-ln"/><path d="M90.0 205.0 L96.0 201.1 L102.0 197.3 L108.0 193.7 L114.0 190.2 L120.0 186.9 L126.0 183.7 L132.0 180.6 L138.0 177.6 L144.0 174.8 L150.0 172.0 L156.0 169.4 L162.0 166.9 L168.0 164.5 L174.0 162.1 L180.0 159.9 L186.0 157.7 L192.0 155.7 L198.0 153.7 L204.0 151.8 L210.0 149.9 L216.0 148.2 L222.0 146.5 L228.0 144.9 L234.0 143.3 L240.0 141.8 L246.0 140.3 L252.0 139.0 L258.0 137.6 L264.0 136.3 L270.0 135.1 L276.0 133.9 L282.0 132.8 L288.0 131.7 L294.0 130.7 L300.0 129.7 L306.0 128.7 L312.0 127.8 L318.0 126.9 L324.0 126.0 L330.0 125.2 L336.0 124.4 L342.0 123.6 L348.0 122.9 L354.0 122.2 L360.0 121.5 L366.0 120.9 L372.0 120.3 L378.0 119.7 L384.0 119.1 L390.0 118.5 L396.0 118.0 L402.0 117.5 L408.0 117.0 L414.0 116.5 L420.0 116.1 L426.0 115.6 L432.0 115.2 L438.0 114.8 L444.0 114.4 L450.0 114.1 L456.0 113.7 L462.0 113.4 L468.0 113.0 L474.0 112.7 L480.0 112.4 L486.0 112.1 L492.0 111.9 L498.0 111.6 L504.0 111.3 L510.0 111.1 L516.0 110.8 L522.0 110.6 L528.0 110.4 L534.0 110.2 L540.0 110.0 L546.0 109.8 L552.0 109.6 L558.0 109.4 L564.0 109.2 L570.0 109.1 L576.0 108.9 L582.0 108.8 L588.0 108.6 L594.0 108.5" class="s-thin"/><path d="M130 181.6 V215 M310 128.1 V215 M490 111.9 V215" class="s-thin" stroke-dasharray="3 5"/><path d="M101.5 196.1 L158.5 167.0" class="s-ln"/><path d="M278.3 124.5 L341.7 115.7" class="s-ln"/><path d="M278.5 141.5 L341.5 130.6" class="s-ln"/><path d="M458.0 113.4 L522.0 110.5" class="s-ln"/><path d="M130 181.6 L490 111.0" class="s-acc"/><circle cx="130" cy="181.6" r="4.5" fill="var(--fg)"/><circle cx="490" cy="111.0" r="4.5" fill="var(--accent)"/><text x="130" y="157.59283383646488" text-anchor="middle" class="s-tx">K1</text><text x="310" y="104.06931822549629" text-anchor="middle" class="s-tx">K2</text><text x="362" y="154.0693182254963" text-anchor="middle" class="s-tx">K3</text><text x="490" y="87.94834512228016" text-anchor="middle" class="s-tx">K4</text><text x="130" y="233" text-anchor="middle" class="s-tx">t</text><text x="310" y="233" text-anchor="middle" class="s-tx">t + h/2</text><text x="490" y="233" text-anchor="middle" class="s-tx">t + h</text><text x="628" y="145.0353109030105" text-anchor="end" class="s-tx">pendiente media</text><text x="628" y="163.0353109030105" text-anchor="end" class="s-tx2">(K1+2K2+2K3+K4)/6</text></svg>
-    <figcaption>RK4 mira la pendiente cuatro veces dentro del paso: al principio (\(K_1\)), dos veces en el punto medio (\(K_2\) y \(K_3\)) y al final (\(K_4\)). La pendiente que usa es la media ponderada, con peso doble para las del medio.</figcaption>
-  </figure>
-  <div class="eq key wide"><span class="lab">RK4</span>\[\begin{aligned}K_1&=h\,f(t,w), & K_2&=h\,f\big(t+\tfrac h2,\ w+\tfrac{K_1}{2}\big),\\ K_3&=h\,f\big(t+\tfrac h2,\ w+\tfrac{K_2}{2}\big), & K_4&=h\,f(t+h,\ w+K_3),\end{aligned}\qquad w\leftarrow w+\frac{K_1+2K_2+2K_3+K_4}{6}\]</div>
-  <p>Para un sistema de \(m\) ecuaciones, cada \(K_i\) es un vector: se calculan los cuatro vectores con todas las variables a la vez y luego se actualiza todo el estado.</p>
-  <h3>Cuánto mejora el orden</h3>
-  <p>Masa-muelle-fricción con \(M=1\), \(K=5\), \(B=1\), \(y(0)=1\). Error absoluto en \(t=10\) respecto de la solución exacta \(y(10)=-0{,}006306\):</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Paso \(h\)</th><th>Euler</th><th>RK2</th><th>RK4</th><th>Adams-Bashforth 2</th></tr></thead>
-    <tbody>
-      <tr><td>0,1</td><td>6,8·10<sup>-2</sup></td><td>2,2·10<sup>-4</sup></td><td>1,7·10<sup>-6</sup></td><td>8,6·10<sup>-4</sup></td></tr>
-      <tr><td>0,05</td><td>1,6·10<sup>-2</sup></td><td>6,2·10<sup>-5</sup></td><td>1,2·10<sup>-7</sup></td><td>1,5·10<sup>-4</sup></td></tr>
-      <tr><td>0,025</td><td>5,8·10<sup>-3</sup></td><td>1,8·10<sup>-5</sup></td><td>7,8·10<sup>-9</sup></td><td>3,6·10<sup>-5</sup></td></tr>
-    </tbody></table></div>
-  <h3>Pruébalo tú</h3>
-  <p>Marca y desmarca métodos, mueve \(h\) y cambia la fricción. Con \(B=0\) el sistema oscila sin amortiguarse y Euler se dispara, porque en cada paso amplifica la amplitud. Fíjate en el error al final: al dividir \(h\) a la mitad, Euler baja a la mitad, RK2 a la cuarta parte y RK4 a la dieciseisava.</p>
-  <div class="sim" data-sim="num"></div>
-  <p>Con Euler y \(h=0{,}1\) el error en \(t=10\) es unas diez veces mayor que la propia solución: hace falta un \(h\) muy pequeño. RK4 con \(h=0{,}1\) ya tiene un error del orden de \(10^{-6}\). A cambio, RK4 cuesta cuatro evaluaciones de \(f\) por paso.</p>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="bSeXOZmp-qw" data-title="Interpretación gráfica del método de Runge-Kutta de orden 4"><a href="https://www.youtube.com/watch?v=bSeXOZmp-qw" target="_blank" rel="noopener">Interpretación gráfica del método de Runge-Kutta de orden 4 (YouTube)</a></div>
-    <div class="yt" data-id="XNIWRHGqMlA" data-title="Runge-Kutta de cuarto orden con un sistema de dos ecuaciones"><a href="https://www.youtube.com/watch?v=XNIWRHGqMlA" target="_blank" rel="noopener">Runge-Kutta de cuarto orden con un sistema de dos ecuaciones (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Runge-Kutta</h2>
+<p>Los métodos de Taylor de orden \(n\) mejoran Euler pero necesitan derivadas de \(f\). La idea de Runge-Kutta es reproducir la precisión de Taylor usando solo evaluaciones de \(f\) en puntos intermedios.</p>
+<h3>Runge-Kutta de orden 2</h3>
+<p>Se parte de Taylor de orden 2, \(w+h\big[f+\tfrac h2 f'\big]\), y se aproxima el corchete por \(a\,f(y+\beta,\,t+\alpha)\). Al igualar los términos del desarrollo de dos variables salen \(a=1\), \(\alpha=h/2\) y \(\beta=\tfrac h2 f\).</p>
+<div class="eq key"><span class="lab">RK2 (punto medio)</span>\[w(k+1)=w(k)+h\,f\Big(w(k)+\frac h2 f\big(w(k),t(k)\big),\ t(k)+\frac h2\Big)\]</div>
+<p>Es de orden 2 y no necesita derivadas, pero evalúa \(f\) dos veces por paso.</p>
+<h3>Runge-Kutta de orden 4</h3>
+<figure>
+<svg aria-labelledby="rk4t" role="img" viewbox="0 0 640 245"><title id="rk4t">Runge-Kutta de orden 4: cuatro pendientes dentro del paso y una pendiente media ponderada</title><path class="s-ln" d="M90 20 V215 H610"></path><path class="s-thin" d="M90.0 205.0 L96.0 201.1 L102.0 197.3 L108.0 193.7 L114.0 190.2 L120.0 186.9 L126.0 183.7 L132.0 180.6 L138.0 177.6 L144.0 174.8 L150.0 172.0 L156.0 169.4 L162.0 166.9 L168.0 164.5 L174.0 162.1 L180.0 159.9 L186.0 157.7 L192.0 155.7 L198.0 153.7 L204.0 151.8 L210.0 149.9 L216.0 148.2 L222.0 146.5 L228.0 144.9 L234.0 143.3 L240.0 141.8 L246.0 140.3 L252.0 139.0 L258.0 137.6 L264.0 136.3 L270.0 135.1 L276.0 133.9 L282.0 132.8 L288.0 131.7 L294.0 130.7 L300.0 129.7 L306.0 128.7 L312.0 127.8 L318.0 126.9 L324.0 126.0 L330.0 125.2 L336.0 124.4 L342.0 123.6 L348.0 122.9 L354.0 122.2 L360.0 121.5 L366.0 120.9 L372.0 120.3 L378.0 119.7 L384.0 119.1 L390.0 118.5 L396.0 118.0 L402.0 117.5 L408.0 117.0 L414.0 116.5 L420.0 116.1 L426.0 115.6 L432.0 115.2 L438.0 114.8 L444.0 114.4 L450.0 114.1 L456.0 113.7 L462.0 113.4 L468.0 113.0 L474.0 112.7 L480.0 112.4 L486.0 112.1 L492.0 111.9 L498.0 111.6 L504.0 111.3 L510.0 111.1 L516.0 110.8 L522.0 110.6 L528.0 110.4 L534.0 110.2 L540.0 110.0 L546.0 109.8 L552.0 109.6 L558.0 109.4 L564.0 109.2 L570.0 109.1 L576.0 108.9 L582.0 108.8 L588.0 108.6 L594.0 108.5"></path><path class="s-thin" d="M130 181.6 V215 M310 128.1 V215 M490 111.9 V215" stroke-dasharray="3 5"></path><path class="s-ln" d="M101.5 196.1 L158.5 167.0"></path><path class="s-ln" d="M278.3 124.5 L341.7 115.7"></path><path class="s-ln" d="M278.5 141.5 L341.5 130.6"></path><path class="s-ln" d="M458.0 113.4 L522.0 110.5"></path><path class="s-acc" d="M130 181.6 L490 111.0"></path><circle cx="130" cy="181.6" fill="var(--fg)" r="4.5"></circle><circle cx="490" cy="111.0" fill="var(--accent)" r="4.5"></circle><text class="s-tx" text-anchor="middle" x="130" y="157.59283383646488">K1</text><text class="s-tx" text-anchor="middle" x="310" y="104.06931822549629">K2</text><text class="s-tx" text-anchor="middle" x="362" y="154.0693182254963">K3</text><text class="s-tx" text-anchor="middle" x="490" y="87.94834512228016">K4</text><text class="s-tx" text-anchor="middle" x="130" y="233">t</text><text class="s-tx" text-anchor="middle" x="310" y="233">t + h/2</text><text class="s-tx" text-anchor="middle" x="490" y="233">t + h</text><text class="s-tx" text-anchor="end" x="628" y="145.0353109030105">pendiente media</text><text class="s-tx2" text-anchor="end" x="628" y="163.0353109030105">(K1+2K2+2K3+K4)/6</text></svg>
+<figcaption>RK4 mira la pendiente cuatro veces dentro del paso: al principio (\(K_1\)), dos veces en el punto medio (\(K_2\) y \(K_3\)) y al final (\(K_4\)). La pendiente que usa es la media ponderada, con peso doble para las del medio.</figcaption>
+</figure>
+<div class="eq key wide"><span class="lab">RK4</span>\[\begin{aligned}K_1&amp;=h\,f(t,w), &amp; K_2&amp;=h\,f\big(t+\tfrac h2,\ w+\tfrac{K_1}{2}\big),\\ K_3&amp;=h\,f\big(t+\tfrac h2,\ w+\tfrac{K_2}{2}\big), &amp; K_4&amp;=h\,f(t+h,\ w+K_3),\end{aligned}\qquad w\leftarrow w+\frac{K_1+2K_2+2K_3+K_4}{6}\]</div>
+<p>Para un sistema de \(m\) ecuaciones, cada \(K_i\) es un vector: se calculan los cuatro vectores con todas las variables a la vez y luego se actualiza todo el estado.</p>
+<h3>Cuánto mejora el orden</h3>
+<p>Masa-muelle-fricción con \(M=1\), \(K=5\), \(B=1\), \(y(0)=1\). Error absoluto en \(t=10\) respecto de la solución exacta \(y(10)=-0{,}006306\):</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Paso \(h\)</th><th>Euler</th><th>RK2</th><th>RK4</th><th>Adams-Bashforth 2</th></tr></thead>
+<tbody>
+<tr><td>0,1</td><td>6,8·10<sup>-2</sup></td><td>2,2·10<sup>-4</sup></td><td>1,7·10<sup>-6</sup></td><td>8,6·10<sup>-4</sup></td></tr>
+<tr><td>0,05</td><td>1,6·10<sup>-2</sup></td><td>6,2·10<sup>-5</sup></td><td>1,2·10<sup>-7</sup></td><td>1,5·10<sup>-4</sup></td></tr>
+<tr><td>0,025</td><td>5,8·10<sup>-3</sup></td><td>1,8·10<sup>-5</sup></td><td>7,8·10<sup>-9</sup></td><td>3,6·10<sup>-5</sup></td></tr>
+</tbody></table></div>
+<h3>Pruébalo tú</h3>
+<p>Marca y desmarca métodos, mueve \(h\) y cambia la fricción. Con \(B=0\) el sistema oscila sin amortiguarse y Euler se dispara, porque en cada paso amplifica la amplitud. Fíjate en el error al final: al dividir \(h\) a la mitad, Euler baja a la mitad, RK2 a la cuarta parte y RK4 a la dieciseisava.</p>
+<div class="sim" data-sim="num"></div>
+<p>Con Euler y \(h=0{,}1\) el error en \(t=10\) es unas diez veces mayor que la propia solución: hace falta un \(h\) muy pequeño. RK4 con \(h=0{,}1\) ya tiene un error del orden de \(10^{-6}\). A cambio, RK4 cuesta cuatro evaluaciones de \(f\) por paso.</p>
+<div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="bSeXOZmp-qw" data-title="Interpretación gráfica del método de Runge-Kutta de orden 4"><a href="https://www.youtube.com/watch?v=bSeXOZmp-qw" rel="noopener" target="_blank">Interpretación gráfica del método de Runge-Kutta de orden 4 (YouTube)</a></div>
+<div class="yt" data-id="XNIWRHGqMlA" data-title="Runge-Kutta de cuarto orden con un sistema de dos ecuaciones"><a href="https://www.youtube.com/watch?v=XNIWRHGqMlA" rel="noopener" target="_blank">Runge-Kutta de cuarto orden con un sistema de dos ecuaciones (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec" id="multipaso">
-  <h2><span class="dot"></span>Métodos multipaso: Adams</h2>
-  <p>Integrando la ecuación entre \(t(k)\) y \(t(k+1)\):</p>
-  <div class="eq"><span class="lab">Punto de partida</span>\[y\big(t(k+1)\big)=y\big(t(k)\big)+\int_{t(k)}^{t(k+1)}f\big(y(t),t\big)\,dt\]</div>
-  <p>La integral no se sabe hacer, así que se sustituye \(f\) por un polinomio \(P(t)\) que pasa por los valores ya calculados \(f(w(i),t(i))\). Según los puntos elegidos salen dos familias:</p>
-  <ul>
-    <li><b>Adams-Bashforth</b> (explícito, \(m\) pasos): puntos \(t(k),t(k-1),\dots,t(k-m+1)\). Error local \(O(h^m)\).</li>
-    <li><b>Adams-Moulton</b> (implícito, \(m\) pasos): añade el punto \(t(k+1)\). Error local \(O(h^{m+1})\).</li>
-  </ul>
-  <h3>Deducción de Adams-Bashforth de dos pasos (se pide en examen)</h3>
-  <ol class="steps">
-    <li><b>Polinomio.</b> Una recta por dos puntos: \(P(t)=\dfrac{t(k)-t}{h}\,f_{k-1}+\dfrac{t-t(k-1)}{h}\,f_k\), con \(f_i=f(w(i),t(i))\). Cumple \(P(t(k-1))=f_{k-1}\) y \(P(t(k))=f_k\).</li>
-    <li><b>Integrar</b> de \(t(k)\) a \(t(k+1)=t(k)+h\). Con \(s=t-t(k)\) la recta es \(P=f_k+\dfrac{f_k-f_{k-1}}{h}\,s\), y
+<h2><span class="dot"></span>Métodos multipaso: Adams</h2>
+<p>Integrando la ecuación entre \(t(k)\) y \(t(k+1)\):</p>
+<div class="eq"><span class="lab">Punto de partida</span>\[y\big(t(k+1)\big)=y\big(t(k)\big)+\int_{t(k)}^{t(k+1)}f\big(y(t),t\big)\,dt\]</div>
+<p>La integral no se sabe hacer, así que se sustituye \(f\) por un polinomio \(P(t)\) que pasa por los valores ya calculados \(f(w(i),t(i))\). Según los puntos elegidos salen dos familias:</p>
+<ul>
+<li><b>Adams-Bashforth</b> (explícito, \(m\) pasos): puntos \(t(k),t(k-1),\dots,t(k-m+1)\). Error local \(O(h^m)\).</li>
+<li><b>Adams-Moulton</b> (implícito, \(m\) pasos): añade el punto \(t(k+1)\). Error local \(O(h^{m+1})\).</li>
+</ul>
+<h3>Deducción de Adams-Bashforth de dos pasos (se pide en examen)</h3>
+<ol class="steps">
+<li><b>Polinomio.</b> Una recta por dos puntos: \(P(t)=\dfrac{t(k)-t}{h}\,f_{k-1}+\dfrac{t-t(k-1)}{h}\,f_k\), con \(f_i=f(w(i),t(i))\). Cumple \(P(t(k-1))=f_{k-1}\) y \(P(t(k))=f_k\).</li>
+<li><b>Integrar</b> de \(t(k)\) a \(t(k+1)=t(k)+h\). Con \(s=t-t(k)\) la recta es \(P=f_k+\dfrac{f_k-f_{k-1}}{h}\,s\), y
       \[\int_0^h\Big(f_k+\frac{f_k-f_{k-1}}{h}s\Big)ds=h f_k+\frac h2\,(f_k-f_{k-1})\]</li>
-    <li><b>Despejar.</b> El resultado es:</li>
-  </ol>
-  <div class="eq key"><span class="lab">Adams-Bashforth de 2 pasos</span>\[w(k+1)=w(k)+h\Big(\tfrac32\,f\big(w(k),t(k)\big)-\tfrac12\,f\big(w(k-1),t(k-1)\big)\Big)\]</div>
-  <p>Hace falta \(w(1)\), que no es un dato del problema. Se obtiene con un método de un paso, por ejemplo Euler: \(w(1)=\alpha+h f(\alpha,a)\). En general, un método de \(m\) pasos necesita \(m-1\) valores de arranque.</p>
-  <p><b>Otra forma de verlo:</b> es el método de Taylor de orden 2, \(w+h\big(f+\tfrac h2 f'\big)\), con la derivada aproximada por \(f'\approx(f_k-f_{k-1})/h\).</p>
-  <pre class="code">h = (b - a) / N
+<li><b>Despejar.</b> El resultado es:</li>
+</ol>
+<div class="eq key"><span class="lab">Adams-Bashforth de 2 pasos</span>\[w(k+1)=w(k)+h\Big(\tfrac32\,f\big(w(k),t(k)\big)-\tfrac12\,f\big(w(k-1),t(k-1)\big)\Big)\]</div>
+<p>Hace falta \(w(1)\), que no es un dato del problema. Se obtiene con un método de un paso, por ejemplo Euler: \(w(1)=\alpha+h f(\alpha,a)\). En general, un método de \(m\) pasos necesita \(m-1\) valores de arranque.</p>
+<p><b>Otra forma de verlo:</b> es el método de Taylor de orden 2, \(w+h\big(f+\tfrac h2 f'\big)\), con la derivada aproximada por \(f'\approx(f_k-f_{k-1})/h\).</p>
+<pre class="code">h = (b - a) / N
 w[0] = alfa
 w[1] = w[0] + h * f(w[0], a)            // arranque con Euler
 para k = 1 hasta N-1:
     w[k+1] = w[k] + h * ( 1.5*f(w[k], t[k]) - 0.5*f(w[k-1], t[k-1]) )</pre>
-  <div class="trap"><b class="t">Trampa</b><p>En masa-muelle-fricción con fuerza externa, \(f\) es un vector (posición y velocidad) y la fuerza \(F(t)\) se evalúa en el <b>tiempo de cada paso</b>: \(F(t(k))\) y \(F(t(k-1))\). Olvidar el segundo término es el fallo habitual.</p></div>
-  <h3>Predictor-corrector</h3>
-  <p>En un método implícito \(w(k+1)\) aparece a los dos lados. Se puede resolver la ecuación con Newton o usar un <b>predictor-corrector</b>: un método explícito (predictor) da una primera estimación de \(w(k+1)\), con ella se calcula \(f(w(k+1),t(k+1))\) y el método implícito (corrector) da el valor final. Un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el corrector Adams-Moulton, con los tres primeros valores calculados con RK4.</p>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="4IOFaHPyi_0" data-title="Método de Adams-Bashforth-Moulton para resolver una ecuación diferencial"><a href="https://www.youtube.com/watch?v=4IOFaHPyi_0" target="_blank" rel="noopener">Método de Adams-Bashforth-Moulton para resolver una ecuación diferencial (YouTube)</a></div>
-  </div></div>
+<div class="trap"><b class="t">Trampa</b><p>En masa-muelle-fricción con fuerza externa, \(f\) es un vector (posición y velocidad) y la fuerza \(F(t)\) se evalúa en el <b>tiempo de cada paso</b>: \(F(t(k))\) y \(F(t(k-1))\). Olvidar el segundo término es el fallo habitual.</p></div>
+<h3>Predictor-corrector</h3>
+<p>En un método implícito \(w(k+1)\) aparece a los dos lados. Se puede resolver la ecuación con Newton o usar un <b>predictor-corrector</b>: un método explícito (predictor) da una primera estimación de \(w(k+1)\), con ella se calcula \(f(w(k+1),t(k+1))\) y el método implícito (corrector) da el valor final. Un ejemplo habitual es Adams de cuarto orden: el predictor es Adams-Bashforth de 4 pasos y el corrector Adams-Moulton, con los tres primeros valores calculados con RK4.</p>
+<div class="vids"><h3>Vídeos para reforzar · Tema 10</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="4IOFaHPyi_0" data-title="Método de Adams-Bashforth-Moulton para resolver una ecuación diferencial"><a href="https://www.youtube.com/watch?v=4IOFaHPyi_0" rel="noopener" target="_blank">Método de Adams-Bashforth-Moulton para resolver una ecuación diferencial (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec" id="paso-variable">
-  <h2><span class="dot"></span>Paso variable</h2>
-  <p>La idea es mantener el error de truncamiento local por debajo de una cota \(\varepsilon\): cada paso tiene su propio \(h(k)\), pequeño donde la solución cambia deprisa y grande donde cambia poco.</p>
-  <ol class="steps">
-    <li><b>Dos aproximaciones.</b> \(w(k)\) con error \(O(h^n)\) y \(w^*(k)\) con error \(O(h^{n+1})\).</li>
-    <li><b>Estimar el error.</b> Restando, \(\tau(k)\approx\dfrac{w^*(k)-w(k)}{h}\).</li>
-    <li><b>Elegir el paso nuevo.</b> Como \(\tau=Kh^n\), con un paso \(qh\) el error es \(q^n\tau\). Para que cumpla \(|\tau|\lt\varepsilon\):
+<h2><span class="dot"></span>Paso variable</h2>
+<p>La idea es mantener el error de truncamiento local por debajo de una cota \(\varepsilon\): cada paso tiene su propio \(h(k)\), pequeño donde la solución cambia deprisa y grande donde cambia poco.</p>
+<ol class="steps">
+<li><b>Dos aproximaciones.</b> \(w(k)\) con error \(O(h^n)\) y \(w^*(k)\) con error \(O(h^{n+1})\).</li>
+<li><b>Estimar el error.</b> Restando, \(\tau(k)\approx\dfrac{w^*(k)-w(k)}{h}\).</li>
+<li><b>Elegir el paso nuevo.</b> Como \(\tau=Kh^n\), con un paso \(qh\) el error es \(q^n\tau\). Para que cumpla \(|\tau|\lt\varepsilon\):
       \[q\lt\Big(\frac{\varepsilon\,h}{|w^*(k)-w(k)|}\Big)^{1/n}\]</li>
-    <li><b>Aceptar o rechazar.</b> Si \(|\tau|\lt\varepsilon\), se acepta y el paso siguiente es \(qh\) (con un máximo para \(q\), para que no crezca de golpe). Si no, se rechaza y se repite con \(qh\). Si \(qh\) baja de \(h_{min}\), el método falla con «paso mínimo excedido».</li>
-  </ol>
-  <figure>
-    <svg viewBox="0 0 640 272" role="img" aria-labelledby="paso-variablet"><title id="paso-variablet">Puntos calculados por un método de paso variable: más densos donde la solución cambia deprisa</title><path d="M50 20 V215 H610" class="s-ln"/><path d="M60.0 215.0 L64.0 215.0 L68.0 215.0 L72.0 215.0 L76.0 214.9 L80.0 214.9 L84.0 214.9 L88.0 214.9 L92.0 214.9 L96.0 214.9 L100.0 214.8 L104.0 214.8 L108.0 214.8 L112.0 214.7 L116.0 214.7 L120.0 214.6 L124.0 214.5 L128.0 214.4 L132.0 214.3 L136.0 214.2 L140.0 214.0 L144.0 213.8 L148.0 213.6 L152.0 213.3 L156.0 212.9 L160.0 212.5 L164.0 212.1 L168.0 211.5 L172.0 210.8 L176.0 210.0 L180.0 209.0 L184.0 207.9 L188.0 206.5 L192.0 205.0 L196.0 203.1 L200.0 201.0 L204.0 198.5 L208.0 195.6 L212.0 192.4 L216.0 188.6 L220.0 184.5 L224.0 179.8 L228.0 174.7 L232.0 169.1 L236.0 163.1 L240.0 156.8 L244.0 150.2 L248.0 143.4 L252.0 136.6 L256.0 129.8 L260.0 123.2 L264.0 116.9 L268.0 110.9 L272.0 105.3 L276.0 100.2 L280.0 95.5 L284.0 91.4 L288.0 87.6 L292.0 84.4 L296.0 81.5 L300.0 79.0 L304.0 76.9 L308.0 75.0 L312.0 73.5 L316.0 72.1 L320.0 71.0 L324.0 70.0 L328.0 69.2 L332.0 68.5 L336.0 67.9 L340.0 67.5 L344.0 67.1 L348.0 66.7 L352.0 66.4 L356.0 66.2 L360.0 66.0 L364.0 65.8 L368.0 65.7 L372.0 65.6 L376.0 65.5 L380.0 65.4 L384.0 65.3 L388.0 65.3 L392.0 65.2 L396.0 65.2 L400.0 65.2 L404.0 65.1 L408.0 65.1 L412.0 65.1 L416.0 65.1 L420.0 65.1 L424.0 65.1 L428.0 65.0 L432.0 65.0 L436.0 65.0 L440.0 65.0 L444.0 65.0 L448.0 65.0 L452.0 65.0 L456.0 65.0 L460.0 65.0 L464.0 65.0 L468.0 65.0 L472.0 65.0 L476.0 65.0 L480.0 65.0 L484.0 65.0 L488.0 65.0 L492.0 65.0 L496.0 65.0 L500.0 65.0 L504.0 65.0 L508.0 65.0 L512.0 65.0 L516.0 65.0 L520.0 65.0 L524.0 65.0 L528.0 65.0 L532.0 65.0 L536.0 65.0 L540.0 65.0 L544.0 65.0 L548.0 65.0 L552.0 65.0 L556.0 65.0 L560.0 65.0 L564.0 65.0 L568.0 65.0 L572.0 65.0 L576.0 65.0 L580.0 65.0 L584.0 65.0 L588.0 65.0 L592.0 65.0 L596.0 65.0" class="s-thin"/><circle cx="60" cy="215.0" r="4" fill="var(--accent)"/><path d="M60 215 V221" class="s-ln"/><circle cx="96" cy="214.9" r="4" fill="var(--accent)"/><path d="M96 215 V221" class="s-ln"/><circle cx="132" cy="214.3" r="4" fill="var(--accent)"/><path d="M132 215 V221" class="s-ln"/><circle cx="168" cy="211.5" r="4" fill="var(--accent)"/><path d="M168 215 V221" class="s-ln"/><circle cx="196" cy="203.1" r="4" fill="var(--accent)"/><path d="M196 215 V221" class="s-ln"/><circle cx="214" cy="190.6" r="4" fill="var(--accent)"/><path d="M214 215 V221" class="s-ln"/><circle cx="228" cy="174.7" r="4" fill="var(--accent)"/><path d="M228 215 V221" class="s-ln"/><circle cx="240" cy="156.8" r="4" fill="var(--accent)"/><path d="M240 215 V221" class="s-ln"/><circle cx="250" cy="140.0" r="4" fill="var(--accent)"/><path d="M250 215 V221" class="s-ln"/><circle cx="260" cy="123.2" r="4" fill="var(--accent)"/><path d="M260 215 V221" class="s-ln"/><circle cx="272" cy="105.3" r="4" fill="var(--accent)"/><path d="M272 215 V221" class="s-ln"/><circle cx="286" cy="89.4" r="4" fill="var(--accent)"/><path d="M286 215 V221" class="s-ln"/><circle cx="304" cy="76.9" r="4" fill="var(--accent)"/><path d="M304 215 V221" class="s-ln"/><circle cx="330" cy="68.9" r="4" fill="var(--accent)"/><path d="M330 215 V221" class="s-ln"/><circle cx="366" cy="65.8" r="4" fill="var(--accent)"/><path d="M366 215 V221" class="s-ln"/><circle cx="408" cy="65.1" r="4" fill="var(--accent)"/><path d="M408 215 V221" class="s-ln"/><circle cx="450" cy="65.0" r="4" fill="var(--accent)"/><path d="M450 215 V221" class="s-ln"/><circle cx="492" cy="65.0" r="4" fill="var(--accent)"/><path d="M492 215 V221" class="s-ln"/><circle cx="534" cy="65.0" r="4" fill="var(--accent)"/><path d="M534 215 V221" class="s-ln"/><circle cx="576" cy="65.0" r="4" fill="var(--accent)"/><path d="M576 215 V221" class="s-ln"/><text x="105" y="244" text-anchor="middle" class="s-tx2">pasos largos</text><text x="251" y="244" text-anchor="middle" class="s-tx2">pasos cortos</text><text x="240" y="262" text-anchor="middle" class="s-tx2">(la solución cambia deprisa)</text><text x="480" y="244" text-anchor="middle" class="s-tx2">otra vez pasos largos</text><text x="330" y="40" text-anchor="middle" class="s-tx">Con paso variable, h se adapta a lo que hace la solución</text></svg>
-    <figcaption>Un método de paso variable usa pasos largos mientras la solución cambia poco y los acorta en la zona donde cambia deprisa. Así mantiene el error por debajo de la tolerancia con menos cálculo que un paso fijo pequeño.</figcaption>
-  </figure>
-  <p><b>Runge-Kutta-Fehlberg</b> usa un RK de orden 4 y otro de orden 5 con las mismas evaluaciones. Es el método que Simulink usa por defecto con paso variable (<code>ode45</code>, Dormand-Prince).</p>
-  <div class="card">
-    <h3>Solvers de Simulink</h3>
-    <p>Configuración del modelo → Solver. <b>Variable-step</b>: <code>ode45</code> por defecto. <b>Fixed-step</b>: <code>ode1</code> es Euler; <code>ode2</code>, <code>ode3</code>, <code>ode4</code>, <code>ode5</code> y <code>ode8</code> son Runge-Kutta de ese orden. Se puede dibujar el paso usado con <code>plot(diff(tout))</code>: baja cuando la salida varía mucho.</p>
-  </div>
+<li><b>Aceptar o rechazar.</b> Si \(|\tau|\lt\varepsilon\), se acepta y el paso siguiente es \(qh\) (con un máximo para \(q\), para que no crezca de golpe). Si no, se rechaza y se repite con \(qh\). Si \(qh\) baja de \(h_{min}\), el método falla con «paso mínimo excedido».</li>
+</ol>
+<figure>
+<svg aria-labelledby="paso-variablet" role="img" viewbox="0 0 640 272"><title id="paso-variablet">Puntos calculados por un método de paso variable: más densos donde la solución cambia deprisa</title><path class="s-ln" d="M50 20 V215 H610"></path><path class="s-thin" d="M60.0 215.0 L64.0 215.0 L68.0 215.0 L72.0 215.0 L76.0 214.9 L80.0 214.9 L84.0 214.9 L88.0 214.9 L92.0 214.9 L96.0 214.9 L100.0 214.8 L104.0 214.8 L108.0 214.8 L112.0 214.7 L116.0 214.7 L120.0 214.6 L124.0 214.5 L128.0 214.4 L132.0 214.3 L136.0 214.2 L140.0 214.0 L144.0 213.8 L148.0 213.6 L152.0 213.3 L156.0 212.9 L160.0 212.5 L164.0 212.1 L168.0 211.5 L172.0 210.8 L176.0 210.0 L180.0 209.0 L184.0 207.9 L188.0 206.5 L192.0 205.0 L196.0 203.1 L200.0 201.0 L204.0 198.5 L208.0 195.6 L212.0 192.4 L216.0 188.6 L220.0 184.5 L224.0 179.8 L228.0 174.7 L232.0 169.1 L236.0 163.1 L240.0 156.8 L244.0 150.2 L248.0 143.4 L252.0 136.6 L256.0 129.8 L260.0 123.2 L264.0 116.9 L268.0 110.9 L272.0 105.3 L276.0 100.2 L280.0 95.5 L284.0 91.4 L288.0 87.6 L292.0 84.4 L296.0 81.5 L300.0 79.0 L304.0 76.9 L308.0 75.0 L312.0 73.5 L316.0 72.1 L320.0 71.0 L324.0 70.0 L328.0 69.2 L332.0 68.5 L336.0 67.9 L340.0 67.5 L344.0 67.1 L348.0 66.7 L352.0 66.4 L356.0 66.2 L360.0 66.0 L364.0 65.8 L368.0 65.7 L372.0 65.6 L376.0 65.5 L380.0 65.4 L384.0 65.3 L388.0 65.3 L392.0 65.2 L396.0 65.2 L400.0 65.2 L404.0 65.1 L408.0 65.1 L412.0 65.1 L416.0 65.1 L420.0 65.1 L424.0 65.1 L428.0 65.0 L432.0 65.0 L436.0 65.0 L440.0 65.0 L444.0 65.0 L448.0 65.0 L452.0 65.0 L456.0 65.0 L460.0 65.0 L464.0 65.0 L468.0 65.0 L472.0 65.0 L476.0 65.0 L480.0 65.0 L484.0 65.0 L488.0 65.0 L492.0 65.0 L496.0 65.0 L500.0 65.0 L504.0 65.0 L508.0 65.0 L512.0 65.0 L516.0 65.0 L520.0 65.0 L524.0 65.0 L528.0 65.0 L532.0 65.0 L536.0 65.0 L540.0 65.0 L544.0 65.0 L548.0 65.0 L552.0 65.0 L556.0 65.0 L560.0 65.0 L564.0 65.0 L568.0 65.0 L572.0 65.0 L576.0 65.0 L580.0 65.0 L584.0 65.0 L588.0 65.0 L592.0 65.0 L596.0 65.0"></path><circle cx="60" cy="215.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M60 215 V221"></path><circle cx="96" cy="214.9" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M96 215 V221"></path><circle cx="132" cy="214.3" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M132 215 V221"></path><circle cx="168" cy="211.5" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M168 215 V221"></path><circle cx="196" cy="203.1" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M196 215 V221"></path><circle cx="214" cy="190.6" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M214 215 V221"></path><circle cx="228" cy="174.7" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M228 215 V221"></path><circle cx="240" cy="156.8" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M240 215 V221"></path><circle cx="250" cy="140.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M250 215 V221"></path><circle cx="260" cy="123.2" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M260 215 V221"></path><circle cx="272" cy="105.3" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M272 215 V221"></path><circle cx="286" cy="89.4" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M286 215 V221"></path><circle cx="304" cy="76.9" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M304 215 V221"></path><circle cx="330" cy="68.9" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M330 215 V221"></path><circle cx="366" cy="65.8" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M366 215 V221"></path><circle cx="408" cy="65.1" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M408 215 V221"></path><circle cx="450" cy="65.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M450 215 V221"></path><circle cx="492" cy="65.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M492 215 V221"></path><circle cx="534" cy="65.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M534 215 V221"></path><circle cx="576" cy="65.0" fill="var(--accent)" r="4"></circle><path class="s-ln" d="M576 215 V221"></path><text class="s-tx2" text-anchor="middle" x="105" y="244">pasos largos</text><text class="s-tx2" text-anchor="middle" x="251" y="244">pasos cortos</text><text class="s-tx2" text-anchor="middle" x="240" y="262">(la solución cambia deprisa)</text><text class="s-tx2" text-anchor="middle" x="480" y="244">otra vez pasos largos</text><text class="s-tx" text-anchor="middle" x="330" y="40">Con paso variable, h se adapta a lo que hace la solución</text></svg>
+<figcaption>Un método de paso variable usa pasos largos mientras la solución cambia poco y los acorta en la zona donde cambia deprisa. Así mantiene el error por debajo de la tolerancia con menos cálculo que un paso fijo pequeño.</figcaption>
+</figure>
+<p><b>Runge-Kutta-Fehlberg</b> usa un RK de orden 4 y otro de orden 5 con las mismas evaluaciones. Es el método que Simulink usa por defecto con paso variable (<code>ode45</code>, Dormand-Prince).</p>
+<div class="card">
+<h3>Solvers de Simulink</h3>
+<p>Configuración del modelo → Solver. <b>Variable-step</b>: <code>ode45</code> por defecto. <b>Fixed-step</b>: <code>ode1</code> es Euler; <code>ode2</code>, <code>ode3</code>, <code>ode4</code>, <code>ode5</code> y <code>ode8</code> son Runge-Kutta de ese orden. Se puede dibujar el paso usado con <code>plot(diff(tout))</code>: baja cuando la salida varía mucho.</p>
+</div>
 </section>
-
 <section class="sec" id="rigidez">
-  <h2><span class="dot"></span>Ecuaciones rígidas</h2>
-  <p>Un sistema es <b>rígido</b> cuando tiene dinámicas muy rápidas junto a otras muy lentas. La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto durante toda la simulación aunque lo que interese sea la escala lenta.</p>
-  <p>Caso mínimo: \(y'=\lambda y\), \(\lambda\lt0\), cuya solución \(\alpha e^{\lambda t}\) tiende a 0. Con Euler:</p>
-  <div class="eq"><span class="lab">Euler sobre y' = λy</span>\[w(n)=\alpha\,(1+\lambda h)^n\]</div>
-  <p>Para que \(w(n)\to0\) hace falta \(|1+\lambda h|\lt1\), es decir:</p>
-  <div class="eq key"><span class="lab">Paso máximo estable con Euler</span>\[h\lt\frac{2}{|\lambda|}\]</div>
-  <figure>
-    <svg viewBox="0 0 640 205" role="img" aria-labelledby="estabilidadt"><title id="estabilidadt">Zonas del factor 1 más lambda por h: decae, decae oscilando y diverge</title><path d="M30 110 H620" class="s-ln"/><rect x="30" y="84" width="160" height="52" fill="var(--c-ter)" opacity=".25"/><text x="110.0" y="106" text-anchor="middle" class="s-tx">diverge oscilando</text><text x="110.0" y="126" text-anchor="middle" class="s-tx2">h > 2/|λ|</text><rect x="190" y="84" width="140" height="52" fill="var(--c-mec)" opacity=".25"/><text x="260.0" y="106" text-anchor="middle" class="s-tx">decae oscilando</text><text x="260.0" y="126" text-anchor="middle" class="s-tx2">1/|λ| < h < 2/|λ|</text><rect x="330" y="84" width="140" height="52" fill="var(--c-ctl)" opacity=".25"/><text x="400.0" y="106" text-anchor="middle" class="s-tx">decae sin oscilar</text><text x="400.0" y="126" text-anchor="middle" class="s-tx2">h < 1/|λ|</text><path d="M190 78 V142" class="s-ln"/><text x="190" y="164" text-anchor="middle" class="s-it">−1</text><path d="M330 78 V142" class="s-ln"/><text x="330" y="164" text-anchor="middle" class="s-it">0</text><path d="M470 78 V142" class="s-ln"/><text x="470" y="164" text-anchor="middle" class="s-it">1</text><text x="330" y="40" text-anchor="middle" class="s-tx">Factor de amplificación 1 + λh (λ < 0)</text><text x="330" y="64" text-anchor="middle" class="s-tx2">Con Euler, w(k) = (1 + λh)ᵏ · w(0): la solución numérica solo tiende a 0 si |1 + λh| < 1</text><text x="330" y="192" text-anchor="middle" class="s-tx">Estable: −1 < 1 + λh < 1, es decir, h < 2/|λ|</text></svg>
-    <figcaption>Según el paso, el factor \(1+\lambda h\) cae en una de tres zonas. Solo la solución numérica de las dos primeras tiende a 0 como la real.</figcaption>
-  </figure>
-  <h3>Pruébalo tú</h3>
-  <p>Sube \(h\) hasta que el factor pase de \(-1\): la solución numérica deja de decaer y empieza a crecer, mientras la exacta sigue cayendo a cero.</p>
-  <div class="sim" data-sim="stiff"></div>
-  <div class="grid2">
-    <div class="card"><h3>\(y'=-10y\), \(\alpha=1\)</h3><p>Límite \(h\lt2/10=0{,}2\). Con \(h=0{,}1\) la solución cae a 0 en un paso. Con \(h=0{,}19\) el factor es \(-0{,}9\): oscila pero decae. Con \(h=0{,}2\) vale \(-1\): oscila sin decaer. Con \(h=0{,}21\) el factor es \(-1{,}1\) y diverge (tras 50 pasos, \(|w|\approx117\)).</p></div>
-    <div class="card"><h3>Ejemplo físico</h3><p>Un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra de minutos, o una suspensión con una masa pequeña unida a otra muy grande (\(M_1=10\), \(M_2=1000\)). Hay que simular minutos con un paso que respete los milisegundos.</p></div>
-  </div>
-  <div class="trap"><b class="t">Trampa</b><p>Dentro del límite \(h\lt2/|\lambda|\) la solución numérica es estable pero puede ser poco precisa: estabilidad y exactitud son cosas distintas. Y en un sistema con varios polos, el límite lo pone el más rápido.</p></div>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 11</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="nTpDLEm5M_g" data-title="Estabilidad de métodos numéricos"><a href="https://www.youtube.com/watch?v=nTpDLEm5M_g" target="_blank" rel="noopener">Estabilidad de métodos numéricos (YouTube)</a></div>
-    <div class="yt" data-id="wWivLWUecS4" data-title="Estabilidad del método de Euler en EDOs"><a href="https://www.youtube.com/watch?v=wWivLWUecS4" target="_blank" rel="noopener">Estabilidad del método de Euler en EDOs (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Ecuaciones rígidas</h2>
+<p>Un sistema es <b>rígido</b> cuando tiene dinámicas muy rápidas junto a otras muy lentas. La rápida desaparece pronto, pero su estabilidad numérica obliga a usar un paso diminuto durante toda la simulación aunque lo que interese sea la escala lenta.</p>
+<p>Caso mínimo: \(y'=\lambda y\), \(\lambda\lt0\), cuya solución \(\alpha e^{\lambda t}\) tiende a 0. Con Euler:</p>
+<div class="eq"><span class="lab">Euler sobre y' = λy</span>\[w(n)=\alpha\,(1+\lambda h)^n\]</div>
+<p>Para que \(w(n)\to0\) hace falta \(|1+\lambda h|\lt1\), es decir:</p>
+<div class="eq key"><span class="lab">Paso máximo estable con Euler</span>\[h\lt\frac{2}{|\lambda|}\]</div>
+<figure>
+<svg aria-labelledby="estabilidadt" role="img" viewbox="0 0 640 205"><title id="estabilidadt">Zonas del factor 1 más lambda por h: decae, decae oscilando y diverge</title><path class="s-ln" d="M30 110 H620"></path><rect fill="var(--c-ter)" height="52" opacity=".25" width="160" x="30" y="84"></rect><text class="s-tx" text-anchor="middle" x="110.0" y="106">diverge oscilando</text><text class="s-tx2" text-anchor="middle" x="110.0" y="126">h &gt; 2/|λ|</text><rect fill="var(--c-mec)" height="52" opacity=".25" width="140" x="190" y="84"></rect><text class="s-tx" text-anchor="middle" x="260.0" y="106">decae oscilando</text><text class="s-tx2" text-anchor="middle" x="260.0" y="126">1/|λ| &lt; h &lt; 2/|λ|</text><rect fill="var(--c-ctl)" height="52" opacity=".25" width="140" x="330" y="84"></rect><text class="s-tx" text-anchor="middle" x="400.0" y="106">decae sin oscilar</text><text class="s-tx2" text-anchor="middle" x="400.0" y="126">h &lt; 1/|λ|</text><path class="s-ln" d="M190 78 V142"></path><text class="s-it" text-anchor="middle" x="190" y="164">−1</text><path class="s-ln" d="M330 78 V142"></path><text class="s-it" text-anchor="middle" x="330" y="164">0</text><path class="s-ln" d="M470 78 V142"></path><text class="s-it" text-anchor="middle" x="470" y="164">1</text><text class="s-tx" text-anchor="middle" x="330" y="40">Factor de amplificación 1 + λh (λ &lt; 0)</text><text class="s-tx2" text-anchor="middle" x="330" y="64">Con Euler, w(k) = (1 + λh)ᵏ · w(0): la solución numérica solo tiende a 0 si |1 + λh| &lt; 1</text><text class="s-tx" text-anchor="middle" x="330" y="192">Estable: −1 &lt; 1 + λh &lt; 1, es decir, h &lt; 2/|λ|</text></svg>
+<figcaption>Según el paso, el factor \(1+\lambda h\) cae en una de tres zonas. Solo la solución numérica de las dos primeras tiende a 0 como la real.</figcaption>
+</figure>
+<h3>Pruébalo tú</h3>
+<p>Sube \(h\) hasta que el factor pase de \(-1\): la solución numérica deja de decaer y empieza a crecer, mientras la exacta sigue cayendo a cero.</p>
+<div class="sim" data-sim="stiff"></div>
+<div class="grid2">
+<div class="card"><h3>\(y'=-10y\), \(\alpha=1\)</h3><p>Límite \(h\lt2/10=0{,}2\). Con \(h=0{,}1\) la solución cae a 0 en un paso. Con \(h=0{,}19\) el factor es \(-0{,}9\): oscila pero decae. Con \(h=0{,}2\) vale \(-1\): oscila sin decaer. Con \(h=0{,}21\) el factor es \(-1{,}1\) y diverge (tras 50 pasos, \(|w|\approx117\)).</p></div>
+<div class="card"><h3>Ejemplo físico</h3><p>Un circuito o un sistema térmico con una constante de tiempo de milisegundos acoplada a otra de minutos, o una suspensión con una masa pequeña unida a otra muy grande (\(M_1=10\), \(M_2=1000\)). Hay que simular minutos con un paso que respete los milisegundos.</p></div>
+</div>
+<div class="trap"><b class="t">Trampa</b><p>Dentro del límite \(h\lt2/|\lambda|\) la solución numérica es estable pero puede ser poco precisa: estabilidad y exactitud son cosas distintas. Y en un sistema con varios polos, el límite lo pone el más rápido.</p></div>
+<div class="vids"><h3>Vídeos para reforzar · Tema 11</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="nTpDLEm5M_g" data-title="Estabilidad de métodos numéricos"><a href="https://www.youtube.com/watch?v=nTpDLEm5M_g" rel="noopener" target="_blank">Estabilidad de métodos numéricos (YouTube)</a></div>
+<div class="yt" data-id="wWivLWUecS4" data-title="Estabilidad del método de Euler en EDOs"><a href="https://www.youtube.com/watch?v=wWivLWUecS4" rel="noopener" target="_blank">Estabilidad del método de Euler en EDOs (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec ctl" id="plantilla">
-  <h2><span class="dot"></span>Plantilla de pseudocódigo para el examen</h2>
-  <p>Casi todos los exámenes piden «pseudocódigo para simular el sistema» con un controlador. Este es el esqueleto que sirve para casi todos.</p>
-  <ol class="steps">
-    <li><b>Ecuaciones del modelo</b> con variables de estado (cada derivada de orden superior pasa a una variable).</li>
-    <li><b>Parámetros, entradas y condiciones iniciales.</b> Hay una condición inicial por variable de estado, y si falta alguna se dice cuál se supone.</li>
-    <li><b>Bucle temporal</b> con el método elegido (Euler, RK2…), dejando claro qué es <code>k</code> y qué es <code>k+1</code>.</li>
-  </ol>
-  <figure>
-    <svg viewBox="0 0 640 232" role="img" aria-labelledby="pid-digitalt"><title id="pid-digitalt">Lazo de control por computador: muestreo, PID digital, retenedor de orden cero y planta continua</title><text x="28" y="122" text-anchor="middle" class="s-it">r(t)</text><path d="M52 118 H92" class="s-thin" marker-end="url(#ah)"/><circle cx="106" cy="118" r="14" class="s-box"/><text x="106" y="123" text-anchor="middle" class="s-tx">Σ</text><path d="M120 118 H150" class="s-thin" marker-end="url(#ah)"/><rect x="150" y="92" width="92" height="52" rx="8" class="s-box"/><text x="196.0" y="123.0" text-anchor="middle" class="s-tx">muestreo Tc</text><path d="M242 118 H272" class="s-thin" marker-end="url(#ah)"/><rect x="272" y="92" width="92" height="52" rx="8" class="s-acc" style="fill:var(--accent-soft)"/><text x="318.0" y="123.0" text-anchor="middle" class="s-tx">PID digital</text><path d="M364 118 H394" class="s-thin" marker-end="url(#ah)"/><rect x="394" y="92" width="76" height="52" rx="8" class="s-box"/><text x="432.0" y="123.0" text-anchor="middle" class="s-tx">ZOH</text><path d="M470 118 H500" class="s-thin" marker-end="url(#ah)"/><rect x="500" y="92" width="80" height="52" rx="8" class="s-box"/><text x="540.0" y="123.0" text-anchor="middle" class="s-tx">planta</text><path d="M580 118 H622" class="s-thin" marker-end="url(#aha)"/><text x="612" y="100" text-anchor="end" class="s-it">y(t)</text><path d="M600 118 V190 H106 V133" class="s-thin" marker-end="url(#ah)"/><circle cx="600" cy="118" r="3.5" fill="var(--fg)"/><text x="350" y="212" text-anchor="middle" class="s-tx2">realimentación de la salida medida</text><text x="196" y="78" text-anchor="middle" class="s-tx2">k·Tc</text><text x="318" y="78" text-anchor="middle" class="s-it">u(k)</text><text x="432" y="78" text-anchor="middle" class="s-tx2">u(t) constante</text><text x="318" y="40" text-anchor="middle" class="s-tx">El controlador solo actúa cada Tc = n·h; entre dos instantes la salida se mantiene</text></svg>
-    <figcaption>En el control por computador, el controlador solo ve la salida cada \(T_c\) y mantiene la acción constante hasta la siguiente muestra. La planta sigue siendo continua, y por eso se integra con el paso \(h\), más pequeño.</figcaption>
-  </figure>
-  <h3>Con controlador PID analógico</h3>
-  <p>El controlador se simula a la vez que la planta: el error y su integral y derivada se calculan en cada paso de integración \(h\).</p>
-  <pre class="code">// estado de la planta: x[0] = x0 ; integral = 0 ; e_ant = ref(a) - y(x0)
+<h2><span class="dot"></span>Plantilla de pseudocódigo para el examen</h2>
+<p>Casi todos los exámenes piden «pseudocódigo para simular el sistema» con un controlador. Este es el esqueleto que sirve para casi todos.</p>
+<ol class="steps">
+<li><b>Ecuaciones del modelo</b> con variables de estado (cada derivada de orden superior pasa a una variable).</li>
+<li><b>Parámetros, entradas y condiciones iniciales.</b> Hay una condición inicial por variable de estado, y si falta alguna se dice cuál se supone.</li>
+<li><b>Bucle temporal</b> con el método elegido (Euler, RK2…), dejando claro qué es <code>k</code> y qué es <code>k+1</code>.</li>
+</ol>
+<figure>
+<svg aria-labelledby="pid-digitalt" role="img" viewbox="0 0 640 232"><title id="pid-digitalt">Lazo de control por computador: muestreo, PID digital, retenedor de orden cero y planta continua</title><text class="s-it" text-anchor="middle" x="28" y="122">r(t)</text><path class="s-thin" d="M52 118 H92" marker-end="url(#ah)"></path><circle class="s-box" cx="106" cy="118" r="14"></circle><text class="s-tx" text-anchor="middle" x="106" y="123">Σ</text><path class="s-thin" d="M120 118 H150" marker-end="url(#ah)"></path><rect class="s-box" height="52" rx="8" width="92" x="150" y="92"></rect><text class="s-tx" text-anchor="middle" x="196.0" y="123.0">muestreo Tc</text><path class="s-thin" d="M242 118 H272" marker-end="url(#ah)"></path><rect class="s-acc" height="52" rx="8" style="fill:var(--accent-soft)" width="92" x="272" y="92"></rect><text class="s-tx" text-anchor="middle" x="318.0" y="123.0">PID digital</text><path class="s-thin" d="M364 118 H394" marker-end="url(#ah)"></path><rect class="s-box" height="52" rx="8" width="76" x="394" y="92"></rect><text class="s-tx" text-anchor="middle" x="432.0" y="123.0">ZOH</text><path class="s-thin" d="M470 118 H500" marker-end="url(#ah)"></path><rect class="s-box" height="52" rx="8" width="80" x="500" y="92"></rect><text class="s-tx" text-anchor="middle" x="540.0" y="123.0">planta</text><path class="s-thin" d="M580 118 H622" marker-end="url(#aha)"></path><text class="s-it" text-anchor="end" x="612" y="100">y(t)</text><path class="s-thin" d="M600 118 V190 H106 V133" marker-end="url(#ah)"></path><circle cx="600" cy="118" fill="var(--fg)" r="3.5"></circle><text class="s-tx2" text-anchor="middle" x="350" y="212">realimentación de la salida medida</text><text class="s-tx2" text-anchor="middle" x="196" y="78">k·Tc</text><text class="s-it" text-anchor="middle" x="318" y="78">u(k)</text><text class="s-tx2" text-anchor="middle" x="432" y="78">u(t) constante</text><text class="s-tx" text-anchor="middle" x="318" y="40">El controlador solo actúa cada Tc = n·h; entre dos instantes la salida se mantiene</text></svg>
+<figcaption>En el control por computador, el controlador solo ve la salida cada \(T_c\) y mantiene la acción constante hasta la siguiente muestra. La planta sigue siendo continua, y por eso se integra con el paso \(h\), más pequeño.</figcaption>
+</figure>
+<h3>Con controlador PID analógico</h3>
+<p>El controlador se simula a la vez que la planta: el error y su integral y derivada se calculan en cada paso de integración \(h\).</p>
+<pre class="code">// estado de la planta: x[0] = x0 ; integral = 0 ; e_ant = ref(a) - y(x0)
 para k = 0 hasta N-1:
     t = a + k*h
     e = ref(t) - y(x[k])
@@ -283,9 +313,9 @@ para k = 0 hasta N-1:
     u = saturar(u, umin, umax)            // si el actuador tiene límites
     x[k+1] = x[k] + h * f( x[k], u, t )   // Euler sobre la planta
     e_ant = e</pre>
-  <h3>Con control por computador (discreto)</h3>
-  <p>El controlador solo actúa cada periodo \(T_c=n\,h\), con \(n\) entero. Entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden cero), mientras la planta sigue integrándose con el paso \(h\).</p>
-  <pre class="code">n = Tc / h                                // p. ej. Tc = 5*h
+<h3>Con control por computador (discreto)</h3>
+<p>El controlador solo actúa cada periodo \(T_c=n\,h\), con \(n\) entero. Entre dos actuaciones la salida del controlador se mantiene constante (retenedor de orden cero), mientras la planta sigue integrándose con el paso \(h\).</p>
+<pre class="code">n = Tc / h                                // p. ej. Tc = 5*h
 para k = 0 hasta N-1:
     t = a + k*h
     si k mod n == 0:                      // instante de control
@@ -296,20 +326,19 @@ para k = 0 hasta N-1:
         e_ant = e
     // si no, u conserva el último valor
     x[k+1] = x[k] + h * f( x[k], u, t )</pre>
-  <h3>Pruébalo tú: efecto del periodo de control</h3>
-  <p>Ajusta un PID que funcione con \(T_c=0{,}1\) y después alarga \(T_c\) sin tocar nada más: el controlador reacciona tarde y acaba perdiendo la estabilidad.</p>
-  <div class="sim" data-sim="pid"></div>
-  <div class="trap"><b class="t">Trampa</b><p>En el controlador discreto la integral y la derivada usan \(T_c\), no \(h\). Y si el enunciado da un actuador adicional «con \(G(s)=1\)», no añade dinámica: la salida del controlador entra directamente a la planta.</p></div>
-  <p>Si el sistema tiene lógica todo-nada con histéresis (como la válvula de la práctica 3), se escribe como un <code>si</code> dentro del bucle: se abre cuando \(h\le h_{min}\), se cierra cuando \(h\ge h_{max}\) y en otro caso <b>conserva el estado anterior</b>.</p>
+<h3>Pruébalo tú: efecto del periodo de control</h3>
+<p>Ajusta un PID que funcione con \(T_c=0{,}1\) y después alarga \(T_c\) sin tocar nada más: el controlador reacciona tarde y acaba perdiendo la estabilidad.</p>
+<div class="sim" data-sim="pid"></div>
+<div class="trap"><b class="t">Trampa</b><p>En el controlador discreto la integral y la derivada usan \(T_c\), no \(h\). Y si el enunciado da un actuador adicional «con \(G(s)=1\)», no añade dinámica: la salida del controlador entra directamente a la planta.</p></div>
+<p>Si el sistema tiene lógica todo-nada con histéresis (como la válvula de la práctica 3), se escribe como un <code>si</code> dentro del bucle: se abre cuando \(h\le h_{min}\), se cierra cuando \(h\ge h_{max}\) y en otro caso <b>conserva el estado anterior</b>.</p>
 </section>
-
 <section class="sec" id="trampas">
-  <h2><span class="dot"></span>Trampas habituales</h2>
-  <div class="trap"><b class="t">Condiciones iniciales</b><p>Una ecuación de orden 2 necesita dos condiciones iniciales (posición y velocidad). Un sistema con dos depósitos y una temperatura necesita tres. El examen pregunta por ellas de forma explícita.</p></div>
-  <div class="trap"><b class="t">Paso de integración</b><p>No hay un \(h\) universal: depende de la dinámica más rápida. Si el resultado oscila y crece, prueba antes con un paso menor que con otro método.</p></div>
-  <div class="trap"><b class="t">Orden del método ≠ orden del sistema</b><p>El orden del método (Euler es de orden 1) no tiene nada que ver con el orden de la ecuación diferencial (el masa-muelle es de orden 2).</p></div>
+<h2><span class="dot"></span>Trampas habituales</h2>
+<div class="trap"><b class="t">Condiciones iniciales</b><p>Una ecuación de orden 2 necesita dos condiciones iniciales (posición y velocidad). Un sistema con dos depósitos y una temperatura necesita tres. El examen pregunta por ellas de forma explícita.</p></div>
+<div class="trap"><b class="t">Paso de integración</b><p>No hay un \(h\) universal: depende de la dinámica más rápida. Si el resultado oscila y crece, prueba antes con un paso menor que con otro método.</p></div>
+<div class="trap"><b class="t">Orden del método ≠ orden del sistema</b><p>El orden del método (Euler es de orden 1) no tiene nada que ver con el orden de la ecuación diferencial (el masa-muelle es de orden 2).</p></div>
 <!--manim:ms-num--><figure class="fig manim-fig" id="anim-ms-num"><p class="ft">Animación · Euler frente a RK4</p><div class="manim" data-anim="ms-num"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
-<!--deep--><h3 id="t09-profundiza">Desarrollo teórico a fondo · Tema 9</h3><div class="deep">
+<!--deep--><details class="fold" id="t09-profundiza"><summary>Desarrollo teórico a fondo · Tema 9 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Integración numérica: Euler</h4>
 <div class="box key deepnote"><b>Idea clave.</b> el método de Euler avanza la solución con la pendiente en el instante actual. Es el más sencillo, pero con error proporcional al paso.</div>
 <div class="eqd">\[x_{k+1}=x_k+h\,f(x_k,t_k)\]</div>
@@ -318,8 +347,8 @@ para k = 0 hasta N-1:
 <h4><span class="hn">2</span>Runge-Kutta</h4>
 <p>Runge-Kutta de cuarto orden (RK4) evalúa la pendiente en varios puntos del intervalo y combina los valores. Su error es de cuarto orden, y para la mayoría de problemas es el estándar.</p>
 <div class="eqd">\[x_{k+1}=x_k+\tfrac{h}{6}(k_1+2k_2+2k_3+k_4)\]</div>
-<details class="dem"><summary><span class="pn">∴</span>Estabilidad y paso</summary><div class="inner"><p>Para un sistema con constante de tiempo \(\tau\), Euler explícito es estable si \(h<2\tau\). Esta es la regla práctica para elegir el paso.</p></div></details>
-</div><!--/deep--><!--deep--><h3 id="t10-profundiza">Desarrollo teórico a fondo · Tema 10</h3><div class="deep">
+<details class="dem"><summary><span class="pn">∴</span>Estabilidad y paso</summary><div class="inner"><p>Para un sistema con constante de tiempo \(\tau\), Euler explícito es estable si \(h&lt;2\tau\). Esta es la regla práctica para elegir el paso.</p></div></details>
+</div><!--/deep--><!--deep--></div></details><details class="fold" id="t10-profundiza"><summary>Desarrollo teórico a fondo · Tema 10 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Métodos implícitos</h4>
 <p>En un método implícito, el valor en el siguiente paso aparece a ambos lados de la ecuación. Hay que resolver una ecuación en cada paso, pero el método es estable con pasos grandes.</p>
 <div class="eqd">\[x_{k+1}=x_k+h\,f(x_{k+1},t_{k+1})\quad\text{(Euler implícito)}\]</div>
@@ -327,15 +356,15 @@ para k = 0 hasta N-1:
 <details class="dem"><summary><span class="pn">∴</span>Errores de redondeo y truncamiento</summary><div class="inner"><ul><li><b>Truncamiento</b>: error del método, crece con el paso.</li><li><b>Redondeo</b>: error de la aritmética de la máquina, crece al reducir el paso.</li><li>Existe un paso óptimo donde los dos errores se equilibran.</li></ul></div></details>
 <h4><span class="hn">2</span>Simulación de eventos discretos</h4>
 <p>Algunos sistemas cambian solo en instantes concretos (colas, máquinas). Se simulan avanzando de evento en evento, no con un paso fijo.</p>
-</div><!--/deep--><!--deep--><h3 id="t11-profundiza">Desarrollo teórico a fondo · Tema 11</h3><div class="deep">
+</div><!--/deep--><!--deep--></div></details><details class="fold" id="t11-profundiza"><summary>Desarrollo teórico a fondo · Tema 11 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Generación de números aleatorios</h4>
 <div class="box key deepnote"><b>Idea clave.</b> una simulación estocástica necesita números aleatorios. Un generador produce una sucesión determinista que se comporta como aleatoria; por eso se llama pseudoaleatoria.</div>
 <ul><li>Un buen generador tiene un periodo largo y pasa pruebas estadísticas de independencia y uniformidad.</li><li>Fijar la semilla permite repetir una simulación exactamente.</li></ul>
 <details class="dem"><summary><span class="pn">∴</span>Muestreo de una distribución</summary><div class="inner"><p>Con la transformada inversa, a partir de un número uniforme \(U\) se obtiene una muestra de la distribución deseada \(F\): \(X=F^{-1}(U)\). Por ejemplo, para una exponencial de media \(\mu\): \(X=-\mu\ln(1-U)\).</p>
 <div class="box trap deepnote"><b>Cuidado.</b> Cada simulación con una sola semilla da un resultado. Para estimar un valor medio con confianza, repite con varias semillas.</div></div></details>
-</div><!--/deep--></section>
-
-
-<nav class="pager" aria-label="Páginas"><a href="tema-6-8.html"><small>← Anterior</small>T6–8 Simulador, Simulink y Matlab</a><a class="nx" href="tema-12-13.html"><small>Siguiente →</small>T12–13 Predicción y error</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body></html>
+</div><!--/deep--></div></details></section>
+<nav aria-label="Páginas" class="pager"><a href="tema-6-8.html"><small>← Anterior</small>T6–8 Simulador, Simulink y Matlab</a><a class="nx" href="tema-12-13.html"><small>Siguiente →</small>T12–13 Predicción y error</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button aria-label="Volver arriba" class="totop" id="totop" type="button">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body></html>

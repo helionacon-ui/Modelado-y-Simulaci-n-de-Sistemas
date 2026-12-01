@@ -1,5 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>T1–2 Modelado de sistemas · Modelado y Simulación</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b45309"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css"><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script src="asig-nav.js?v=20261201c" defer></script>
-
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>T1–2 Modelado de sistemas · Modelado y Simulación</title><link href="manifest.webmanifest" rel="manifest"/><meta content="#b45309" name="theme-color"/><link href="assets/icon.svg" rel="icon"/><link href="assets/style.css" rel="stylesheet"/><script>try{var t=localStorage.getItem("msg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.MathJax={loader:{load:['ui/lazy']},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script defer="" src="asig-nav.js?v=20261201d"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -88,360 +88,382 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=7" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
-</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head-a"/></marker></defs></svg><div class="top"><div class="top-in"><button class="icon-btn menu-btn" id="menu-btn" aria-controls="side" aria-expanded="false" aria-label="Abrir índice">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">☾</button></div></div><div class="layout"><nav class="side" id="side" aria-label="Índice"><div class="pg"><div class="grp">Empezar</div><a href="index.html" style="--tc:var(--c0)">Portada</a><a class="sub" href="index.html#cero" style="--tc:var(--c0)">Empieza aquí desde cero</a><a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a><a class="sub" href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a><a class="sub" href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a><div class="grp">Unidades</div><a href="tema-1-2.html" aria-current="page" class="cur" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a><a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a><a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a><a href="tema-9-11.html" style="--tc:var(--c4)">T9–11 Métodos numéricos</a><a href="tema-12-13.html" style="--tc:var(--c5)">T12–13 Predicción y error</a><div class="grp">Prácticas</div><a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a><div class="grp">Practicar</div><a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a><a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a><a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a><a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a><a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a><a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a><a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a><div class="grp">Repasar</div><a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a><a href="glosario.html" style="--tc:var(--c8)">Glosario</a><a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a><div class="grp">Todo junto</div><a href="guia-completa.html">Guía completa en una página</a></div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#conservacion">Principios de conservación</a><a href="#mecanicos">Sistemas mecánicos</a><a href="#electricos">Sistemas eléctricos</a><a href="#motor">Electromecánico: motor de continua</a><a href="#fluidos">Sistemas de fluidos</a><a href="#termicos">Sistemas térmicos</a><a href="#linealizacion">Linealización</a><a href="#equivalencias">Equivalencias entre dominios</a><a href="#ordenes">Sistemas de primer y segundo orden</a><a href="#reguladores">Amplificadores operacionales: reguladores y filtros</a><a href="#trampas">Trampas típicas</a></div></nav><main id="top" style="--tc:var(--c1)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input type="search" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" autocomplete="off" spellcheck="false"><div id="gsrch-out" class="gs-out" hidden></div></div><header>
-  <div class="kicker">Tema 1 · Modelado de sistemas</div>
-  <h1>De la física a la función de transferencia</h1>
-  <p class="lead">Cómo pasar de un sistema real (un muelle, un circuito, un depósito, un motor) a ecuaciones, linealizarlas y llegar a \(G(s)\). Es la base del resto de la asignatura.</p>
-  <div class="tags">
-    <span class="tag">Apuntes de teoría · 33 folios</span>
-    <span class="tag mec">mecánico</span><span class="tag ele">eléctrico</span><span class="tag flu">fluidos</span><span class="tag ter">térmico</span><span class="tag ctl">amplificadores</span>
-  </div>
-  <p class="notice">Guía no oficial. Reescrita y reorganizada a partir de apuntes de clase, sin copiar el material. Los ejercicios de la parte final están recreados y sus cálculos comprobados con código.</p>
-</header>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
+<a href="empezar.html#prioridades" style="--tc:var(--c0)">Prioridades</a>
+<a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
+<div class="grp">Unidades</div>
+<a aria-current="page" class="cur" href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
+<a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
+<a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
+<a href="tema-9-11.html" style="--tc:var(--c4)">T9–11 Métodos numéricos</a>
+<a href="tema-12-13.html" style="--tc:var(--c5)">T12–13 Predicción y error</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="demostraciones.html" style="--tc:var(--c7)">Demostraciones</a>
+<a href="formulario.html" style="--tc:var(--c8)">Formulario por unidad</a>
+<a href="glosario.html" style="--tc:var(--c8)">Glosario</a>
+<a href="guia-completa.html" style="--tc:var(--c3)">Guía completa en una página</a>
+<div class="grp">Practicar</div>
+<a href="problemas.html" style="--tc:var(--c7)">Problemas resueltos</a>
+<a href="complementarios.html" style="--tc:var(--c7)">Ejercicios complementarios</a>
+<a href="autoevaluacion.html" style="--tc:var(--c7)">Autoevaluación</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="examenes.html" style="--tc:var(--c7)">Qué se pregunta en el examen</a>
+<a href="examenes-resueltos.html" style="--tc:var(--c7)">Exámenes 2026 resueltos</a>
+<a href="simulacro.html" style="--tc:var(--c7)">Simulacro de examen</a>
+<div class="grp">Laboratorio</div>
+<a href="practicas.html" style="--tc:var(--c6)">Prácticas del curso</a>
+</div><h4>En esta página</h4><div class="toc"><a href="#esencial">Lo esencial</a><a href="#conservacion">Principios de conservación</a><a href="#mecanicos">Sistemas mecánicos</a><a href="#electricos">Sistemas eléctricos</a><a href="#motor">Electromecánico: motor de continua</a><a href="#fluidos">Sistemas de fluidos</a><a href="#termicos">Sistemas térmicos</a><a href="#linealizacion">Linealización</a><a href="#equivalencias">Equivalencias entre dominios</a><a href="#ordenes">Sistemas de primer y segundo orden</a><a href="#reguladores">Amplificadores operacionales: reguladores y filtros</a><a href="#trampas">Trampas típicas</a></div></nav><main id="top" style="--tc:var(--c1)"><div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input autocomplete="off" id="gsrch" placeholder="Por ejemplo: Euler, ARX, linealización, rigidez…" spellcheck="false" type="search"/><div class="gs-out" hidden="" id="gsrch-out"></div></div><header>
+<div class="kicker">Tema 1 · Modelado de sistemas</div>
+<h1>De la física a la función de transferencia</h1>
+<p class="lead">Cómo pasar de un sistema real (un muelle, un circuito, un depósito, un motor) a ecuaciones, linealizarlas y llegar a \(G(s)\). Es la base del resto de la asignatura.</p>
+<div class="tags">
+<span class="tag">Apuntes de teoría · 33 folios</span>
+<span class="tag mec">mecánico</span><span class="tag ele">eléctrico</span><span class="tag flu">fluidos</span><span class="tag ter">térmico</span><span class="tag ctl">amplificadores</span>
+</div>
+<p class="notice">Guía no oficial. Reescrita y reorganizada a partir de apuntes de clase, sin copiar el material. Los ejercicios de la parte final están recreados y sus cálculos comprobados con código.</p>
+</header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Qué ecuaciones se usan:</b> Algebraicas (y=4x<sup>2</sup>), en derivadas parciales (PDE) o ordinarias (ODE).</li><li><b>Vocabulario mínimo:</b> Variable controlada : la salida que mides.</li><li><b>Principios de conservación:</b> Todo el tema sale de cinco balances.</li><li><b>Sistemas mecánicos:</b> Por defecto el muelle es lineal (Kx).</li><li><b>Circuito activo: amplificador operacional ideal:</b> Inversor</li></ul><div class="go"><a href="reels.html#r-t1-2-1">▶ Reels del tema →</a></div></div>
 <details class="nom"><summary>Nomenclatura de las unidades 1 y 2 <span class="src">12 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(M,\ m\)</td><td>Masa</td><td>kg</td></tr><tr><td>\(I\)</td><td>Momento de inercia</td><td>kg·m²</td></tr><tr><td>\(K\)</td><td>Constante del muelle (o ganancia en una función de transferencia)</td><td>N/m · según contexto</td></tr><tr><td>\(B\)</td><td>Coeficiente de fricción viscosa</td><td>N·s/m o N·m·s/rad</td></tr><tr><td>\(S\)</td><td>Sección de un depósito</td><td>m²</td></tr><tr><td>\(a\)</td><td>Apertura de una válvula</td><td>adimensional, entre 0 y 1</td></tr><tr><td>\(h\)</td><td>Altura de líquido</td><td>m</td></tr><tr><td>\(\tau\)</td><td>Constante de tiempo</td><td>s</td></tr><tr><td>\(\xi\)</td><td>Factor de amortiguamiento</td><td>adimensional</td></tr><tr><td>\(K_i,\ K_b\)</td><td>Constantes de par y de fuerza contraelectromotriz del motor</td><td>N·m/A · V·s/rad</td></tr><tr><td>\(G(s)\)</td><td>Función de transferencia</td><td>salida/entrada</td></tr><tr><td>\(\Delta x\)</td><td>Desviación respecto al punto de trabajo</td><td>la de \(x\)</td></tr></tbody></table></div></details>
-
-
 <figure>
-  <svg viewBox="0 0 640 235" role="img" aria-labelledby="f1t">
-    <title id="f1t">Esquema de trabajo de la asignatura: sistema, modelo, simulador y análisis</title>
-    <ellipse cx="78" cy="128" rx="62" ry="38" class="s-box"/>
-    <text x="78" y="133" text-anchor="middle" class="s-tx">SISTEMA</text>
-    <rect x="232" y="30" width="140" height="48" rx="8" class="s-box"/><text x="302" y="60" text-anchor="middle" class="s-tx">ANÁLISIS</text>
-    <rect x="232" y="132" width="140" height="48" rx="8" class="s-acc" style="fill:var(--accent-soft)"/><text x="302" y="162" text-anchor="middle" class="s-tx">MODELO</text>
-    <rect x="474" y="82" width="140" height="48" rx="8" class="s-box"/><text x="544" y="112" text-anchor="middle" class="s-tx">SIMULADOR</text>
-    <path d="M128 100 Q165 52 228 54" class="s-thin" marker-end="url(#ah)"/>
-    <text x="104" y="48" class="s-tx2">datos, observación</text>
-    <path d="M128 154 Q172 168 228 160" class="s-acc" marker-end="url(#aha)"/>
-    <text x="132" y="190" class="s-tx2" style="fill:var(--accent-strong)">modelado</text>
-    <path d="M374 158 Q450 158 490 134" class="s-thin" marker-end="url(#ah)"/>
-    <path d="M552 80 Q548 52 376 52" class="s-thin" marker-end="url(#ah)"/>
-    <text x="436" y="44" class="s-tx2">simulación</text>
-    <text x="232" y="202" class="s-tx2">identificación: se ajusta con un experimento</text>
-    <text x="232" y="221" class="s-tx2">conocimiento: se escriben las ecuaciones (el que se usa aquí)</text>
-  </svg>
-  <figcaption>El modelo se obtiene del sistema por dos vías. En esta asignatura se usa la segunda: plantear ecuaciones a partir de leyes físicas.</figcaption>
+<svg aria-labelledby="f1t" role="img" viewbox="0 0 640 235">
+<title id="f1t">Esquema de trabajo de la asignatura: sistema, modelo, simulador y análisis</title>
+<ellipse class="s-box" cx="78" cy="128" rx="62" ry="38"></ellipse>
+<text class="s-tx" text-anchor="middle" x="78" y="133">SISTEMA</text>
+<rect class="s-box" height="48" rx="8" width="140" x="232" y="30"></rect><text class="s-tx" text-anchor="middle" x="302" y="60">ANÁLISIS</text>
+<rect class="s-acc" height="48" rx="8" style="fill:var(--accent-soft)" width="140" x="232" y="132"></rect><text class="s-tx" text-anchor="middle" x="302" y="162">MODELO</text>
+<rect class="s-box" height="48" rx="8" width="140" x="474" y="82"></rect><text class="s-tx" text-anchor="middle" x="544" y="112">SIMULADOR</text>
+<path class="s-thin" d="M128 100 Q165 52 228 54" marker-end="url(#ah)"></path>
+<text class="s-tx2" x="104" y="48">datos, observación</text>
+<path class="s-acc" d="M128 154 Q172 168 228 160" marker-end="url(#aha)"></path>
+<text class="s-tx2" style="fill:var(--accent-strong)" x="132" y="190">modelado</text>
+<path class="s-thin" d="M374 158 Q450 158 490 134" marker-end="url(#ah)"></path>
+<path class="s-thin" d="M552 80 Q548 52 376 52" marker-end="url(#ah)"></path>
+<text class="s-tx2" x="436" y="44">simulación</text>
+<text class="s-tx2" x="232" y="202">identificación: se ajusta con un experimento</text>
+<text class="s-tx2" x="232" y="221">conocimiento: se escriben las ecuaciones (el que se usa aquí)</text>
+</svg>
+<figcaption>El modelo se obtiene del sistema por dos vías. En esta asignatura se usa la segunda: plantear ecuaciones a partir de leyes físicas.</figcaption>
 </figure>
-
 <section class="sec" id="esencial">
-  <h2><span class="dot"></span>Lo esencial</h2>
-  <p>Si solo te queda una hora: cualquier ejercicio de modelado sigue la misma receta.</p>
-  <ol class="steps">
-    <li><b>Dibuja y nombra.</b> Marca entradas (lo que manipulas o te perturba) y salidas (lo que mides). Elige un sentido positivo para cada variable.</li>
-    <li><b>Escribe la ley de conservación</b> de cada elemento que almacena algo: masa, cantidad de movimiento, carga, energía.</li>
-    <li><b>Sustituye las leyes constitutivas</b> (muelle, resistencia, válvula, Fourier...) para que solo queden tus variables.</li>
-    <li><b>Linealiza</b> si hay raíces o productos, en torno a un punto de equilibrio.</li>
-    <li><b>Aplica Laplace</b> con condiciones iniciales nulas y despeja \(Y(s)/U(s)=G(s)\). Con varias salidas, queda en forma matricial \(\mathbf{X}(s)=[G(s)]\,U(s)\).</li>
-  </ol>
-  <div class="grid2">
-    <div class="card"><h3>Qué ecuaciones se usan</h3>
-      <p>Algebraicas (\(y=4x^2\)), en derivadas parciales (PDE) o ordinarias (ODE). <b>Aquí se trabaja con ODE</b>: \(\dfrac{dy}{dt}=\dfrac{3x-y}{10}\;\Rightarrow\;G(s)=\dfrac{3}{10s+1}\).</p></div>
-    <div class="card"><h3>Vocabulario mínimo</h3>
-      <p><b>Variable controlada</b>: la salida que mides. <b>Variable manipulada</b>: la entrada que ajusta el controlador. <b>Perturbación</b>: señal externa que empeora la salida. <b>Planta</b>: el objeto físico; <b>proceso</b>: la operación que se controla.</p></div>
-  </div>
+<h2><span class="dot"></span>Lo esencial</h2>
+<p>Si solo te queda una hora: cualquier ejercicio de modelado sigue la misma receta.</p>
+<ol class="steps">
+<li><b>Dibuja y nombra.</b> Marca entradas (lo que manipulas o te perturba) y salidas (lo que mides). Elige un sentido positivo para cada variable.</li>
+<li><b>Escribe la ley de conservación</b> de cada elemento que almacena algo: masa, cantidad de movimiento, carga, energía.</li>
+<li><b>Sustituye las leyes constitutivas</b> (muelle, resistencia, válvula, Fourier...) para que solo queden tus variables.</li>
+<li><b>Linealiza</b> si hay raíces o productos, en torno a un punto de equilibrio.</li>
+<li><b>Aplica Laplace</b> con condiciones iniciales nulas y despeja \(Y(s)/U(s)=G(s)\). Con varias salidas, queda en forma matricial \(\mathbf{X}(s)=[G(s)]\,U(s)\).</li>
+</ol>
+<div class="grid2">
+<div class="card"><h3>Qué ecuaciones se usan</h3>
+<p>Algebraicas (\(y=4x^2\)), en derivadas parciales (PDE) o ordinarias (ODE). <b>Aquí se trabaja con ODE</b>: \(\dfrac{dy}{dt}=\dfrac{3x-y}{10}\;\Rightarrow\;G(s)=\dfrac{3}{10s+1}\).</p></div>
+<div class="card"><h3>Vocabulario mínimo</h3>
+<p><b>Variable controlada</b>: la salida que mides. <b>Variable manipulada</b>: la entrada que ajusta el controlador. <b>Perturbación</b>: señal externa que empeora la salida. <b>Planta</b>: el objeto físico; <b>proceso</b>: la operación que se controla.</p></div>
+</div>
 </section>
-
 <section class="sec" id="conservacion">
-  <h2><span class="dot"></span>Principios de conservación</h2>
-  <p>Todo el tema sale de cinco balances. Para un sistema con \(N\) flujos de entrada o salida:</p>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Masa</span>\[\frac{dM}{dt}=\sum_{i=1}^{N}\dot m_i,\quad M=\rho V \;\Rightarrow\; V\dot\rho+\rho\dot V=\sum\dot m_i\]</div>
-    <div class="eq"><span class="lab">Cantidad de movimiento lineal</span>\[\frac{d}{dt}(M\vec v)=\sum\vec F_i\]</div>
-    <div class="eq"><span class="lab">Momento angular</span>\[\frac{d}{dt}(J\vec\omega)=\sum\vec M_i,\quad J=\text{tensor de inercia}\]</div>
-    <div class="eq"><span class="lab">Carga</span>\[\frac{dQ}{dt}=\sum i_k,\quad Q=Cu\]</div>
-  </div>
-  <div class="eq"><span class="lab">Energía</span>\[\frac{d}{dt}\Big[\big(u+\tfrac{v^2}{2}+gz\big)M\Big]=\sum\dot q_i-\dot W+\dot m_{\text{net}}\big(h+\tfrac{v^2}{2}+gz\big)\]</div>
+<h2><span class="dot"></span>Principios de conservación</h2>
+<p>Todo el tema sale de cinco balances. Para un sistema con \(N\) flujos de entrada o salida:</p>
+<div class="grid2">
+<div class="eq"><span class="lab">Masa</span>\[\frac{dM}{dt}=\sum_{i=1}^{N}\dot m_i,\quad M=\rho V \;\Rightarrow\; V\dot\rho+\rho\dot V=\sum\dot m_i\]</div>
+<div class="eq"><span class="lab">Cantidad de movimiento lineal</span>\[\frac{d}{dt}(M\vec v)=\sum\vec F_i\]</div>
+<div class="eq"><span class="lab">Momento angular</span>\[\frac{d}{dt}(J\vec\omega)=\sum\vec M_i,\quad J=\text{tensor de inercia}\]</div>
+<div class="eq"><span class="lab">Carga</span>\[\frac{dQ}{dt}=\sum i_k,\quad Q=Cu\]</div>
+</div>
+<div class="eq"><span class="lab">Energía</span>\[\frac{d}{dt}\Big[\big(u+\tfrac{v^2}{2}+gz\big)M\Big]=\sum\dot q_i-\dot W+\dot m_{\text{net}}\big(h+\tfrac{v^2}{2}+gz\big)\]</div>
 </section>
-
 <section class="sec mec" id="mecanicos">
-  <h2><span class="dot"></span>Sistemas mecánicos</h2>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Masa (traslación)</span>\[M\ddot x=F\]</div>
-    <div class="eq"><span class="lab">Inercia (giro, con fricción viscosa)</span>\[I\ddot\theta=T-B\dot\theta\]</div>
-    <div class="eq wide"><span class="lab">Muelle</span>\[F=-Kx\quad(\text{extremo fijo})\qquad F=-K(x_1-x_2)\quad(\text{extremo móvil})\qquad T=-K\theta\]</div>
-    <div class="eq wide"><span class="lab">Amortiguador (rozamiento)</span>\[F=-B(\dot x_1-\dot x_2)\qquad F=-B\dot x\qquad T=-B\dot\theta\]</div>
-  </div>
-  <p>Por defecto el muelle es lineal (\(Kx\)). Si el enunciado lo dice, puede ser no lineal (\(Kx^2\)).</p>
-  <h3>Ejemplo: suspensión de un coche (dos masas)</h3>
-  <p>Con \(x_0\) como entrada (perfil de la carretera) y \(x_1,x_2\) como salidas:</p>
-  <div class="eq">\[\begin{aligned}M_1\ddot x_1&=-K_1(x_1-x_0)-K_2(x_1-x_2)-B(\dot x_1-\dot x_2)\\ M_2\ddot x_2&=-K_2(x_2-x_1)-B(\dot x_2-\dot x_1)\end{aligned}\]</div>
-  <p>Tras Laplace se agrupa en una matriz \([A]\) y se invierte:</p>
-  <div class="eq">\[\underbrace{\begin{pmatrix}M_1s^2+K_1+K_2+Bs & -K_2-Bs\\ -K_2-Bs & M_2s^2+K_2+Bs\end{pmatrix}}_{[A]}\begin{pmatrix}X_1\\X_2\end{pmatrix}=\begin{pmatrix}K_1\\0\end{pmatrix}X_0\;\Rightarrow\;\begin{pmatrix}X_1\\X_2\end{pmatrix}=[A]^{-1}\begin{pmatrix}K_1\\0\end{pmatrix}X_0\]</div>
+<h2><span class="dot"></span>Sistemas mecánicos</h2>
+<div class="grid2">
+<div class="eq"><span class="lab">Masa (traslación)</span>\[M\ddot x=F\]</div>
+<div class="eq"><span class="lab">Inercia (giro, con fricción viscosa)</span>\[I\ddot\theta=T-B\dot\theta\]</div>
+<div class="eq wide"><span class="lab">Muelle</span>\[F=-Kx\quad(\text{extremo fijo})\qquad F=-K(x_1-x_2)\quad(\text{extremo móvil})\qquad T=-K\theta\]</div>
+<div class="eq wide"><span class="lab">Amortiguador (rozamiento)</span>\[F=-B(\dot x_1-\dot x_2)\qquad F=-B\dot x\qquad T=-B\dot\theta\]</div>
+</div>
+<p>Por defecto el muelle es lineal (\(Kx\)). Si el enunciado lo dice, puede ser no lineal (\(Kx^2\)).</p>
+<h3>Ejemplo: suspensión de un coche (dos masas)</h3>
+<p>Con \(x_0\) como entrada (perfil de la carretera) y \(x_1,x_2\) como salidas:</p>
+<div class="eq">\[\begin{aligned}M_1\ddot x_1&amp;=-K_1(x_1-x_0)-K_2(x_1-x_2)-B(\dot x_1-\dot x_2)\\ M_2\ddot x_2&amp;=-K_2(x_2-x_1)-B(\dot x_2-\dot x_1)\end{aligned}\]</div>
+<p>Tras Laplace se agrupa en una matriz \([A]\) y se invierte:</p>
+<div class="eq">\[\underbrace{\begin{pmatrix}M_1s^2+K_1+K_2+Bs &amp; -K_2-Bs\\ -K_2-Bs &amp; M_2s^2+K_2+Bs\end{pmatrix}}_{[A]}\begin{pmatrix}X_1\\X_2\end{pmatrix}=\begin{pmatrix}K_1\\0\end{pmatrix}X_0\;\Rightarrow\;\begin{pmatrix}X_1\\X_2\end{pmatrix}=[A]^{-1}\begin{pmatrix}K_1\\0\end{pmatrix}X_0\]</div>
 </section>
-
 <section class="sec ele" id="electricos">
-  <h2><span class="dot"></span>Sistemas eléctricos</h2>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Elemento</th><th>Ley</th><th>Impedancia (\(D=d/dt\))</th></tr></thead>
-    <tbody>
-      <tr><td>Resistencia</td><td>\(v_1-v_2=R\,i\)</td><td>\(Z=R\)</td></tr>
-      <tr><td>Condensador</td><td>\(i=C\dfrac{dv}{dt}\;\Leftrightarrow\;v=\dfrac1C\displaystyle\int i\,dt\)</td><td>\(Z=\dfrac{1}{CD}\to\dfrac{1}{Cs}\)</td></tr>
-      <tr><td>Bobina</td><td>\(v=L\dfrac{di}{dt}\;\Leftrightarrow\;i=\dfrac1L\displaystyle\int v\,dt\)</td><td>\(Z=LD\to Ls\)</td></tr>
-    </tbody></table></div>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Serie</span>\[Z_{eq}=Z_1+Z_2\]</div>
-    <div class="eq"><span class="lab">Paralelo</span>\[\frac1{Z_{eq}}=\frac1{Z_1}+\frac1{Z_2}\]</div>
-  </div>
-  <h3>Circuito pasivo RLC en serie (salida en el condensador)</h3>
-  <div class="eq">\[v=Ri+L\frac{di}{dt}+v_0,\quad i=C\frac{dv_0}{dt}\;\Rightarrow\;\frac{V_0(s)}{V(s)}=\frac{1}{LCs^2+RCs+1}\]</div>
-  <p>Es un filtro paso bajo de segundo orden.</p>
-  <h3>Circuito activo: amplificador operacional ideal</h3>
-  <p>Ganancia infinita e impedancia de entrada infinita. Consecuencias: \(i_+=i_-=0\) y, con realimentación negativa, \(v_+=v_-\).</p>
-  <div class="eq key"><span class="lab">Inversor</span>\[\frac{V_o}{V_i}=-\frac{Z_f}{Z_i}\]</div>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>\(Z_i\)</th><th>\(Z_f\)</th><th>Resultado</th></tr></thead>
-    <tbody>
-      <tr><td>\(R_1\)</td><td>\(R_2\)</td><td>\(v_o=-\dfrac{R_2}{R_1}v_i\) (amplificador)</td></tr>
-      <tr><td>\(R\)</td><td>\(C\)</td><td>\(v_o=-\dfrac{1}{RC}\displaystyle\int v_i\,dt\) (integrador)</td></tr>
-      <tr><td>\(C\)</td><td>\(R\)</td><td>\(v_o=-RC\,\dfrac{dv_i}{dt}\) (derivador)</td></tr>
-    </tbody></table></div>
+<h2><span class="dot"></span>Sistemas eléctricos</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Elemento</th><th>Ley</th><th>Impedancia (\(D=d/dt\))</th></tr></thead>
+<tbody>
+<tr><td>Resistencia</td><td>\(v_1-v_2=R\,i\)</td><td>\(Z=R\)</td></tr>
+<tr><td>Condensador</td><td>\(i=C\dfrac{dv}{dt}\;\Leftrightarrow\;v=\dfrac1C\displaystyle\int i\,dt\)</td><td>\(Z=\dfrac{1}{CD}\to\dfrac{1}{Cs}\)</td></tr>
+<tr><td>Bobina</td><td>\(v=L\dfrac{di}{dt}\;\Leftrightarrow\;i=\dfrac1L\displaystyle\int v\,dt\)</td><td>\(Z=LD\to Ls\)</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="eq"><span class="lab">Serie</span>\[Z_{eq}=Z_1+Z_2\]</div>
+<div class="eq"><span class="lab">Paralelo</span>\[\frac1{Z_{eq}}=\frac1{Z_1}+\frac1{Z_2}\]</div>
+</div>
+<h3>Circuito pasivo RLC en serie (salida en el condensador)</h3>
+<div class="eq">\[v=Ri+L\frac{di}{dt}+v_0,\quad i=C\frac{dv_0}{dt}\;\Rightarrow\;\frac{V_0(s)}{V(s)}=\frac{1}{LCs^2+RCs+1}\]</div>
+<p>Es un filtro paso bajo de segundo orden.</p>
+<h3>Circuito activo: amplificador operacional ideal</h3>
+<p>Ganancia infinita e impedancia de entrada infinita. Consecuencias: \(i_+=i_-=0\) y, con realimentación negativa, \(v_+=v_-\).</p>
+<div class="eq key"><span class="lab">Inversor</span>\[\frac{V_o}{V_i}=-\frac{Z_f}{Z_i}\]</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>\(Z_i\)</th><th>\(Z_f\)</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>\(R_1\)</td><td>\(R_2\)</td><td>\(v_o=-\dfrac{R_2}{R_1}v_i\) (amplificador)</td></tr>
+<tr><td>\(R\)</td><td>\(C\)</td><td>\(v_o=-\dfrac{1}{RC}\displaystyle\int v_i\,dt\) (integrador)</td></tr>
+<tr><td>\(C\)</td><td>\(R\)</td><td>\(v_o=-RC\,\dfrac{dv_i}{dt}\) (derivador)</td></tr>
+</tbody></table></div>
 </section>
-
 <section class="sec mec" id="motor">
-  <h2><span class="dot"></span>Electromecánico: motor de continua</h2>
-  <p>Acopla el circuito del inducido (\(R,L\)) con la carga mecánica (\(I,B\)) mediante dos constantes.</p>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Acoplamiento</span>\[T=K_i\,i,\qquad V_b=K_b\,\dot\theta\]</div>
-    <div class="eq"><span class="lab">Carga mecánica</span>\[T-B\dot\theta=I\ddot\theta\]</div>
-  </div>
-  <p>Con inductancia despreciable (\(L\approx0\)) y carga, la tensión queda \(v=\frac{R}{K_i}I\ddot\theta+\big(\frac{BR}{K_i}+K_b\big)\dot\theta\). Aplicando Laplace:</p>
-  <div class="eq key">\[\frac{\Theta(s)}{V(s)}=\frac{K}{s(\tau s+1)},\qquad \frac{\Omega(s)}{V(s)}=\frac{K}{\tau s+1},\qquad K=\frac{K_i}{BR+K_iK_b},\quad \tau=\frac{IR}{BR+K_iK_b}\]</div>
-  <h3>Cómo se miden \(K_b\) y \(K_i\)</h3>
-  <div class="grid2">
-    <div class="card"><h3>Ensayo en vacío</h3><p>\(v=V_N\), par casi nulo. Se mide \(\dot\theta_N\) y, como \(V_b=V_N\):</p>\[K_b=\frac{V_N}{\dot\theta_N}\]</div>
-    <div class="card"><h3>Ensayo de parada</h3><p>\(v=V_N\), \(\dot\theta=0\) (sin fuerza contraelectromotriz). Se mide \(T_N\):</p>\[K_i=R\,\frac{T_N}{V_N}\]</div>
-  </div>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="d1xfirFBd4Q" data-title="Modelo matemático del motor DC: explicación y Simulink"><a href="https://www.youtube.com/watch?v=d1xfirFBd4Q" target="_blank" rel="noopener">Modelo matemático del motor DC: explicación y Simulink (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Electromecánico: motor de continua</h2>
+<p>Acopla el circuito del inducido (\(R,L\)) con la carga mecánica (\(I,B\)) mediante dos constantes.</p>
+<div class="grid2">
+<div class="eq"><span class="lab">Acoplamiento</span>\[T=K_i\,i,\qquad V_b=K_b\,\dot\theta\]</div>
+<div class="eq"><span class="lab">Carga mecánica</span>\[T-B\dot\theta=I\ddot\theta\]</div>
+</div>
+<p>Con inductancia despreciable (\(L\approx0\)) y carga, la tensión queda \(v=\frac{R}{K_i}I\ddot\theta+\big(\frac{BR}{K_i}+K_b\big)\dot\theta\). Aplicando Laplace:</p>
+<div class="eq key">\[\frac{\Theta(s)}{V(s)}=\frac{K}{s(\tau s+1)},\qquad \frac{\Omega(s)}{V(s)}=\frac{K}{\tau s+1},\qquad K=\frac{K_i}{BR+K_iK_b},\quad \tau=\frac{IR}{BR+K_iK_b}\]</div>
+<h3>Cómo se miden \(K_b\) y \(K_i\)</h3>
+<div class="grid2">
+<div class="card"><h3>Ensayo en vacío</h3><p>\(v=V_N\), par casi nulo. Se mide \(\dot\theta_N\) y, como \(V_b=V_N\):</p>\[K_b=\frac{V_N}{\dot\theta_N}\]</div>
+<div class="card"><h3>Ensayo de parada</h3><p>\(v=V_N\), \(\dot\theta=0\) (sin fuerza contraelectromotriz). Se mide \(T_N\):</p>\[K_i=R\,\frac{T_N}{V_N}\]</div>
+</div>
+<div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="d1xfirFBd4Q" data-title="Modelo matemático del motor DC: explicación y Simulink"><a href="https://www.youtube.com/watch?v=d1xfirFBd4Q" rel="noopener" target="_blank">Modelo matemático del motor DC: explicación y Simulink (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec flu" id="fluidos">
-  <h2><span class="dot"></span>Sistemas de fluidos</h2>
-  <p>La densidad depende de presión y temperatura. Desarrollando en serie de Taylor alrededor del equilibrio \((p_0,T_0)\):</p>
-  <div class="eq">\[\rho=\rho_0\Big[1+\frac1\beta(p-p_0)-\alpha(T-T_0)\Big],\qquad \beta=\rho_0\frac{\partial p}{\partial\rho},\quad \alpha=-\frac1{\rho_0}\frac{\partial\rho}{\partial T}\]</div>
-  <p>Aquí \(\beta\) es el coeficiente de compresibilidad (en pascales) y \(\alpha\) el de dilatación.</p>
-
-  <h3>Depósitos: ecuación de continuidad</h3>
-  <p>Con \(\rho\) y \(T\) constantes en el depósito, la conservación de masa pasa a caudales volumétricos \(Q_i\) (m³/s):</p>
-  <div class="eq key">\[\frac{dV}{dt}+\frac V\beta\frac{dp}{dt}=\sum_i Q_i\]</div>
-  <figure>
-    <svg viewBox="0 0 460 250" role="img" aria-labelledby="f3t">
-      <title id="f3t">Depósito rectangular con entrada de caudal Qi, salida con válvula de apertura a y altura h</title>
-      <rect x="121" y="104" width="178" height="96" class="s-water"/>
-      <path d="M120 40 V200 H300 V40" class="s-ln"/>
-      <path d="M121 104 H299" class="s-thin" stroke-dasharray="5 4"/>
-      <path d="M40 24 H180 V86" class="s-acc" marker-end="url(#aha)"/>
-      <text x="44" y="16" class="s-it">Qᵢ</text>
-      <path d="M96 106 V198" class="s-thin" marker-start="url(#ah)" marker-end="url(#ah)"/>
-      <text x="76" y="156" class="s-it">h</text>
-      <text x="210" y="160" class="s-tx2" text-anchor="middle">área S</text>
-      <path d="M300 186 H334" class="s-ln"/>
-      <path d="M334 172 L362 200 V172 L334 200 Z" class="s-box"/>
-      <path d="M348 186 V160 M338 160 H358" class="s-ln"/>
-      <text x="348" y="150" text-anchor="middle" class="s-it">a</text>
-      <path d="M362 186 H420" class="s-acc" marker-end="url(#aha)"/>
-      <text x="400" y="176" class="s-it">Q₀</text>
-    </svg>
-    <figcaption>Depósito con válvula de apertura \(a\). La altura \(h\) es la salida y el caudal de entrada, la entrada.</figcaption>
-  </figure>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Caso</th><th>Ecuación</th></tr></thead>
-    <tbody>
-      <tr><td>Depósito rectangular (\(V=Sh\))</td><td>\(S\dfrac{dh}{dt}=Q_i-Q_o\)</td></tr>
-      <tr><td>Depósito cónico (\(V=\tfrac13\pi\tfrac{R^2}{H^2}h^3\))</td><td>\(\pi\dfrac{R^2}{H^2}h^2\dfrac{dh}{dt}=Q_i-Q_o\)</td></tr>
-      <tr><td>Tanque de aire comprimido</td><td>\(\dfrac V\beta\dfrac{dp}{dt}=Q_i-Q_o\)</td></tr>
-      <tr><td>Amortiguador neumático (\(V=V_0+Sx\))</td><td>\(S\dot x+\dfrac{V_0+Sx}{\beta}\dot p=Q_i\)</td></tr>
-      <tr><td>Pistón con masa</td><td>\(-F+pS-B\dot x=M\ddot x\) (con \(M\approx0\): \(pS=F+Kx+B\dot x\))</td></tr>
-    </tbody></table></div>
-
-  <h3>Tuberías, cambios de sección y válvulas</h3>
-  <div class="grid2">
-    <div class="eq"><span class="lab">Tubería (inercia del fluido)</span>\[\delta p=p_1-p_2=\frac{\rho\ell}{A}\frac{dQ}{dt}\]</div>
-    <div class="eq wide"><span class="lab">Resistencia fluídica</span>\[\delta p=R\,Q,\quad R=\frac{32\,\mu\,\ell}{A\,d_h^{2}},\quad d_h=\frac{4A}{\text{perímetro}}\]</div>
-    <div class="eq wide"><span class="lab">Cambio de sección (Bernoulli, \(v_2\gg v_1\))</span>\[Q=C_dA_2\sqrt{\frac2\rho}\sqrt{p_1-p_2},\quad 0\lt C_d\lt1\]</div>
-    <div class="eq key"><span class="lab">Válvula con apertura \(a\)</span>\[Q=K\,a\sqrt{p_1-p_2},\qquad Q=K\,a\sqrt p\ \text{(salida a la atmósfera)}\]</div>
-  </div>
-  <p>Entre dos depósitos contiguos las presiones relativas son \(\rho g h_1\) y \(\rho g h_2\), de modo que \(Q=Ka\sqrt{h_1-h_2}\) con \(K\) absorbiendo \(\sqrt{\rho g}\). El caudal puede ir en cualquier sentido:</p>
-  <div class="eq">\[Q=Ka\sqrt{|h_1-h_2|}\;\operatorname{sign}(h_1-h_2)\]</div>
-  <h3>Ejemplo: dos depósitos en serie</h3>
-  <p>Una válvula \(a_0\) alimenta el primero desde una presión \(p\); \(a_1\) los comunica; \(a_2\) vacía el segundo a la atmósfera.</p>
-  <div class="eq">\[\begin{aligned}S_1\dot h_1&=K_0a_0\sqrt p-K_1a_1\sqrt{|h_1-h_2|}\,\operatorname{sign}(h_1-h_2)\\ S_2\dot h_2&=K_1a_1\sqrt{|h_1-h_2|}\,\operatorname{sign}(h_1-h_2)-K_2a_2\sqrt{h_2}\end{aligned}\]</div>
-  <p>Se separa en dos casos, \(h_1>h_2\) y \(h_1\lt h_2\), y después se linealiza (siguiente bloque grande).</p>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="vTh6FbaZ61s" data-title="Modelo dinámico de un tanque simple: función de transferencia"><a href="https://www.youtube.com/watch?v=vTh6FbaZ61s" target="_blank" rel="noopener">Modelo dinámico de un tanque simple: función de transferencia (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Sistemas de fluidos</h2>
+<p>La densidad depende de presión y temperatura. Desarrollando en serie de Taylor alrededor del equilibrio \((p_0,T_0)\):</p>
+<div class="eq">\[\rho=\rho_0\Big[1+\frac1\beta(p-p_0)-\alpha(T-T_0)\Big],\qquad \beta=\rho_0\frac{\partial p}{\partial\rho},\quad \alpha=-\frac1{\rho_0}\frac{\partial\rho}{\partial T}\]</div>
+<p>Aquí \(\beta\) es el coeficiente de compresibilidad (en pascales) y \(\alpha\) el de dilatación.</p>
+<h3>Depósitos: ecuación de continuidad</h3>
+<p>Con \(\rho\) y \(T\) constantes en el depósito, la conservación de masa pasa a caudales volumétricos \(Q_i\) (m³/s):</p>
+<div class="eq key">\[\frac{dV}{dt}+\frac V\beta\frac{dp}{dt}=\sum_i Q_i\]</div>
+<figure>
+<svg aria-labelledby="f3t" role="img" viewbox="0 0 460 250">
+<title id="f3t">Depósito rectangular con entrada de caudal Qi, salida con válvula de apertura a y altura h</title>
+<rect class="s-water" height="96" width="178" x="121" y="104"></rect>
+<path class="s-ln" d="M120 40 V200 H300 V40"></path>
+<path class="s-thin" d="M121 104 H299" stroke-dasharray="5 4"></path>
+<path class="s-acc" d="M40 24 H180 V86" marker-end="url(#aha)"></path>
+<text class="s-it" x="44" y="16">Qᵢ</text>
+<path class="s-thin" d="M96 106 V198" marker-end="url(#ah)" marker-start="url(#ah)"></path>
+<text class="s-it" x="76" y="156">h</text>
+<text class="s-tx2" text-anchor="middle" x="210" y="160">área S</text>
+<path class="s-ln" d="M300 186 H334"></path>
+<path class="s-box" d="M334 172 L362 200 V172 L334 200 Z"></path>
+<path class="s-ln" d="M348 186 V160 M338 160 H358"></path>
+<text class="s-it" text-anchor="middle" x="348" y="150">a</text>
+<path class="s-acc" d="M362 186 H420" marker-end="url(#aha)"></path>
+<text class="s-it" x="400" y="176">Q₀</text>
+</svg>
+<figcaption>Depósito con válvula de apertura \(a\). La altura \(h\) es la salida y el caudal de entrada, la entrada.</figcaption>
+</figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Caso</th><th>Ecuación</th></tr></thead>
+<tbody>
+<tr><td>Depósito rectangular (\(V=Sh\))</td><td>\(S\dfrac{dh}{dt}=Q_i-Q_o\)</td></tr>
+<tr><td>Depósito cónico (\(V=\tfrac13\pi\tfrac{R^2}{H^2}h^3\))</td><td>\(\pi\dfrac{R^2}{H^2}h^2\dfrac{dh}{dt}=Q_i-Q_o\)</td></tr>
+<tr><td>Tanque de aire comprimido</td><td>\(\dfrac V\beta\dfrac{dp}{dt}=Q_i-Q_o\)</td></tr>
+<tr><td>Amortiguador neumático (\(V=V_0+Sx\))</td><td>\(S\dot x+\dfrac{V_0+Sx}{\beta}\dot p=Q_i\)</td></tr>
+<tr><td>Pistón con masa</td><td>\(-F+pS-B\dot x=M\ddot x\) (con \(M\approx0\): \(pS=F+Kx+B\dot x\))</td></tr>
+</tbody></table></div>
+<h3>Tuberías, cambios de sección y válvulas</h3>
+<div class="grid2">
+<div class="eq"><span class="lab">Tubería (inercia del fluido)</span>\[\delta p=p_1-p_2=\frac{\rho\ell}{A}\frac{dQ}{dt}\]</div>
+<div class="eq wide"><span class="lab">Resistencia fluídica</span>\[\delta p=R\,Q,\quad R=\frac{32\,\mu\,\ell}{A\,d_h^{2}},\quad d_h=\frac{4A}{\text{perímetro}}\]</div>
+<div class="eq wide"><span class="lab">Cambio de sección (Bernoulli, \(v_2\gg v_1\))</span>\[Q=C_dA_2\sqrt{\frac2\rho}\sqrt{p_1-p_2},\quad 0\lt C_d\lt1\]</div>
+<div class="eq key"><span class="lab">Válvula con apertura \(a\)</span>\[Q=K\,a\sqrt{p_1-p_2},\qquad Q=K\,a\sqrt p\ \text{(salida a la atmósfera)}\]</div>
+</div>
+<p>Entre dos depósitos contiguos las presiones relativas son \(\rho g h_1\) y \(\rho g h_2\), de modo que \(Q=Ka\sqrt{h_1-h_2}\) con \(K\) absorbiendo \(\sqrt{\rho g}\). El caudal puede ir en cualquier sentido:</p>
+<div class="eq">\[Q=Ka\sqrt{|h_1-h_2|}\;\operatorname{sign}(h_1-h_2)\]</div>
+<h3>Ejemplo: dos depósitos en serie</h3>
+<p>Una válvula \(a_0\) alimenta el primero desde una presión \(p\); \(a_1\) los comunica; \(a_2\) vacía el segundo a la atmósfera.</p>
+<div class="eq">\[\begin{aligned}S_1\dot h_1&amp;=K_0a_0\sqrt p-K_1a_1\sqrt{|h_1-h_2|}\,\operatorname{sign}(h_1-h_2)\\ S_2\dot h_2&amp;=K_1a_1\sqrt{|h_1-h_2|}\,\operatorname{sign}(h_1-h_2)-K_2a_2\sqrt{h_2}\end{aligned}\]</div>
+<p>Se separa en dos casos, \(h_1&gt;h_2\) y \(h_1\lt h_2\), y después se linealiza (siguiente bloque grande).</p>
+<div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="vTh6FbaZ61s" data-title="Modelo dinámico de un tanque simple: función de transferencia"><a href="https://www.youtube.com/watch?v=vTh6FbaZ61s" rel="noopener" target="_blank">Modelo dinámico de un tanque simple: función de transferencia (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec ter" id="termicos">
-  <h2><span class="dot"></span>Sistemas térmicos</h2>
-  <p>A presión constante, la energía almacenada es \(Mc_pT\). El calor se transmite con un modelo de resistencias, como en un circuito:</p>
-  <div class="grid2">
-    <div class="eq key"><span class="lab">Balance</span>\[\sum q_i=M\,c_p\frac{dT}{dt}\quad[\mathrm W]\]</div>
-    <div class="eq key"><span class="lab">Resistencia térmica</span>\[q=\frac{\Delta T}{R}=U\,\Delta T,\qquad U=\frac1R\]</div>
-  </div>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Mecanismo</th><th>Ley</th><th>Resistencia \(R\)</th></tr></thead>
-    <tbody>
-      <tr><td>Conducción, pared plana</td><td>\(q=-K_tA\dfrac{dT}{dx}\) (Fourier)</td><td>\(\dfrac{L}{K_tA}\)</td></tr>
-      <tr><td>Conducción, cilindro axial</td><td>igual, con \(A=\pi r^2\)</td><td>\(\dfrac{L}{K_t\pi r^2}\)</td></tr>
-      <tr><td>Conducción, cilindro radial</td><td>\(A=2\pi rL\)</td><td>\(\dfrac{\ln(r_2/r_1)}{2\pi L K_t}\)</td></tr>
-      <tr><td>Convección</td><td>\(q=hA(T_s-T_\infty)\) (Newton)</td><td>\(\dfrac{1}{hA}\)</td></tr>
-      <tr><td>Radiación</td><td>\(q=A\sigma T^4,\ \sigma=5{,}67\cdot10^{-8}\) W/(m²K⁴)</td><td>marcada en los apuntes como fuera de temario</td></tr>
-    </tbody></table></div>
-  <p>Las resistencias en serie se suman, igual que las impedancias. Una pared con convección a ambos lados:</p>
-  <figure>
-    <svg viewBox="0 0 640 240" role="img" aria-labelledby="f4t">
-      <title id="f4t">Pared plana con convección a ambos lados y cadena de tres resistencias térmicas en serie</title>
-      <rect x="40" y="26" width="200" height="110" class="s-hot"/>
-      <rect x="240" y="26" width="90" height="110" class="s-box"/>
-      <rect x="330" y="26" width="270" height="110" class="s-water"/>
-      <text x="140" y="60" text-anchor="middle" class="s-tx2">fluido 1</text><text x="140" y="80" text-anchor="middle" class="s-it">T∞₁ , h₁</text>
-      <text x="285" y="86" text-anchor="middle" class="s-it">Kₜ</text>
-      <text x="465" y="60" text-anchor="middle" class="s-tx2">fluido 2</text><text x="465" y="80" text-anchor="middle" class="s-it">T∞₂ , h₂</text>
-      <path d="M100 112 H560" class="s-acc" marker-end="url(#aha)"/>
-      <text x="580" y="116" class="s-it">q</text>
-      <path d="M240 150 H330" class="s-thin" marker-start="url(#ah)" marker-end="url(#ah)"/>
-      <text x="285" y="168" text-anchor="middle" class="s-it">L</text>
-      <path d="M50 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H230 M230 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H410 M410 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H590" class="s-ln"/>
-      <circle cx="50" cy="206" r="4" class="s-head"/><circle cx="230" cy="206" r="4" class="s-head"/><circle cx="410" cy="206" r="4" class="s-head"/><circle cx="590" cy="206" r="4" class="s-head"/>
-      <text x="50" y="236" text-anchor="middle" class="s-tx2">T∞₁</text><text x="230" y="236" text-anchor="middle" class="s-tx2">Tₛ₁</text><text x="410" y="236" text-anchor="middle" class="s-tx2">Tₛ₂</text><text x="590" y="236" text-anchor="middle" class="s-tx2">T∞₂</text>
-      <text x="140" y="186" text-anchor="middle" class="s-tx2">R₁ = 1/(h₁A)</text><text x="320" y="186" text-anchor="middle" class="s-tx2">R₂ = L/(KₜA)</text><text x="500" y="186" text-anchor="middle" class="s-tx2">R₃ = 1/(h₂A)</text>
-    </svg>
-    <figcaption>El flujo de calor es la diferencia de temperaturas extremas dividida entre la suma de resistencias.</figcaption>
-  </figure>
-  <div class="eq key">\[q=\frac{T_{\infty1}-T_{\infty2}}{R_1+R_2+R_3}\]</div>
-  <h3>Tanque con calefactor y caudal</h3>
-  <div class="eq">\[\rho Vc_p\frac{dT_0}{dt}=\rho c_pF_iT_i-\rho c_pF_oT_0-UA\,(T_0-T_\infty)+q_h\]</div>
-  <p>Si además cambia el nivel, el miembro izquierdo pasa a \(\rho c_pS\big(T_0\dot h+h\dot T_0\big)\). Si hay reacción química, se suma \(q_r=r\,V\,\Delta H\) con \(r=Ke^{-E/RT}C_A\) y \(\dot C_A=-r\). Si el calentador lo gobierna un PID, \(q_h=K_{q}V_h\) con \(V_h=K_pe+K_i\!\int e\,dt+K_d\dot e\) y \(e=T_{ref}-T_0\).</p>
+<h2><span class="dot"></span>Sistemas térmicos</h2>
+<p>A presión constante, la energía almacenada es \(Mc_pT\). El calor se transmite con un modelo de resistencias, como en un circuito:</p>
+<div class="grid2">
+<div class="eq key"><span class="lab">Balance</span>\[\sum q_i=M\,c_p\frac{dT}{dt}\quad[\mathrm W]\]</div>
+<div class="eq key"><span class="lab">Resistencia térmica</span>\[q=\frac{\Delta T}{R}=U\,\Delta T,\qquad U=\frac1R\]</div>
+</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Mecanismo</th><th>Ley</th><th>Resistencia \(R\)</th></tr></thead>
+<tbody>
+<tr><td>Conducción, pared plana</td><td>\(q=-K_tA\dfrac{dT}{dx}\) (Fourier)</td><td>\(\dfrac{L}{K_tA}\)</td></tr>
+<tr><td>Conducción, cilindro axial</td><td>igual, con \(A=\pi r^2\)</td><td>\(\dfrac{L}{K_t\pi r^2}\)</td></tr>
+<tr><td>Conducción, cilindro radial</td><td>\(A=2\pi rL\)</td><td>\(\dfrac{\ln(r_2/r_1)}{2\pi L K_t}\)</td></tr>
+<tr><td>Convección</td><td>\(q=hA(T_s-T_\infty)\) (Newton)</td><td>\(\dfrac{1}{hA}\)</td></tr>
+<tr><td>Radiación</td><td>\(q=A\sigma T^4,\ \sigma=5{,}67\cdot10^{-8}\) W/(m²K⁴)</td><td>marcada en los apuntes como fuera de temario</td></tr>
+</tbody></table></div>
+<p>Las resistencias en serie se suman, igual que las impedancias. Una pared con convección a ambos lados:</p>
+<figure>
+<svg aria-labelledby="f4t" role="img" viewbox="0 0 640 240">
+<title id="f4t">Pared plana con convección a ambos lados y cadena de tres resistencias térmicas en serie</title>
+<rect class="s-hot" height="110" width="200" x="40" y="26"></rect>
+<rect class="s-box" height="110" width="90" x="240" y="26"></rect>
+<rect class="s-water" height="110" width="270" x="330" y="26"></rect>
+<text class="s-tx2" text-anchor="middle" x="140" y="60">fluido 1</text><text class="s-it" text-anchor="middle" x="140" y="80">T∞₁ , h₁</text>
+<text class="s-it" text-anchor="middle" x="285" y="86">Kₜ</text>
+<text class="s-tx2" text-anchor="middle" x="465" y="60">fluido 2</text><text class="s-it" text-anchor="middle" x="465" y="80">T∞₂ , h₂</text>
+<path class="s-acc" d="M100 112 H560" marker-end="url(#aha)"></path>
+<text class="s-it" x="580" y="116">q</text>
+<path class="s-thin" d="M240 150 H330" marker-end="url(#ah)" marker-start="url(#ah)"></path>
+<text class="s-it" text-anchor="middle" x="285" y="168">L</text>
+<path class="s-ln" d="M50 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H230 M230 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H410 M410 206 h28 l8 -14 l14 28 l14 -28 l14 28 l8 -14 H590"></path>
+<circle class="s-head" cx="50" cy="206" r="4"></circle><circle class="s-head" cx="230" cy="206" r="4"></circle><circle class="s-head" cx="410" cy="206" r="4"></circle><circle class="s-head" cx="590" cy="206" r="4"></circle>
+<text class="s-tx2" text-anchor="middle" x="50" y="236">T∞₁</text><text class="s-tx2" text-anchor="middle" x="230" y="236">Tₛ₁</text><text class="s-tx2" text-anchor="middle" x="410" y="236">Tₛ₂</text><text class="s-tx2" text-anchor="middle" x="590" y="236">T∞₂</text>
+<text class="s-tx2" text-anchor="middle" x="140" y="186">R₁ = 1/(h₁A)</text><text class="s-tx2" text-anchor="middle" x="320" y="186">R₂ = L/(KₜA)</text><text class="s-tx2" text-anchor="middle" x="500" y="186">R₃ = 1/(h₂A)</text>
+</svg>
+<figcaption>El flujo de calor es la diferencia de temperaturas extremas dividida entre la suma de resistencias.</figcaption>
+</figure>
+<div class="eq key">\[q=\frac{T_{\infty1}-T_{\infty2}}{R_1+R_2+R_3}\]</div>
+<h3>Tanque con calefactor y caudal</h3>
+<div class="eq">\[\rho Vc_p\frac{dT_0}{dt}=\rho c_pF_iT_i-\rho c_pF_oT_0-UA\,(T_0-T_\infty)+q_h\]</div>
+<p>Si además cambia el nivel, el miembro izquierdo pasa a \(\rho c_pS\big(T_0\dot h+h\dot T_0\big)\). Si hay reacción química, se suma \(q_r=r\,V\,\Delta H\) con \(r=Ke^{-E/RT}C_A\) y \(\dot C_A=-r\). Si el calentador lo gobierna un PID, \(q_h=K_{q}V_h\) con \(V_h=K_pe+K_i\!\int e\,dt+K_d\dot e\) y \(e=T_{ref}-T_0\).</p>
 </section>
-
 <section class="sec" id="linealizacion">
-  <h2><span class="dot"></span>Linealización</h2>
-  <p>Las raíces, productos y senos no se pueden pasar a Laplace tal cual. Dada cada ecuación \(F(x_1,\dots,x_n)=0\) y un punto de equilibrio \(\vec x_0\):</p>
-  <ol class="steps">
-    <li><b>Equilibrio.</b> Impón \(F(\vec x_0)=0\) con derivadas nulas y calcula los valores de equilibrio de las salidas.</li>
-    <li><b>Taylor de primer orden.</b> Cada derivada parcial se evalúa en \(\vec x_0\) y multiplica a la variable incremental.</li>
-    <li><b>Variables incrementales.</b> \(h\to\Delta h\to\Delta H(s)\) y \(\dfrac{dh}{dt}\to\Delta\!\left(\dfrac{dh}{dt}\right)\to s\,\Delta H(s)\).</li>
-  </ol>
-  <div class="eq key">\[\frac{\partial F}{\partial x_1}\Big|_{\vec x_0}\Delta x_1+\cdots+\frac{\partial F}{\partial x_n}\Big|_{\vec x_0}\Delta x_n=0\]</div>
-  <h3>Aplicado a los dos depósitos (caso \(h_1>h_2\))</h3>
-  <div class="grid2">
-    <div class="eq wide"><span class="lab">Equilibrio</span>\[h_{20}=\Big(\frac{K_0a_{00}}{K_2a_{20}}\Big)^2p,\quad h_{10}=(K_0a_{00})^2p\Big[\frac1{(K_1a_{10})^2}+\frac1{(K_2a_{20})^2}\Big]\]</div>
-    <div class="eq wide"><span class="lab">Primera ecuación linealizada</span>\[S_1\Delta\dot h_1+\frac{K_1a_{10}}{2\sqrt{h_{10}-h_{20}}}(\Delta h_1-\Delta h_2)-K_0\sqrt p\,\Delta a_0+K_1\sqrt{h_{10}-h_{20}}\,\Delta a_1=0\]</div>
-  </div>
-  <p>Con Laplace y las dos ecuaciones agrupadas queda \([L]\,\Delta H(s)=[J]\,\Delta A(s)\), de donde \(\Delta H(s)=[L]^{-1}[J]\,\Delta A(s)=[G(s)]\,\Delta A(s)\).</p>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="c--qa3nfmZM" data-title="Linealización de un tanque y simulación comparada con el modelo original (Matlab, ode45)"><a href="https://www.youtube.com/watch?v=c--qa3nfmZM" target="_blank" rel="noopener">Linealización de un tanque y simulación comparada con el modelo original (Matlab, ode45) (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Linealización</h2>
+<p>Las raíces, productos y senos no se pueden pasar a Laplace tal cual. Dada cada ecuación \(F(x_1,\dots,x_n)=0\) y un punto de equilibrio \(\vec x_0\):</p>
+<ol class="steps">
+<li><b>Equilibrio.</b> Impón \(F(\vec x_0)=0\) con derivadas nulas y calcula los valores de equilibrio de las salidas.</li>
+<li><b>Taylor de primer orden.</b> Cada derivada parcial se evalúa en \(\vec x_0\) y multiplica a la variable incremental.</li>
+<li><b>Variables incrementales.</b> \(h\to\Delta h\to\Delta H(s)\) y \(\dfrac{dh}{dt}\to\Delta\!\left(\dfrac{dh}{dt}\right)\to s\,\Delta H(s)\).</li>
+</ol>
+<div class="eq key">\[\frac{\partial F}{\partial x_1}\Big|_{\vec x_0}\Delta x_1+\cdots+\frac{\partial F}{\partial x_n}\Big|_{\vec x_0}\Delta x_n=0\]</div>
+<h3>Aplicado a los dos depósitos (caso \(h_1&gt;h_2\))</h3>
+<div class="grid2">
+<div class="eq wide"><span class="lab">Equilibrio</span>\[h_{20}=\Big(\frac{K_0a_{00}}{K_2a_{20}}\Big)^2p,\quad h_{10}=(K_0a_{00})^2p\Big[\frac1{(K_1a_{10})^2}+\frac1{(K_2a_{20})^2}\Big]\]</div>
+<div class="eq wide"><span class="lab">Primera ecuación linealizada</span>\[S_1\Delta\dot h_1+\frac{K_1a_{10}}{2\sqrt{h_{10}-h_{20}}}(\Delta h_1-\Delta h_2)-K_0\sqrt p\,\Delta a_0+K_1\sqrt{h_{10}-h_{20}}\,\Delta a_1=0\]</div>
+</div>
+<p>Con Laplace y las dos ecuaciones agrupadas queda \([L]\,\Delta H(s)=[J]\,\Delta A(s)\), de donde \(\Delta H(s)=[L]^{-1}[J]\,\Delta A(s)=[G(s)]\,\Delta A(s)\).</p>
+<div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="c--qa3nfmZM" data-title="Linealización de un tanque y simulación comparada con el modelo original (Matlab, ode45)"><a href="https://www.youtube.com/watch?v=c--qa3nfmZM" rel="noopener" target="_blank">Linealización de un tanque y simulación comparada con el modelo original (Matlab, ode45) (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec" id="equivalencias">
-  <h2><span class="dot"></span>Equivalencias entre dominios</h2>
-  <p>Los cuatro dominios dan las mismas ecuaciones con otros nombres. Si dominas el circuito RLC, dominas los demás.</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Dominio</th><th>Esfuerzo</th><th>Flujo</th><th>Disipación</th><th>Inercia</th><th>Rigidez</th><th>Carga</th></tr></thead>
-    <tbody>
-      <tr><td>Eléctrico</td><td>\(V\)</td><td>\(i\)</td><td>\(R\)</td><td>\(L\)</td><td>\(1/C\)</td><td>\(q\)</td></tr>
-      <tr><td>Mecánico</td><td>\(F,\,T\)</td><td>\(\dot x\)</td><td>\(B\)</td><td>\(m,\,I\)</td><td>\(K\)</td><td>\(x,\,\theta\)</td></tr>
-      <tr><td>Fluidos</td><td>\(p\)</td><td>\(Q\)</td><td>\(R_f\)</td><td>\(\rho\ell/A\)</td><td>\(\beta/V\)</td><td>-</td></tr>
-      <tr><td>Térmico</td><td>\(T\)</td><td>\(q\)</td><td>\(R_T\)</td><td>-</td><td>\(1/(mc_p)\)</td><td>-</td></tr>
-    </tbody></table></div>
-  <figure>
-    <svg viewBox="0 0 640 250" role="img" aria-labelledby="f2t">
-      <title id="f2t">Sistema masa, muelle y amortiguador junto a su circuito RLC equivalente</title>
-      <path d="M22 40 V190" class="s-ln"/>
-      <path d="M22 60 l-10 10 M22 80 l-10 10 M22 100 l-10 10 M22 120 l-10 10 M22 140 l-10 10 M22 160 l-10 10 M22 180 l-10 10" class="s-thin"/>
-      <path d="M22 80 H44 L52 66 L66 94 L80 66 L94 94 L108 66 L116 80 H132" class="s-ln"/>
-      <path d="M22 150 H62 M62 138 V162 M62 138 H100 M62 162 H100 M82 144 V156 M82 150 H132" class="s-ln"/>
-      <rect x="132" y="62" width="70" height="98" rx="4" class="s-box"/>
-      <text x="167" y="116" text-anchor="middle" class="s-it">m</text>
-      <text x="72" y="58" text-anchor="middle" class="s-it">K</text><text x="82" y="182" text-anchor="middle" class="s-it">B</text>
-      <path d="M204 111 H262" class="s-acc" marker-end="url(#aha)"/><text x="232" y="102" text-anchor="middle" class="s-it">F</text>
-      <path d="M140 200 H196" class="s-thin" marker-end="url(#ah)"/><text x="168" y="218" text-anchor="middle" class="s-it">x</text>
-      <text x="112" y="244" text-anchor="middle" class="s-tx2">m ẍ = F − K x − B ẋ</text>
-      <text x="300" y="116" text-anchor="middle" class="s-tx" style="font-size:22px">≙</text>
-      <path d="M392 108 V62 H430" class="s-ln"/>
-      <path d="M430 62 L438 62 L444 48 L456 76 L468 48 L480 76 L486 62 H500" class="s-ln"/>
-      <path d="M500 62 H516 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 H606 V110" class="s-ln"/>
-      <path d="M594 110 H618 M594 124 H618" class="s-ln"/><path d="M606 124 V190 H392 V142" class="s-ln"/>
-      <circle cx="392" cy="125" r="17" class="s-box"/><text x="392" y="130" text-anchor="middle" class="s-tx">V</text>
-      <text x="468" y="38" text-anchor="middle" class="s-it">R</text><text x="552" y="46" text-anchor="middle" class="s-it">L</text><text x="632" y="122" text-anchor="end" class="s-it">C</text>
-      <path d="M440 170 H520" class="s-acc" marker-end="url(#aha)"/><text x="480" y="162" text-anchor="middle" class="s-it">i</text>
-      <text x="496" y="244" text-anchor="middle" class="s-tx2">L q̈ = V − q/C − R q̇</text>
-    </svg>
-    <figcaption>\(F\leftrightarrow V,\ B\leftrightarrow R,\ m\leftrightarrow L,\ K\leftrightarrow 1/C,\ x\leftrightarrow q\). La masa hace de bobina y el muelle de condensador.</figcaption>
-  </figure>
+<h2><span class="dot"></span>Equivalencias entre dominios</h2>
+<p>Los cuatro dominios dan las mismas ecuaciones con otros nombres. Si dominas el circuito RLC, dominas los demás.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Dominio</th><th>Esfuerzo</th><th>Flujo</th><th>Disipación</th><th>Inercia</th><th>Rigidez</th><th>Carga</th></tr></thead>
+<tbody>
+<tr><td>Eléctrico</td><td>\(V\)</td><td>\(i\)</td><td>\(R\)</td><td>\(L\)</td><td>\(1/C\)</td><td>\(q\)</td></tr>
+<tr><td>Mecánico</td><td>\(F,\,T\)</td><td>\(\dot x\)</td><td>\(B\)</td><td>\(m,\,I\)</td><td>\(K\)</td><td>\(x,\,\theta\)</td></tr>
+<tr><td>Fluidos</td><td>\(p\)</td><td>\(Q\)</td><td>\(R_f\)</td><td>\(\rho\ell/A\)</td><td>\(\beta/V\)</td><td>-</td></tr>
+<tr><td>Térmico</td><td>\(T\)</td><td>\(q\)</td><td>\(R_T\)</td><td>-</td><td>\(1/(mc_p)\)</td><td>-</td></tr>
+</tbody></table></div>
+<figure>
+<svg aria-labelledby="f2t" role="img" viewbox="0 0 640 250">
+<title id="f2t">Sistema masa, muelle y amortiguador junto a su circuito RLC equivalente</title>
+<path class="s-ln" d="M22 40 V190"></path>
+<path class="s-thin" d="M22 60 l-10 10 M22 80 l-10 10 M22 100 l-10 10 M22 120 l-10 10 M22 140 l-10 10 M22 160 l-10 10 M22 180 l-10 10"></path>
+<path class="s-ln" d="M22 80 H44 L52 66 L66 94 L80 66 L94 94 L108 66 L116 80 H132"></path>
+<path class="s-ln" d="M22 150 H62 M62 138 V162 M62 138 H100 M62 162 H100 M82 144 V156 M82 150 H132"></path>
+<rect class="s-box" height="98" rx="4" width="70" x="132" y="62"></rect>
+<text class="s-it" text-anchor="middle" x="167" y="116">m</text>
+<text class="s-it" text-anchor="middle" x="72" y="58">K</text><text class="s-it" text-anchor="middle" x="82" y="182">B</text>
+<path class="s-acc" d="M204 111 H262" marker-end="url(#aha)"></path><text class="s-it" text-anchor="middle" x="232" y="102">F</text>
+<path class="s-thin" d="M140 200 H196" marker-end="url(#ah)"></path><text class="s-it" text-anchor="middle" x="168" y="218">x</text>
+<text class="s-tx2" text-anchor="middle" x="112" y="244">m ẍ = F − K x − B ẋ</text>
+<text class="s-tx" style="font-size:22px" text-anchor="middle" x="300" y="116">≙</text>
+<path class="s-ln" d="M392 108 V62 H430"></path>
+<path class="s-ln" d="M430 62 L438 62 L444 48 L456 76 L468 48 L480 76 L486 62 H500"></path>
+<path class="s-ln" d="M500 62 H516 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 H606 V110"></path>
+<path class="s-ln" d="M594 110 H618 M594 124 H618"></path><path class="s-ln" d="M606 124 V190 H392 V142"></path>
+<circle class="s-box" cx="392" cy="125" r="17"></circle><text class="s-tx" text-anchor="middle" x="392" y="130">V</text>
+<text class="s-it" text-anchor="middle" x="468" y="38">R</text><text class="s-it" text-anchor="middle" x="552" y="46">L</text><text class="s-it" text-anchor="end" x="632" y="122">C</text>
+<path class="s-acc" d="M440 170 H520" marker-end="url(#aha)"></path><text class="s-it" text-anchor="middle" x="480" y="162">i</text>
+<text class="s-tx2" text-anchor="middle" x="496" y="244">L q̈ = V − q/C − R q̇</text>
+</svg>
+<figcaption>\(F\leftrightarrow V,\ B\leftrightarrow R,\ m\leftrightarrow L,\ K\leftrightarrow 1/C,\ x\leftrightarrow q\). La masa hace de bobina y el muelle de condensador.</figcaption>
+</figure>
 </section>
-
 <section class="sec" id="ordenes">
-  <h2><span class="dot"></span>Sistemas de primer y segundo orden</h2>
-  <div class="grid2">
-    <div class="eq key"><span class="lab">Primer orden</span>\[\tau\dot y+y=Ku\;\Rightarrow\;G(s)=\frac{K}{\tau s+1}\]</div>
-    <div class="eq key"><span class="lab">Segundo orden</span>\[\tau^2\ddot y+2\xi\tau\dot y+y=Ku\;\Rightarrow\;G(s)=\frac{K}{\tau^2s^2+2\xi\tau s+1}\]</div>
-  </div>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Sistema</th><th>Función de transferencia</th><th>Identificación</th></tr></thead>
-    <tbody>
-      <tr><td>Masa con rozamiento \(m\dot v=F-Bv\)</td><td>\(\dfrac{V}{F}=\dfrac{1/B}{(m/B)s+1}\)</td><td>\(K=\dfrac1B,\ \tau=\dfrac mB\)</td></tr>
-      <tr><td>RC (salida en el condensador)</td><td>\(\dfrac{V_c}{V}=\dfrac1{RCs+1}\)</td><td>\(K=1,\ \tau=RC\)</td></tr>
-      <tr><td>Masa, muelle, amortiguador</td><td>\(\dfrac XF=\dfrac1{ms^2+Bs+K}\)</td><td>\(\tau=\sqrt{\dfrac mK},\ \xi=\dfrac{B}{2\sqrt{Km}}\)</td></tr>
-      <tr><td>RLC (salida en el condensador)</td><td>\(\dfrac{V_c}{V}=\dfrac1{LCs^2+RCs+1}\)</td><td>\(\tau=\sqrt{LC},\ \xi=\dfrac R2\sqrt{\dfrac CL}\)</td></tr>
-    </tbody></table></div>
-  <h3>Pruébalo tú</h3>
-  <p>Aquí \(\omega_n=1/\tau\) en la forma de la tabla. Con \(\xi\) bajo la respuesta oscila y se pasa del valor final; con \(\xi\ge1\) deja de oscilar y se vuelve más lenta. Fíjate en que cambiar \(K\) solo escala la curva: no cambia su forma ni su rapidez.</p>
-  <div class="sim" data-sim="orden"></div>
-  <p>Los casos hidráulico \(\bigl(S\dot h=F_i-Ka\sqrt h\bigr)\) y térmico \(\bigl(\rho c_pV\dot T_0=\rho c_pF(T_i-T_0)\bigr)\) parecen de primer orden pero el primero no es lineal: hay que linealizarlo antes de hablar de \(\tau\).</p>
-  <div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
-    <div class="yt" data-id="YhJF1v5cEfw" data-title="Sistemas de segundo orden: explicación completa"><a href="https://www.youtube.com/watch?v=YhJF1v5cEfw" target="_blank" rel="noopener">Sistemas de segundo orden: explicación completa (YouTube)</a></div>
-  </div></div>
+<h2><span class="dot"></span>Sistemas de primer y segundo orden</h2>
+<div class="grid2">
+<div class="eq key"><span class="lab">Primer orden</span>\[\tau\dot y+y=Ku\;\Rightarrow\;G(s)=\frac{K}{\tau s+1}\]</div>
+<div class="eq key"><span class="lab">Segundo orden</span>\[\tau^2\ddot y+2\xi\tau\dot y+y=Ku\;\Rightarrow\;G(s)=\frac{K}{\tau^2s^2+2\xi\tau s+1}\]</div>
+</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Sistema</th><th>Función de transferencia</th><th>Identificación</th></tr></thead>
+<tbody>
+<tr><td>Masa con rozamiento \(m\dot v=F-Bv\)</td><td>\(\dfrac{V}{F}=\dfrac{1/B}{(m/B)s+1}\)</td><td>\(K=\dfrac1B,\ \tau=\dfrac mB\)</td></tr>
+<tr><td>RC (salida en el condensador)</td><td>\(\dfrac{V_c}{V}=\dfrac1{RCs+1}\)</td><td>\(K=1,\ \tau=RC\)</td></tr>
+<tr><td>Masa, muelle, amortiguador</td><td>\(\dfrac XF=\dfrac1{ms^2+Bs+K}\)</td><td>\(\tau=\sqrt{\dfrac mK},\ \xi=\dfrac{B}{2\sqrt{Km}}\)</td></tr>
+<tr><td>RLC (salida en el condensador)</td><td>\(\dfrac{V_c}{V}=\dfrac1{LCs^2+RCs+1}\)</td><td>\(\tau=\sqrt{LC},\ \xi=\dfrac R2\sqrt{\dfrac CL}\)</td></tr>
+</tbody></table></div>
+<h3>Pruébalo tú</h3>
+<p>Aquí \(\omega_n=1/\tau\) en la forma de la tabla. Con \(\xi\) bajo la respuesta oscila y se pasa del valor final; con \(\xi\ge1\) deja de oscilar y se vuelve más lenta. Fíjate en que cambiar \(K\) solo escala la curva: no cambia su forma ni su rapidez.</p>
+<div class="sim" data-sim="orden"></div>
+<p>Los casos hidráulico \(\bigl(S\dot h=F_i-Ka\sqrt h\bigr)\) y térmico \(\bigl(\rho c_pV\dot T_0=\rho c_pF(T_i-T_0)\bigr)\) parecen de primer orden pero el primero no es lineal: hay que linealizarlo antes de hablar de \(\tau\).</p>
+<div class="vids"><h3>Vídeos para reforzar · Tema 1</h3><p class="vid-note">Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado. Elegidos por coincidir con el tema del programa; contrasta siempre con los apuntes.</p><div class="vid-grid">
+<div class="yt" data-id="YhJF1v5cEfw" data-title="Sistemas de segundo orden: explicación completa"><a href="https://www.youtube.com/watch?v=YhJF1v5cEfw" rel="noopener" target="_blank">Sistemas de segundo orden: explicación completa (YouTube)</a></div>
+</div></div>
 </section>
-
 <section class="sec ctl" id="reguladores">
-  <h2><span class="dot"></span>Amplificadores operacionales: reguladores y filtros</h2>
-  <p>Cada regulador es una etapa inversora con \(Z_i\) y \(Z_f\) más un inversor final \(R_4/R_3\) que devuelve el signo positivo. Definiendo \(G(s)=U_s(s)/U_e(s)\):</p>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Regulador</th><th>\(G(s)\)</th><th>Forma estándar</th></tr></thead>
-    <tbody>
-      <tr><td>P</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\)</td><td>\(K_p\)</td></tr>
-      <tr><td>I</td><td>\(\dfrac{R_4}{R_3}\dfrac{1}{RCs}\)</td><td>\(\dfrac{K_p}{T_is}\)</td></tr>
-      <tr><td>D</td><td>\(\dfrac{R_4}{R_3}RCs\)</td><td>\(K_pT_ds\)</td></tr>
-      <tr><td>PD</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}(1+R_1Cs)\)</td><td>\(K_p(1+T_ds)\)</td></tr>
-      <tr><td>PI</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\Big(1+\dfrac{1}{R_2Cs}\Big)\)</td><td>\(K_p\big(1+\tfrac1{T_is}\big)\)</td></tr>
-      <tr><td>PID</td><td colspan="2">\(K_p\big(1+\tfrac1{T_is}+T_ds\big)\) con \(K_p=\dfrac{R_4}{R_3}\dfrac{R_1C_1+R_2C_2}{R_1C_2},\ T_i=R_1C_1+R_2C_2,\ T_d=\dfrac{R_1R_2C_1C_2}{R_1C_1+R_2C_2}\)</td></tr>
-      <tr><td>Adelanto / atraso</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\dfrac{1+R_1C_1s}{1+R_2C_2s}\)</td><td>\(K\dfrac{1+Ts}{1+\alpha Ts}\)</td></tr>
-      <tr><td>Adelanto-retardo</td><td colspan="2">\(K\,\dfrac{1+T_1s}{1+\alpha T_1s}\cdot\dfrac{1+T_2s}{1+\beta T_2s}\)</td></tr>
-    </tbody></table></div>
-  <p>En el compensador, \(\alpha\lt1\) da adelanto de fase y \(\alpha\gt1\) da atraso.</p>
-  <h3>Filtros</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Filtro</th><th>\(G(s)\)</th></tr></thead>
-    <tbody>
-      <tr><td>Paso bajo, 1.er orden (no inversor)</td><td>\(\Big(1+\dfrac{R_2}{R_1}\Big)\dfrac{1}{1+RCs}\)</td></tr>
-      <tr><td>Paso alto, 1.er orden (no inversor)</td><td>\(\Big(1+\dfrac{R_2}{R_1}\Big)\dfrac{RCs}{1+RCs}\)</td></tr>
-      <tr><td>Paso bajo, 2.º orden (Sallen-Key)</td><td>\(\dfrac{K\omega_n^2}{s^2+2\xi\omega_ns+\omega_n^2},\ \omega_n=\dfrac1{RC},\ \xi=\dfrac{3-K}{2}\)</td></tr>
-    </tbody></table></div>
+<h2><span class="dot"></span>Amplificadores operacionales: reguladores y filtros</h2>
+<p>Cada regulador es una etapa inversora con \(Z_i\) y \(Z_f\) más un inversor final \(R_4/R_3\) que devuelve el signo positivo. Definiendo \(G(s)=U_s(s)/U_e(s)\):</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Regulador</th><th>\(G(s)\)</th><th>Forma estándar</th></tr></thead>
+<tbody>
+<tr><td>P</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\)</td><td>\(K_p\)</td></tr>
+<tr><td>I</td><td>\(\dfrac{R_4}{R_3}\dfrac{1}{RCs}\)</td><td>\(\dfrac{K_p}{T_is}\)</td></tr>
+<tr><td>D</td><td>\(\dfrac{R_4}{R_3}RCs\)</td><td>\(K_pT_ds\)</td></tr>
+<tr><td>PD</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}(1+R_1Cs)\)</td><td>\(K_p(1+T_ds)\)</td></tr>
+<tr><td>PI</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\Big(1+\dfrac{1}{R_2Cs}\Big)\)</td><td>\(K_p\big(1+\tfrac1{T_is}\big)\)</td></tr>
+<tr><td>PID</td><td colspan="2">\(K_p\big(1+\tfrac1{T_is}+T_ds\big)\) con \(K_p=\dfrac{R_4}{R_3}\dfrac{R_1C_1+R_2C_2}{R_1C_2},\ T_i=R_1C_1+R_2C_2,\ T_d=\dfrac{R_1R_2C_1C_2}{R_1C_1+R_2C_2}\)</td></tr>
+<tr><td>Adelanto / atraso</td><td>\(\dfrac{R_4}{R_3}\dfrac{R_2}{R_1}\dfrac{1+R_1C_1s}{1+R_2C_2s}\)</td><td>\(K\dfrac{1+Ts}{1+\alpha Ts}\)</td></tr>
+<tr><td>Adelanto-retardo</td><td colspan="2">\(K\,\dfrac{1+T_1s}{1+\alpha T_1s}\cdot\dfrac{1+T_2s}{1+\beta T_2s}\)</td></tr>
+</tbody></table></div>
+<p>En el compensador, \(\alpha\lt1\) da adelanto de fase y \(\alpha\gt1\) da atraso.</p>
+<h3>Filtros</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Filtro</th><th>\(G(s)\)</th></tr></thead>
+<tbody>
+<tr><td>Paso bajo, 1.er orden (no inversor)</td><td>\(\Big(1+\dfrac{R_2}{R_1}\Big)\dfrac{1}{1+RCs}\)</td></tr>
+<tr><td>Paso alto, 1.er orden (no inversor)</td><td>\(\Big(1+\dfrac{R_2}{R_1}\Big)\dfrac{RCs}{1+RCs}\)</td></tr>
+<tr><td>Paso bajo, 2.º orden (Sallen-Key)</td><td>\(\dfrac{K\omega_n^2}{s^2+2\xi\omega_ns+\omega_n^2},\ \omega_n=\dfrac1{RC},\ \xi=\dfrac{3-K}{2}\)</td></tr>
+</tbody></table></div>
 </section>
-
 <section class="sec" id="trampas">
-  <h2><span class="dot"></span>Trampas típicas</h2>
-  <p>Lo que cambia de un enunciado a otro para confundirte.</p>
-  <div class="trap"><b class="t">Signos</b><p>En muelles y amortiguadores entre dos masas la fuerza depende de la diferencia \((x_1-x_2)\), no de una posición suelta. Un signo mal puesto convierte el amortiguamiento en inestabilidad.</p></div>
-  <div class="trap"><b class="t">Volumen</b><p>En el depósito cónico \(V\) crece con \(h^3\), por eso aparece \(h^2\dot h\). En el rectangular es \(Sh\) y queda \(S\dot h\).</p></div>
-  <div class="trap"><b class="t">Sentido del caudal</b><p>Entre dos depósitos escribe \(|h_1-h_2|\) y el signo, o separa dos casos. Una raíz de un número negativo no existe.</p></div>
-  <div class="trap"><b class="t">Masa despreciable</b><p>Si un pistón tiene \(M\approx0\) la ecuación pasa a ser de equilibrio de fuerzas: \(pS=F+Kx+B\dot x\). Se puede derivar y sustituir en la ecuación de continuidad.</p></div>
-  <div class="trap"><b class="t">Linealizar</b><p>Los valores de equilibrio salen de poner las derivadas a cero. Y al aplicar Laplace trabajas con incrementos: \(\Delta H(s)\), no \(H(s)\).</p></div>
-  <div class="trap"><b class="t">Motor de continua</b><p>El ensayo en vacío da \(K_b\) (par casi nulo) y el de parada da \(K_i\) (sin fuerza contraelectromotriz). Si los intercambias, \(K\) y \(\tau\) salen mal.</p></div>
-  <div class="trap"><b class="t">Operacional</b><p>Un solo inversor invierte el signo; dos en cascada lo recuperan. Con \(Z_i=C\) y \(Z_f=R\) es un derivador, y al revés un integrador. Se suele confundir.</p></div>
-  <div class="trap"><b class="t">Resistencia radial</b><p>Para un tubo que conduce hacia fuera la resistencia lleva \(\ln(r_2/r_1)\), no \(L/(K_tA)\).</p></div>
+<h2><span class="dot"></span>Trampas típicas</h2>
+<p>Lo que cambia de un enunciado a otro para confundirte.</p>
+<div class="trap"><b class="t">Signos</b><p>En muelles y amortiguadores entre dos masas la fuerza depende de la diferencia \((x_1-x_2)\), no de una posición suelta. Un signo mal puesto convierte el amortiguamiento en inestabilidad.</p></div>
+<div class="trap"><b class="t">Volumen</b><p>En el depósito cónico \(V\) crece con \(h^3\), por eso aparece \(h^2\dot h\). En el rectangular es \(Sh\) y queda \(S\dot h\).</p></div>
+<div class="trap"><b class="t">Sentido del caudal</b><p>Entre dos depósitos escribe \(|h_1-h_2|\) y el signo, o separa dos casos. Una raíz de un número negativo no existe.</p></div>
+<div class="trap"><b class="t">Masa despreciable</b><p>Si un pistón tiene \(M\approx0\) la ecuación pasa a ser de equilibrio de fuerzas: \(pS=F+Kx+B\dot x\). Se puede derivar y sustituir en la ecuación de continuidad.</p></div>
+<div class="trap"><b class="t">Linealizar</b><p>Los valores de equilibrio salen de poner las derivadas a cero. Y al aplicar Laplace trabajas con incrementos: \(\Delta H(s)\), no \(H(s)\).</p></div>
+<div class="trap"><b class="t">Motor de continua</b><p>El ensayo en vacío da \(K_b\) (par casi nulo) y el de parada da \(K_i\) (sin fuerza contraelectromotriz). Si los intercambias, \(K\) y \(\tau\) salen mal.</p></div>
+<div class="trap"><b class="t">Operacional</b><p>Un solo inversor invierte el signo; dos en cascada lo recuperan. Con \(Z_i=C\) y \(Z_f=R\) es un derivador, y al revés un integrador. Se suele confundir.</p></div>
+<div class="trap"><b class="t">Resistencia radial</b><p>Para un tubo que conduce hacia fuera la resistencia lleva \(\ln(r_2/r_1)\), no \(L/(K_tA)\).</p></div>
 <!--manim:ms-mod--><figure class="fig manim-fig" id="anim-ms-mod"><p class="ft">Animación · Masa, muelle y amortiguador</p><div class="manim" data-anim="ms-mod"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad. Si aparece «Prueba tú», mueve ese control para fijar tú el parámetro. Con «⬇ Vídeo» la descargas en formato vertical.</figcaption></figure><!--/manim-->
-<!--deep--><h3 id="t01-profundiza">Desarrollo teórico a fondo · Tema 1</h3><div class="deep">
+<!--deep--><details class="fold" id="t01-profundiza"><summary>Desarrollo teórico a fondo · Tema 1 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Qué es un modelo</h4>
 <div class="box key deepnote"><b>Idea clave.</b> un modelo es una representación matemática de un sistema real, con las variables que importan y las simplificaciones que aceptamos. Todo modelo es incompleto: la pregunta es si sirve para el fin que buscamos.</div>
 <ul><li><b>Variables de estado</b>: las que describen la energía almacenada (posiciones, velocidades, temperaturas, presiones).</li><li><b>Entradas</b>: lo que actúa sobre el sistema. <b>Salidas</b>: lo que medimos.</li></ul>
@@ -450,15 +472,15 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <h4><span class="hn">2</span>Sistemas mecánicos y eléctricos</h4>
 <ul><li><b>Masa-resorte-amortiguador</b>: \(m\ddot x+c\dot x+kx=F\). Es el modelo base de vibraciones.</li><li><b>Circuito RC</b>: \(RC\,\dot v_C+v_C=v_{in}\). Misma forma matemática, distinta física: por eso sirve la analogía.</li></ul>
 <div class="box trap deepnote"><b>Cuidado.</b> Dos sistemas con la misma ecuación se comportan igual, aunque sean de naturalezas distintas. Aprovecha esa analogía para reutilizar resultados.</div>
-</div><!--/deep--><!--deep--><h3 id="t02-profundiza">Desarrollo teórico a fondo · Tema 2</h3><div class="deep">
+</div><!--/deep--><!--deep--></div></details><details class="fold" id="t02-profundiza"><summary>Desarrollo teórico a fondo · Tema 2 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Sistemas de fluidos y térmicos</h4>
 <ul><li><b>Depósito</b>: balance de masa \(\dfrac{dV}{dt}=q_{in}-q_{out}\), con \(q_{out}\) proporcional a la raíz de la altura.</li><li><b>Térmico</b>: balance de energía \(C\dot T=\dot Q_{in}-\dot Q_{out}\), con \(C\) la capacidad térmica.</li></ul>
 <div class="box trap deepnote"><b>Cuidado.</b> La relación entre caudal y altura en un depósito es no lineal. Linealizar exige un punto de operación.</div>
 <details class="dem"><summary><span class="pn">∴</span>Linealización</summary><div class="inner"><div class="eqd">\[f(x)\approx f(x_0)+\left.\frac{\partial f}{\partial x}\right|_{x_0}(x-x_0)\]</div>
 <p>Válida cerca del punto de trabajo. Fuera de él, el modelo lineal pierde precisión.</p></div></details>
-</div><!--/deep--></section>
-
-
-<nav class="pager" aria-label="Páginas"><a href="empezar.html"><small>← Anterior</small>Cómo es el examen</a><a class="nx" href="tema-3-5.html"><small>Siguiente →</small>T3–5 Identificación</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script src="anim-manim.js?v=31215" defer></script>
-<script src="anim-temas.js?v=31215" defer></script>
-</body></html>
+</div><!--/deep--></div></details></section>
+<nav aria-label="Páginas" class="pager"><a href="empezar.html"><small>← Anterior</small>Cómo es el examen</a><a class="nx" href="tema-3-5.html"><small>Siguiente →</small>T3–5 Identificación</a></nav><footer>Guía no oficial (Modelado y Simulación de Sistemas). Hecha por y para estudiantes: no sustituye a la guía docente ni al criterio del profesorado.</footer></main></div><button aria-label="Volver arriba" class="totop" id="totop" type="button">↑</button><script src="assets/app.js"></script><script src="assets/sims.js"></script><script defer="" src="anim-manim.js?v=31215"></script>
+<script defer="" src="anim-temas.js?v=31215"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script></body></html>
