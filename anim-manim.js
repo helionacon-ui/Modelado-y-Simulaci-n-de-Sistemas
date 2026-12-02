@@ -87,6 +87,8 @@ function pickVoice() {
   if (!window.speechSynthesis) return null;
   var vs = speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
   if (!vs.length) return null;
+  var elegida = ''; try { elegida = localStorage.getItem('reels-voz-nombre') || ''; } catch (e) {}
+  if (elegida) { var vv = vs.filter(function (v) { return v.name === elegida; })[0]; if (vv) return vv; }
   function sc(v) { var n = v.name.toLowerCase(), s = 0;
     if (/es-es/i.test(v.lang)) s += 4; if (/natural|neural|online|google|premium|enhanced/.test(n)) s += 6;
     if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1;

@@ -392,6 +392,8 @@ function pickVoice() {
   if (!window.speechSynthesis) return null;
   var vs = speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
   if (!vs.length) return null;
+  var elegida = ''; try { elegida = localStorage.getItem('reels-voz-nombre') || ''; } catch (e) {}
+  if (elegida) { var vv = vs.filter(function (v) { return v.name === elegida; })[0]; if (vv) return vv; }
   function sc(v) { var n = v.name.toLowerCase(), s = 0;
     if (/es-es/i.test(v.lang)) s += 4; if (/natural|neural|online|google|premium|enhanced/.test(n)) s += 6;
     if (/elvira|alvaro|dalia|helena|laura|monica|paulina|lucia|jorge/.test(n)) s += 2; if (v.localService === false) s += 1;
@@ -642,7 +644,7 @@ function Reel(el, R) {
 /* ---------- estilos ---------- */
 function css() { if (document.getElementById('reel-q-css')) return; var st = document.createElement('style'); st.id = 'reel-q-css';
   st.textContent = '.reel-q{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:100%;overflow:auto;background:rgba(10,16,22,.97);color:#fff;padding:16px 16px 18px;border-radius:18px 18px 0 0;font:16px/1.4 var(--body,inherit)}.reel-q[hidden]{display:none}.reel-qq{margin:0 0 12px}.reel-qq b{display:block;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#7fd3c4;margin-bottom:6px}.reel-qo{display:flex;flex-direction:column;gap:8px}.reel-qo button,.reel-qc{font:600 15px/1.3 var(--body,inherit);text-align:left;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}.reel-qo button.ok{background:#1f7a5a;border-color:#3fd19c}.reel-qo button.ko{background:#7a2730;border-color:#f07b86}.reel-qf{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}.reel-qf:empty{display:none}.reel-qc{text-align:center;background:#7fd3c4;color:#08201b;border:0}.reel-qp,.reel-visto{font:600 13px var(--mono,monospace);color:var(--muted)}.reel-visto{color:var(--c6,#4cc38a)}' +
-  '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}' +
+  '.reel-voz{position:sticky;top:70px;z-index:5;display:block;margin:0 auto 14px;font:700 15px/1 var(--body,inherit);border:2px solid var(--tc,var(--accent));background:var(--surface);color:var(--fg);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.reel-voz[aria-pressed="true"]{background:var(--tc,var(--accent));color:var(--surface)}.reel-vsel{display:block;margin:0 auto 14px;max-width:100%;font:600 15px var(--body,inherit);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px 12px;min-height:44px}.reel-vsel[hidden]{display:none}'
   '.reel-fsb{position:absolute;top:30px;right:68px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
   '.reel-frame:fullscreen,.reel-frame:-webkit-full-screen,.reel-frame.reel-fs{width:100%;height:100%;max-width:none;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center}' +
   '.reel-frame.reel-fs{position:fixed;inset:0;z-index:99999;height:100vh;height:100dvh}' +
@@ -660,6 +662,19 @@ function cabecera(box, tipo) {
   css();
   if (PUEDE_VOZ) { var bv = document.createElement('button'); bv.type = 'button'; bv.className = 'reel-voz';
     bv.addEventListener('click', function () { setVoz(!VOZ.on); if (VOZ.on) voz('Voz activada.'); }); box.parentNode.insertBefore(bv, box);
+    /* selector de voz: solo voces en español del dispositivo */
+    var sel = document.createElement('select'); sel.className = 'reel-vsel'; sel.setAttribute('aria-label', 'Elegir la voz');
+    var CH = /jorge|alvaro|álvaro|pablo|diego|juan|carlos|enrique|raul|raúl|jose|josé|andres|andrés|gonzalo|tomas|tomás|male|hombre/, CA = /monica|mónica|paulina|elvira|dalia|helena|laura|lucia|lucía|elena|marisol|conchita|female|mujer|google/;
+    var PA = { 'es-ES': 'España', 'es-MX': 'México', 'es-US': 'EE. UU.', 'es-AR': 'Argentina', 'es-CO': 'Colombia', 'es-CL': 'Chile' };
+    function llena() { var vs = speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); }); if (!vs.length) { sel.hidden = true; return; }
+      vs.sort(function (a, b) { return (/es-ES/i.test(b.lang) - /es-ES/i.test(a.lang)) || a.name.localeCompare(b.name); });
+      var cur = VOZ.v ? VOZ.v.name : ''; sel.hidden = false;
+      sel.innerHTML = '<option value="">Voz automática (chico si hay)</option>' + vs.map(function (v) { var n = v.name.toLowerCase(), g = CH.test(n) ? ' · chico' : CA.test(n) ? ' · chica' : '';
+        return '<option value="' + v.name.replace(/"/g, '&quot;') + '"' + (v.name === cur ? ' selected' : '') + '>' + v.name.replace(/\s*\(.*\)\s*$/, '').replace(/^Microsoft\s+/, '') + ' · ' + (PA[v.lang.replace('_', '-')] || v.lang) + g + '</option>'; }).join('');
+      try { if (!localStorage.getItem('reels-voz-nombre')) sel.value = ''; } catch (e) {} }
+    llena(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', llena); else speechSynthesis.onvoiceschanged = llena;
+    sel.addEventListener('change', function () { try { localStorage.setItem('reels-voz-nombre', sel.value); } catch (e) {} VOZ.v = pickVoice(); if (!VOZ.on) setVoz(true); voz('Hola, esta es la voz que explicará los vídeos.'); });
+    box.parentNode.insertBefore(sel, box);
     document.addEventListener('visibilitychange', function () { if (document.hidden) vozPara(); }); }
   var tl = document.createElement('div'); tl.className = 'reel-tools';
   tl.innerHTML = '<span id="' + tipo + '-cnt"></span>' + (tipo === 'lecciones' ? '<button type="button" class="reel-seguir" hidden>▶ Seguir donde lo dejé</button>' : '<button type="button" class="reel-seguir">▶ Primer reel sin ver</button>');
