@@ -103,7 +103,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
 <div class="grp">Empezar</div>
 <a href="index.html" style="--tc:var(--c0)">Portada</a>
 <a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
@@ -111,6 +112,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
 <a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
 <div class="grp">Unidades</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
 <a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
 <a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
@@ -143,6 +145,33 @@ details.fold>.fold-in{padding:0 16px 14px}
 <div class="tags"><span class="tag ctl">identificación</span><span class="tag">cálculo con datos</span><span class="tag">examen: todos los años</span></div>
 <p class="notice">Guía no oficial. Los dos ejemplos resueltos usan datos de enunciados de convocatorias anteriores y se han comprobado con código.</p>
 </header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>ARX: dos formas de predecir:</b> Un ARX con A=1-0,9951q<sup>-1</sup>+0,0001816q<sup>-2</sup> y B=0,003712q<sup>-1</sup>+9,237·10<sup>-5</sup>q<sup>-2</sup> (periodo de muestreo 0,01 s) da</li><li><b>Predicción:</b> Predecir es estimar la salida del sistema para entradas o instantes nuevos.</li><li><b>Análisis del error:</b> La raíz del MSE tiene las mismas unidades que la salida, lo que facilita interpretarla.</li></ul><div class="go"><a href="reels.html#r-t12-13-1">▶ Reels del tema →</a></div></div>
+<details class="fold simb" id="simbolos-t12-13"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 21 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(u\)</td><td>«u»</td><td>Entrada del sistema.</td></tr>
+<tr><td class="sym">\(y\)</td><td>«i griega»</td><td>Salida.</td></tr>
+<tr><td class="sym">\(\hat y\)</td><td>«i griega gorro»</td><td>Salida estimada por el modelo.</td></tr>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error de predicción (dato menos modelo).</td></tr>
+<tr><td class="sym">\(h\)</td><td>«hache»</td><td>Altura (nivel de un depósito).</td></tr>
+<tr><td class="sym">\(q\)</td><td>«cu»</td><td>Caudal.</td></tr>
+<tr><td class="sym">\(A\)</td><td>«a mayúscula»</td><td>Área (sección de un depósito) o matriz del sistema.</td></tr>
+<tr><td class="sym">\(R\)</td><td>«erre»</td><td>Resistencia (hidráulica, térmica o eléctrica).</td></tr>
+<tr><td class="sym">\(C\)</td><td>«ce»</td><td>Capacidad (hidráulica, térmica o eléctrica).</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(K\)</td><td>«ka»</td><td>Ganancia estática.</td></tr>
+<tr><td class="sym">\(\theta\)</td><td>«theta»</td><td>Vector de parámetros a identificar; también ángulo.</td></tr>
+<tr><td class="sym">\(\hat\theta\)</td><td>«theta gorro»</td><td>Parámetros estimados.</td></tr>
+<tr><td class="sym">\(N\)</td><td>«ene»</td><td>Número de muestras.</td></tr>
+<tr><td class="sym">\(\varepsilon\)</td><td>«épsilon»</td><td>Error o residuo.</td></tr>
+<tr><td class="sym">\(\sum\)</td><td>«sumatorio de…»</td><td>Sumatorio: sumas el término para cada valor del índice, desde el de abajo hasta el de arriba.</td></tr>
+<tr><td class="sym">\(\Delta\)</td><td>«incremento de…»</td><td>Incremento: valor final menos valor inicial.</td></tr>
+<tr><td class="sym">\(\max\)</td><td>«máximo»</td><td>El mayor de los valores.</td></tr>
+<tr><td class="sym">\(\min\)</td><td>«mínimo»</td><td>El menor de los valores.</td></tr>
+<tr><td class="sym">\(\hat x\)</td><td>«equis gorro»</td><td>Sombrero encima: según la asignatura, vector unitario, valor de pico o valor estimado.</td></tr>
+<tr><td class="sym">\(\bar x\)</td><td>«equis barra»</td><td>Raya encima: según la asignatura, media, conjugado, negación o fasor.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-12-13">Notación de toda la asignatura →</a></p></div></details>
+
+
 <details class="nom"><summary>Nomenclatura de la unidad 5 (temas 12 y 13) <span class="src">6 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(e(k)\)</td><td>Error del modelo: \(y(k)-\hat y(k)\)</td><td>la de \(y\)</td></tr><tr><td>\(N\)</td><td>Número de muestras</td><td>—</td></tr><tr><td>\(\bar e\)</td><td>Media del error</td><td>la de \(e\)</td></tr><tr><td>\(\sigma_e\)</td><td>Desviación típica del error</td><td>la de \(e\)</td></tr><tr><td>\(\hat R(r)\)</td><td>Autocorrelación estimada con desfase \(r\)</td><td>la de \(e^2\)</td></tr><tr><td>\(\mathrm{RMS}\)</td><td>Raíz del valor medio cuadrático</td><td>la de \(e\)</td></tr></tbody></table></div></details>
 <section class="sec" id="esencial">

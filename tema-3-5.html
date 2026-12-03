@@ -103,7 +103,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
 <div class="grp">Empezar</div>
 <a href="index.html" style="--tc:var(--c0)">Portada</a>
 <a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
@@ -111,6 +112,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
 <a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
 <div class="grp">Unidades</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
 <a aria-current="page" class="cur" href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
 <a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
@@ -146,6 +148,34 @@ details.fold>.fold-in{padding:0 16px 14px}
 </div>
 <p class="notice">Guía no oficial. Reescrita a partir de apuntes de un curso anterior, sin copiar el material. Los ejercicios son recreados y sus cálculos están comprobados con código. El temario de este curso puede diferir.</p>
 </header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Modelo de conocimiento:</b> Escribes las leyes físicas (tema 1).</li><li><b>Modelo de identificación:</b> Excitas el sistema, mides entradas y salidas y ajustas el modelo a esos datos.</li><li><b>Primer orden con retardo:</b> Qué significan los tres números.</li><li><b>Segundo orden subamortiguado:</b> Para identificar: se mide M<sub>p</sub> y de ahí ξ=(-ln M<sub>p</sub>)/(√(π<sup>2</sup>+ln<sup>2</sup>M<sub>p</sub>)); se mide t<sub>p</sub> y se obtiene ω<sub>d</sub>=π/t<sub>p</sub> y ω<sub>n</sub>=ω<sub>d</sub>/√(1-ξ<sup>2</sup>).</li><li><b>Respuesta al impulso y operador de retardo:</b> Un modelo no paramétrico trata los experimentos como impulsos.</li></ul><div class="go"><a href="reels.html#r-t3-5-1">▶ Reels del tema →</a></div></div>
+<details class="fold simb" id="simbolos-t3-5"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 22 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(u\)</td><td>«u»</td><td>Entrada del sistema.</td></tr>
+<tr><td class="sym">\(y\)</td><td>«i griega»</td><td>Salida.</td></tr>
+<tr><td class="sym">\(\hat y\)</td><td>«i griega gorro»</td><td>Salida estimada por el modelo.</td></tr>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error de predicción (dato menos modelo).</td></tr>
+<tr><td class="sym">\(q\)</td><td>«cu»</td><td>Caudal.</td></tr>
+<tr><td class="sym">\(A\)</td><td>«a mayúscula»</td><td>Área (sección de un depósito) o matriz del sistema.</td></tr>
+<tr><td class="sym">\(C\)</td><td>«ce»</td><td>Capacidad (hidráulica, térmica o eléctrica).</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(K\)</td><td>«ka»</td><td>Ganancia estática.</td></tr>
+<tr><td class="sym">\(\xi\)</td><td>«xi»</td><td>Amortiguamiento.</td></tr>
+<tr><td class="sym">\(\omega_n\)</td><td>«omega sub ene»</td><td>Pulsación natural.</td></tr>
+<tr><td class="sym">\(\theta\)</td><td>«theta»</td><td>Vector de parámetros a identificar; también ángulo.</td></tr>
+<tr><td class="sym">\(\Phi\)</td><td>«fi mayúscula»</td><td>Matriz de regresores (mínimos cuadrados).</td></tr>
+<tr><td class="sym">\(\hat\theta\)</td><td>«theta gorro»</td><td>Parámetros estimados.</td></tr>
+<tr><td class="sym">\(N\)</td><td>«ene»</td><td>Número de muestras.</td></tr>
+<tr><td class="sym">\(\varepsilon\)</td><td>«épsilon»</td><td>Error o residuo.</td></tr>
+<tr><td class="sym">\(\sum\)</td><td>«sumatorio de…»</td><td>Sumatorio: sumas el término para cada valor del índice, desde el de abajo hasta el de arriba.</td></tr>
+<tr><td class="sym">\(\Delta\)</td><td>«incremento de…»</td><td>Incremento: valor final menos valor inicial.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica» / «entonces»</td><td>Implica: si pasa lo de la izquierda, pasa lo de la derecha.</td></tr>
+<tr><td class="sym">\(\ln\)</td><td>«logaritmo neperiano»</td><td>Logaritmo neperiano (base \(e\)).</td></tr>
+<tr><td class="sym">\(\min\)</td><td>«mínimo»</td><td>El menor de los valores.</td></tr>
+<tr><td class="sym">\(\hat x\)</td><td>«equis gorro»</td><td>Sombrero encima: según la asignatura, vector unitario, valor de pico o valor estimado.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-3-5">Notación de toda la asignatura →</a></p></div></details>
+
+
 <details class="nom"><summary>Nomenclatura de la unidad 2 (temas 3 a 5) <span class="src">10 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(u,\ y\)</td><td>Entrada y salida medidas</td><td>según el sistema</td></tr><tr><td>\(\hat y\)</td><td>Salida predicha por el modelo</td><td>la de \(y\)</td></tr><tr><td>\(K,\ \tau,\ T\)</td><td>Ganancia, constante de tiempo y retardo del modelo de primer orden</td><td>— · s · s</td></tr><tr><td>\(t_{28},\ t_{63}\)</td><td>Instantes en que la salida alcanza el 28 % y el 63 % del valor final</td><td>s</td></tr><tr><td>\(q\)</td><td>Operador de retardo: \(q^{-1}y(t)=y(t-1)\)</td><td>Matlab lo escribe con \(z\)</td></tr><tr><td>\(A,\ B\)</td><td>Polinomios en \(q^{-1}\) del modelo ARX</td><td>coeficientes \(a_i,\ b_i\)</td></tr><tr><td>\(\theta\)</td><td>Vector de parámetros a estimar</td><td>—</td></tr><tr><td>\(\Phi\)</td><td>Matriz de regresores (los datos pasados)</td><td>una fila por muestra</td></tr><tr><td>\(\mathbf Y\)</td><td>Vector de salidas medidas</td><td>—</td></tr><tr><td>\(n_b,\ n_a\)</td><td>Número de términos de \(B\) y de \(A\)</td><td>órdenes del modelo</td></tr></tbody></table></div></details>
 <section class="sec" id="esencial">

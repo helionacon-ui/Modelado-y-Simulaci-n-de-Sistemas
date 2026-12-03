@@ -103,7 +103,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
 <div class="grp">Empezar</div>
 <a href="index.html" style="--tc:var(--c0)">Portada</a>
 <a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
@@ -111,6 +112,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
 <a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
 <div class="grp">Unidades</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
 <a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
 <a href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
@@ -143,6 +145,25 @@ details.fold>.fold-in{padding:0 16px 14px}
 <div class="tags"><span class="tag ctl">simulación</span><span class="tag">pseudocódigo</span><span class="tag">examen: todos los años</span></div>
 <p class="notice">Guía no oficial. Resumida y reescrita a partir de los apuntes del aula virtual del curso 2025-2026. Los errores de la tabla de orden se calcularon con código.</p>
 </header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Método de Euler:</b> Euler</li><li><b>De una ecuación de segundo orden a un sistema:</b> Masa, muelle y fricción con y(0)=1 y sin velocidad inicial: M″y=-Ky-B′y.</li><li><b>Runge-Kutta:</b> Los métodos de Taylor de orden n mejoran Euler pero necesitan derivadas de f.</li><li><b>Runge-Kutta de orden 2:</b> RK2 (punto medio)</li><li><b>Cuánto mejora el orden:</b> Masa-muelle-fricción con M=1, K=5, B=1, y(0)=1.</li></ul><div class="go"><a href="reels.html#r-t9-11-1">▶ Reels del tema →</a></div></div>
+<details class="fold simb" id="simbolos-t9-11"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 13 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\dot x\)</td><td>«equis punto»</td><td>Derivada de \(x\) respecto al tiempo.</td></tr>
+<tr><td class="sym">\(x_1\)</td><td>«equis sub 1»</td><td>Variable de estado.</td></tr>
+<tr><td class="sym">\(y\)</td><td>«i griega»</td><td>Salida.</td></tr>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error de predicción (dato menos modelo).</td></tr>
+<tr><td class="sym">\(h\)</td><td>«hache»</td><td>Altura (nivel de un depósito).</td></tr>
+<tr><td class="sym">\(q\)</td><td>«cu»</td><td>Caudal.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(K\)</td><td>«ka»</td><td>Ganancia estática.</td></tr>
+<tr><td class="sym">\(\lambda\)</td><td>«lambda»</td><td>Factor de olvido (mínimos cuadrados recursivos).</td></tr>
+<tr><td class="sym">\(\varepsilon\)</td><td>«épsilon»</td><td>Error o residuo.</td></tr>
+<tr><td class="sym">\(\int\)</td><td>«integral de…»</td><td>Integral: suma continua; el área bajo la curva entre los límites.</td></tr>
+<tr><td class="sym">\(\ddot x\)</td><td>«equis dos puntos»</td><td>Dos puntos encima: derivada segunda respecto al tiempo (aceleración).</td></tr>
+<tr><td class="sym">\(\ln\)</td><td>«logaritmo neperiano»</td><td>Logaritmo neperiano (base \(e\)).</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-9-11">Notación de toda la asignatura →</a></p></div></details>
+
+
 <details class="nom"><summary>Nomenclatura de la unidad 4 (temas 9 a 11) <span class="src">8 símbolos</span></summary>
 <div class="tbl-wrap"><table><thead><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · nota</th></tr></thead><tbody><tr><td>\(h\)</td><td>Paso de integración</td><td>s</td></tr><tr><td>\(t_k=t_0+kh\)</td><td>Instante del paso \(k\)</td><td>s</td></tr><tr><td>\(w_k\)</td><td>Aproximación numérica de \(y(t_k)\)</td><td>la de \(y\)</td></tr><tr><td>\(f(t,y)\)</td><td>Derivada: \(y'=f(t,y)\)</td><td>—</td></tr><tr><td>\(k_1,\dots,k_4\)</td><td>Pendientes intermedias de Runge-Kutta</td><td>—</td></tr><tr><td>\(\lambda\)</td><td>Autovalor (polo) del sistema</td><td>1/s</td></tr><tr><td>\(T_c=nh\)</td><td>Periodo de control digital: \(n\) pasos de simulación</td><td>s</td></tr><tr><td>\(\alpha\)</td><td>Condición inicial: \(y(t_0)=\alpha\)</td><td>la de \(y\)</td></tr></tbody></table></div></details>
 <section class="sec" id="esencial">

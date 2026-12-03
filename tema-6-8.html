@@ -103,7 +103,8 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
 details.fold>.fold-in{padding:0 16px 14px}
 @media print{details.fold>.fold-in{display:block!important}}
-</style></head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
+</style><style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}.nota-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0 18px}.nota-sum a{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;background:var(--surface)}.nota-sum a small{display:block;color:var(--muted)}</style>
+</head><body><svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs><marker id="ah" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head" d="M0 0L10 5L0 10z"></path></marker><marker id="aha" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path class="s-head-a" d="M0 0L10 5L0 10z"></path></marker></defs></svg><div class="top"><div class="top-in"><button aria-controls="side" aria-expanded="false" aria-label="Abrir índice" class="icon-btn menu-btn" id="menu-btn">☰</button><a class="hub" href="https://helionacon-ui.github.io/GIEIA-UPCT/">← <span class="full">Todas las guías </span>GIEyA</a><div class="brand">Modelado y Simulación <span>· guía no oficial</span></div><button aria-label="Cambiar tema" class="icon-btn" id="theme-btn" type="button">☾</button></div></div><div class="layout"><nav aria-label="Índice" class="side" id="side"><div class="pg">
 <div class="grp">Empezar</div>
 <a href="index.html" style="--tc:var(--c0)">Portada</a>
 <a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
@@ -111,6 +112,7 @@ details.fold>.fold-in{padding:0 16px 14px}
 <a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
 <a href="plan.html" style="--tc:var(--c8)">Plan de estudio</a>
 <div class="grp">Unidades</div>
+<a href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
 <a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Modelado de sistemas</a>
 <a href="tema-3-5.html" style="--tc:var(--c2)">T3–5 Identificación</a>
 <a aria-current="page" class="cur" href="tema-6-8.html" style="--tc:var(--c3)">T6–8 Simulador, Simulink y Matlab</a>
@@ -143,6 +145,22 @@ details.fold>.fold-in{padding:0 16px 14px}
 <div class="tags"><span class="tag">T6 diseño</span><span class="tag">T7 Simulink</span><span class="tag">T8 Matlab</span></div>
 <p class="notice">Guía no oficial. Resumen propio y general: las prácticas concretas del curso están en la página de <a href="practicas.html">Prácticas</a>.</p>
 </header><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li><b>Qué tiene un simulador:</b> Un simulador es un bucle en el tiempo que, en cada paso h, calcula las derivadas del modelo con el estado actual y avanza el estado con un método…</li><li><b>Del pseudocódigo a Matlab:</b> Ejemplo mínimo: un sistema de primer orden τ′y+y=Ku con K=2, τ=0,5 s y escalón u=1, simulado con Euler.</li><li><b>Elegir el solver en Simulink:</b> Receta de la propia documentación de Simulink.</li><li><b>Matlab y Simulink: lo que se usa:</b> Vídeos de terceros, no son de la asignatura ni los ha revisado el profesorado.</li><li><b>Diseñar un simulador:</b> Un simulador resuelve numéricamente las ecuaciones del modelo en el tiempo.</li></ul><div class="go"><a href="reels.html#r-t6-8-1">▶ Reels del tema →</a></div></div>
+<details class="fold simb" id="simbolos-t6-8"><summary><span class="sx">Aa</span>Símbolos de este tema <small>cómo se lee cada uno · 10 símbolos</small></summary><div class="fold-in">
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(u\)</td><td>«u»</td><td>Entrada del sistema.</td></tr>
+<tr><td class="sym">\(y\)</td><td>«i griega»</td><td>Salida.</td></tr>
+<tr><td class="sym">\(e\)</td><td>«e»</td><td>Error de predicción (dato menos modelo).</td></tr>
+<tr><td class="sym">\(h\)</td><td>«hache»</td><td>Altura (nivel de un depósito).</td></tr>
+<tr><td class="sym">\(q\)</td><td>«cu»</td><td>Caudal.</td></tr>
+<tr><td class="sym">\(A\)</td><td>«a mayúscula»</td><td>Área (sección de un depósito) o matriz del sistema.</td></tr>
+<tr><td class="sym">\(\tau\)</td><td>«tau»</td><td>Constante de tiempo.</td></tr>
+<tr><td class="sym">\(K\)</td><td>«ka»</td><td>Ganancia estática.</td></tr>
+<tr><td class="sym">\(\theta\)</td><td>«theta»</td><td>Vector de parámetros a identificar; también ángulo.</td></tr>
+<tr><td class="sym">\(\ddot x\)</td><td>«equis dos puntos»</td><td>Dos puntos encima: derivada segunda respecto al tiempo (aceleración).</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="notacion.html#n-6-8">Notación de toda la asignatura →</a></p></div></details>
+
+
 <section class="sec" id="diseno">
 <h2><span class="dot"></span>Qué tiene un simulador</h2>
 <div class="box key">
