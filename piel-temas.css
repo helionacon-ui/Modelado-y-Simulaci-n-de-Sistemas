@@ -317,3 +317,16 @@
 :root[data-piel="cuaderno"] .box.key::before{color:#7d1a12!important}
 :root[data-piel="poster"] .box.key::before{color:var(--pt-ink)!important}
 :root[data-piel="parciales"] .box.key::before{color:color-mix(in srgb,var(--tc,var(--accent)) 50%,#fff)!important}
+
+/* ===== Fórmulas dentro del texto: resaltado más fino y sin cortes ===== */
+mjx-container:not([display="true"]){white-space:nowrap!important;box-decoration-break:slice!important;-webkit-box-decoration-break:slice!important;
+  padding:.04em .22em!important;border-radius:5px!important;
+  background:color-mix(in srgb,var(--tc,var(--accent)) 7%,transparent)!important;
+  box-shadow:inset 0 -1.5px 0 color-mix(in srgb,var(--tc,var(--accent)) 35%,transparent)}
+/* fórmulas altas (fracciones, determinantes, matrices): sin recuadro, que no se salgan las barras */
+mjx-container:not([display="true"]):has(> svg:is([height^="3"],[height^="4"],[height^="5"],[height^="6"],[height^="7"],[height^="8"],[height^="9"])){
+  background:none!important;box-shadow:none!important;padding:0 .1em!important}
+/* dentro de los recuadros destacados, aún más discreto */
+:is(.box,.inner,.min1) mjx-container:not([display="true"]){background:color-mix(in srgb,var(--tc,var(--accent)) 5%,transparent)!important}
+:root[data-piel="cuaderno"] :is(.box.key,.box.trap) mjx-container:not([display="true"]){background:transparent!important;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.25)!important}
+:root[data-piel="poster"] .box.key mjx-container:not([display="true"]){background:transparent!important;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.3)!important}
