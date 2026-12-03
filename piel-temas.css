@@ -309,3 +309,11 @@
 /* Cuaderno: fórmulas dentro de los pósits, sobre el papel y en tinta oscura */
 :root[data-piel="cuaderno"] :is(.box.key,.box.trap) :is(.eqd,.math,pre,code,mjx-container){background:rgba(0,0,0,.06)!important;border-color:rgba(0,0,0,.18)!important;color:#1d2a26!important}
 
+
+/* «★ Lo esencial»: contraste alto en todos los estilos y temas */
+:root:not([data-piel]) .box.key::before,:root[data-piel="min"] .box.key::before{color:color-mix(in srgb,var(--tc,var(--accent)) 68%,#000)!important}
+:root[data-theme="dark"]:is(:not([data-piel]),[data-piel="min"]) .box.key::before{color:color-mix(in srgb,var(--tc,var(--accent)) 55%,#fff)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):is(:not([data-piel]),[data-piel="min"]) .box.key::before{color:color-mix(in srgb,var(--tc,var(--accent)) 55%,#fff)!important}}
+:root[data-piel="cuaderno"] .box.key::before{color:#7d1a12!important}
+:root[data-piel="poster"] .box.key::before{color:var(--pt-ink)!important}
+:root[data-piel="parciales"] .box.key::before{color:color-mix(in srgb,var(--tc,var(--accent)) 50%,#fff)!important}
