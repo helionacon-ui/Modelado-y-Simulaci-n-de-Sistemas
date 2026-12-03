@@ -104,7 +104,7 @@
     var n = document.createElement('p');
     n.className = 'pl-n';
     n.textContent = OSCURAS[estado.piel]
-      ? 'Cuaderno, Póster y Dos parciales usan siempre la paleta oscura original de Control por Computador.'
+      ? 'Cuaderno, Póster y Dos parciales usan siempre una versión oscura con el color de esta guía.'
       : estado.piel === 'min'
         ? 'El fondo oscuro se ve al usar el tema oscuro. Se guarda para todas las asignaturas.'
         : 'El clásico es el de siempre. El estilo elegido se queda guardado en este navegador.';

@@ -305,3 +305,6 @@
 .apoyo a{color:var(--accent,#1f4fd1);font-weight:700;text-decoration:none;white-space:nowrap}
 .apoyo a:hover{text-decoration:underline}
 @media print{.apoyo{display:none!important}}
+
+/* Cuaderno: fórmulas dentro de los pósits, sobre el papel y en tinta oscura */
+:root[data-piel="cuaderno"] :is(.box.key,.box.trap) :is(.eqd,.math,pre,code,mjx-container){background:rgba(0,0,0,.06)!important;border-color:rgba(0,0,0,.18)!important;color:#1d2a26!important}
