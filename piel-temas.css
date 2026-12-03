@@ -330,3 +330,5 @@ mjx-container:not([display="true"]):has(> svg:is([height^="3"],[height^="4"],[he
 :is(.box,.inner,.min1) mjx-container:not([display="true"]){background:color-mix(in srgb,var(--tc,var(--accent)) 5%,transparent)!important}
 :root[data-piel="cuaderno"] :is(.box.key,.box.trap) mjx-container:not([display="true"]){background:transparent!important;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.25)!important}
 :root[data-piel="poster"] .box.key mjx-container:not([display="true"]){background:transparent!important;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.3)!important}
+/* Fórmulas dentro del texto: solo la raya fina, sin sombreado de fondo */
+mjx-container:not([display="true"]),:is(.box,.inner,.min1) mjx-container:not([display="true"]){background:transparent!important}
