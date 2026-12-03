@@ -114,6 +114,10 @@
     gal.href = 'estilos.html';
     gal.textContent = 'Ver la galería de estilos →';
     pan.appendChild(gal);
+    var kf = document.createElement('a');
+    kf.className = 'pl-gal'; kf.href = KOFI; kf.target = '_blank'; kf.rel = 'noopener';
+    kf.textContent = '☕ Invítame a un café';
+    pan.appendChild(kf);
   }
 
   function abrir(v) {
@@ -266,6 +270,21 @@
     }
   }
 
+  /* ---------- apoyo voluntario (Ko-fi) ---------- */
+  var KOFI = 'https://ko-fi.com/jnse_01';
+  function apoyo() {
+    if (document.querySelector('.apoyo')) return;
+    var p = document.createElement('p');
+    p.className = 'apoyo';
+    p.innerHTML = 'Estos apuntes son y seguirán siendo gratuitos. Si te han ayudado, puedes ' +
+      '<a href="' + KOFI + '" target="_blank" rel="noopener">invitarme a un café ☕</a>.';
+    var ini = document.querySelector('main p.inicio, p.inicio');
+    var main = document.querySelector('main');
+    if (ini && ini.parentNode) ini.parentNode.insertBefore(p, ini);
+    else if (main) main.appendChild(p);
+    else document.body.appendChild(p);
+  }
+
   window.ApuntesPiel = {
     estilos: PIEL,
     actual: function () { return estado.piel; },
@@ -273,7 +292,7 @@
   };
 
   function montar() {
-    function todo() { [enlaceEstilos, etiquetar, colores, pestanas].forEach(function (f) { try { f(); } catch (e) {} }); }
+    function todo() { [enlaceEstilos, etiquetar, colores, pestanas, apoyo].forEach(function (f) { try { f(); } catch (e) {} }); }
     todo();
     setTimeout(todo, 400);
     setTimeout(todo, 1500);

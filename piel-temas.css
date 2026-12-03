@@ -298,3 +298,10 @@
 :root[data-piel="cuaderno"] .box.trap::before{color:#7a1f12!important;opacity:1!important}
 :root[data-piel="cuaderno"] .box.key:not(.ejx){padding-top:40px!important}
 :root[data-piel="cuaderno"] .box.key::before{font-size:12.5px!important}
+
+/* Apoyo voluntario (Ko-fi): una línea discreta al final de cada página */
+.apoyo{max-width:62ch;margin:40px auto 10px!important;padding:12px 18px;text-align:center!important;hyphens:none!important;font-size:15px;line-height:1.5;
+  color:var(--muted,#667);border:1px dashed var(--line,#ccd);border-radius:14px}
+.apoyo a{color:var(--accent,#1f4fd1);font-weight:700;text-decoration:none;white-space:nowrap}
+.apoyo a:hover{text-decoration:underline}
+@media print{.apoyo{display:none!important}}
