@@ -88,9 +88,10 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");var o={cuaderno:1,poster:1,parciales:1};if(p==="min"||o[p])d.setAttribute("data-piel",p);var t=s.getItem("apuntes-tema");if(o[p])t="dark";if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
 <link href="piel.css?v=4" rel="stylesheet"/>
-<script defer="" src="piel.js?v=4"></script>
+<link rel="stylesheet" href="piel-temas.css?v=5">
+<script defer="" src="piel.js?v=10"></script>
 <script defer="" src="sugerencias.js?v=7"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
 <style id="fold-css">
