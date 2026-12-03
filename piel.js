@@ -191,7 +191,7 @@
     var x = rgb(c); if (!x) return c;
     var r = x[0] / 255, v = x[1] / 255, b = x[2] / 255, mx = Math.max(r, v, b), mn = Math.min(r, v, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
     if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((v - b) / d) % 6 : mx === v ? (b - r) / d + 2 : (r - v) / d + 4; h *= 60; }
-    h = ((h + g) % 360 + 360) % 360; s = Math.max(s, .45); l = Math.min(Math.max(l, .58), .72);
+    h = ((h + g) % 360 + 360) % 360; s = Math.min(Math.max(s, .45), .8); l = Math.min(Math.max(l, .66), .76);
     var C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m0 = l - C / 2, q;
     q = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
     return 'rgb(' + q.map(function (k) { return Math.round((k + m0) * 255); }).join(',') + ')';

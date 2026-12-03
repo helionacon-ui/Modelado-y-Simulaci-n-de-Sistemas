@@ -1,5 +1,5 @@
 /* Pieles Cuaderno, Póster y Dos parciales para todas las guías.
-   Los colores salen del acento oscuro de cada guía; piel.js calcula --pt-p2 y los colores de las pestañas. */
+   Los colores salen del acento oscuro de cada guía; piel.js calcula --pt-p2 y los colores de las pestañas.
    Solo actúan con data-piel en <html>; piel.js fuerza data-theme="dark" con ellas. */
 :root[data-piel="cuaderno"][data-theme],:root[data-piel="poster"][data-theme],:root[data-piel="parciales"][data-theme]{
   --pt-hondo:color-mix(in srgb,var(--accent) 6%,#05090a);
@@ -269,3 +269,21 @@
 
 /* Póster: el titular gigante solo en la portada; en el resto, grande pero contenido */
 :root[data-piel="poster"] h1:not(header.hero h1):not(.hero h1){font-size:clamp(38px,5vw,72px)!important;line-height:.95!important}
+
+/* ===== Contraste: títulos y etiquetas de cada tema más claros sobre el fondo oscuro ===== */
+:root:is([data-piel="cuaderno"],[data-piel="poster"],[data-piel="parciales"]) :is(.min1>.ft,.zero>.ft,.sec>.ft,.deep>.ft,.sh .kick,.sh .tag,.onthispage span,h3.an-grp,.toc .grp,.eyebrow,.xt,.kick){
+  color:color-mix(in srgb,var(--tc,var(--accent)) 58%,#fff)!important}
+:root:is([data-piel="cuaderno"],[data-piel="poster"],[data-piel="parciales"]) :is(.box.key,.box.trap) :is(.ft,.kick,h3,h4){color:inherit!important}
+:root:is([data-piel="cuaderno"],[data-piel="poster"]) :is(.box.key,.box.trap) :is(.tag,.exh,.exh *){background:rgba(0,0,0,.1)!important;color:var(--pt-ink)!important;border-color:rgba(0,0,0,.2)!important}
+:root[data-piel="poster"] .sh .badge{color:color-mix(in srgb,var(--accent) 75%,#fff)!important}
+:root[data-piel="parciales"] .sh .badge{color:color-mix(in srgb,var(--accent) 70%,#fff)!important}
+/* códigos de las tarjetas */
+:root[data-piel="cuaderno"] .an-card .ac{color:color-mix(in srgb,var(--tcol,var(--accent)) 68%,#fff)!important}
+:root[data-piel="poster"] .an-card .ac::before{color:color-mix(in srgb,var(--k,var(--accent)) 50%,#fff)}
+:root[data-piel="poster"] .an-cards.ppx .an-card .ac::before{color:var(--pt-ink)}
+:root[data-piel="parciales"] .an-cards:is(.ppo,.ppe) .an-card .ac{background:color-mix(in srgb,var(--k,var(--accent)) 45%,#fff)!important;color:var(--pt-ink)!important}
+:root[data-piel="parciales"] .an-cards.ppe .an-card:first-child .ac{background:var(--pt-ink)!important;color:color-mix(in srgb,var(--accent) 60%,#fff)!important}
+:root[data-piel="parciales"] .an-cards:is(.pp1,.pp2) .an-card .ac{color:color-mix(in srgb,var(--accent) 60%,#fff)!important}
+/* pestañas: texto oscuro sobre color claro */
+:root[data-piel="cuaderno"] .cd-tabs a{background:color-mix(in srgb,var(--c) 70%,#fff);color:var(--pt-ink);opacity:.92}
+:root:is([data-piel="cuaderno"],[data-piel="poster"],[data-piel="parciales"]) .sec h4:not(:is(.box.key,.box.trap) h4){color:color-mix(in srgb,var(--tc,var(--accent)) 50%,#fff)!important}
