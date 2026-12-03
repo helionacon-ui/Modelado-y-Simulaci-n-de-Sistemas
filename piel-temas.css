@@ -293,3 +293,8 @@
 :root[data-piel="cuaderno"] :is(.hero-in,.an-ic,.wrap,.shell,.layout)::after{left:22px!important;opacity:1!important;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.06))}
 @media (max-width:760px){:root[data-piel="cuaderno"] :is(.hero-in,.an-ic,.wrap,.shell,.layout)::after{left:4px!important}}
+/* Cuaderno: el rótulo «★ Lo esencial» (y el de las trampas) en tinta oscura para que resalte sobre el pósit */
+:root[data-piel="cuaderno"] .box.key::before{color:#a3261b!important;opacity:1!important}
+:root[data-piel="cuaderno"] .box.trap::before{color:#7a1f12!important;opacity:1!important}
+:root[data-piel="cuaderno"] .box.key:not(.ejx){padding-top:40px!important}
+:root[data-piel="cuaderno"] .box.key::before{font-size:12.5px!important}
