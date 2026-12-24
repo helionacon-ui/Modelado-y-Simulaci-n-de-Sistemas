@@ -95,7 +95,7 @@
       .then(function (rs) { return Promise.all(rs.filter(function (r) { return r.scope !== BASE && r.scope.indexOf(BASE) === 0; }).map(function (r) { return r.unregister(); })); })
       .catch(function () {})
       .then(function () { return navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }); })
-      .then(function () { return navigator.serviceWorker.ready; })
+      .then(function (reg) { try { if (reg && reg.update) reg.update(); } catch (_) {} return navigator.serviceWorker.ready; })
       .then(function () {
         var recargar = function () {
           try { sessionStorage.setItem("cer-recargas", JSON.stringify([n + 1, t0])); } catch (_) {}
